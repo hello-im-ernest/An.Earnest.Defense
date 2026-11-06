@@ -1,11 +1,63 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Oxanium:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap");
+
 @import "tailwindcss";
 
 @plugin "daisyui" {
-  themes:
-    light --default,
-    dark --prefersdark,
-    synthwave,
-    retro,
-    valentine,
-    dim;
+  themes: light --default, dark --prefersdark;
+}
+
+@plugin "daisyui/theme" {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  --color-base-100: #e9eef6;
+  --color-base-200: #dce5f0;
+  --color-base-300: #c5d0df;
+  --color-base-content: #1c293e;
+
+  --color-primary: #275fd3;
+  --color-primary-content: #ffffff;
+  --color-secondary: #7554b7;
+  --color-secondary-content: #ffffff;
+  --color-accent: #008da8;
+  --color-accent-content: #ffffff;
+
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #141b2b;
+  --color-base-200: #202b40;
+  --color-base-300: #303b53;
+  --color-base-content: #e4eafb;
+
+  --color-primary: #8aa7ff;
+  --color-primary-content: #101829;
+  --color-secondary: #a290ff;
+  --color-secondary-content: #151427;
+  --color-accent: #49c9db;
+  --color-accent-content: #101b26;
+
+  --depth: 1;
+  --noise: 0;
+}
+
+@theme {
+  --font-sans: "IBM Plex Sans", sans-serif;
+  --font-heading: "Oxanium", sans-serif;
+  --font-caption: "Space Mono", monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
 }

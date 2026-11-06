@@ -1,19 +1,45 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import type { ComponentProps } from "astro/types";
+
+const hero = {
+  name: "Ernest",
+  title: "An.Earnest.Defense | A Cyberfolio",
+  tagline: "Building Skills | Defending Systems | Creating Impact",
+  description:
+    "I bridge the gap between complex technical security and high-stakes operational resilience. I'm building expertise in cybersecurity, defensive architecture, and risk management.",
+  avatar: "/images/Digital_Security.png",
+  socialLinks: [
+    {
+      url: "mailto:hello.im.ernest@gmail.com",
+      icon: "Email",
+      label: "Email",
+    },
+    {
+      url: "https://hello-im-ernest.github.io/",
+      icon: "GitHub",
+      label: "GitHub",
+    },
+    {
+      url: "https://www.linkedin.com/in/hello-im-ernest/",
+      icon: "LinkedIn",
+      label: "LinkedIn",
+    },
+    {
+      url: "https://tryhackme.com/p/hello-im-ernest",
+      icon: "Tryhackme",
+      label: "TryHackMe",
+    },
+    {
+      url: "/resume.pdf",
+      icon: "FileText",
+      label: "Résumé",
+    },
+  ],
+} satisfies ComponentProps<typeof Hero>["hero"];
 ---
 
 <Layout>
-  <main class="min-h-screen flex flex-col items-center justify-center gap-6">
-    <h1 class="text-4xl font-bold text-primary">
-      An Earnest Defense
-    </h1>
-
-    <p class="text-lg text-base-content/70">
-      A Cybersecurity Portfolio
-    </p>
-
-    <div class="badge badge-primary badge-outline">
-      Foundation Complete
-    </div>
-  </main>
+  <Hero hero={hero} />
 </Layout>
