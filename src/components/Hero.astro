@@ -10,7 +10,7 @@ interface Props {
     title: string;
     tagline: string;
     description: string;
-    avatar: ImageMetadata | string;
+    avatar: ImageMetadata;
     location?: string;
     socialLinks: Array<{
       url: string;
@@ -33,13 +33,13 @@ const { hero } = Astro.props;
 
     <div class="hover-3d">
       <figure class="w-60 lg:w-76 mask mask-squircle">
-        {
-          typeof hero.avatar === "string" ? (
-            <img src={hero.avatar} alt={hero.name} />
-          ) : (
-            <Image src={hero.avatar} alt={hero.name} />
-          )
-        }
+        <Image
+          src={hero.avatar}
+          alt={hero.name}
+          loading="eager"
+          fetchpriority="high"
+          class="w-full aspect-square object-cover object-center"
+        />
       </figure>
 
       <div></div><div></div><div></div><div></div>

@@ -1,6 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import aboutPhoto from "../assets/ElectroLock.png";
+import herophoto from "../assets/Digital_Security.png";
 import type { ComponentProps } from "astro/types";
 
 const hero = {
@@ -9,7 +12,7 @@ const hero = {
   tagline: "Building Skills | Defending Systems | Creating Impact",
   description:
     "I bridge the gap between complex technical security and high-stakes operational resilience. I'm building expertise in cybersecurity, defensive architecture, and risk management.",
-  avatar: "/images/Digital_Security.png",
+  avatar: herophoto,
   socialLinks: [
     {
       url: "mailto:hello.im.ernest@gmail.com",
@@ -38,8 +41,21 @@ const hero = {
     },
   ],
 } satisfies ComponentProps<typeof Hero>["hero"];
+
+const about = {
+  title: "About Me",
+  photo: aboutPhoto,
+  paragraphs: [
+    "My path into cybersecurity began with a curiosity about how systems fail and what can prevent those failures from happening again.",
+    "After nearly two decades in operations and compliance, I returned to college to build on that experience through cybersecurity, network defense, and risk management.",
+    "My long-term goal is to become an Information Security Architect, helping organizations develop secure-by-design systems grounded in resilience, defense-in-depth, and sound security practices.",
+  ],
+};
+
+
 ---
 
 <Layout>
   <Hero hero={hero} />
+  <About {...about} />
 </Layout>

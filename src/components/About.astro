@@ -1,0 +1,67 @@
+---
+import { Plus } from "@lucide/astro";
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  title: string;
+  photo?: ImageMetadata;
+  paragraphs: string[];
+  link?: string;
+}
+
+const { title, photo, paragraphs, link } = Astro.props;
+---
+
+<section id="about" class="px-4 py-24">
+  <div class="mx-auto max-w-5xl">
+    <div
+      class="card bg-base-200 shadow-md
+             flex-col md:flex-row overflow-hidden"
+    >
+      {
+        photo && (
+          <figure class="w-full md:w-56 lg:w-64 shrink-0 p-4">
+            <Image
+              src={photo}
+              alt="About me"
+              class="w-full h-auto rounded-2xl object-contain"
+            />
+          </figure>
+        )
+      }
+
+      <div class="card-body min-w-0">
+        <h2 class="card-title font-heading text-3xl font-semibold">
+          {title}
+        </h2>
+
+        <article class="space-y-4 text-base leading-relaxed font-sans">
+          {
+            paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))
+          }
+        </article>
+
+        {
+          link && (
+            <div class="card-actions justify-end mt-4">
+              <div class="tooltip" data-tip="More about me">
+                <a
+                  href={link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="More about me"
+                  class="btn btn-primary"
+                >
+                  <Plus class="size-5" />
+                </a>
+              </div>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
