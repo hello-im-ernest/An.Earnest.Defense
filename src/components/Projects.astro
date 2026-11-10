@@ -1,0 +1,51 @@
+
+---
+import ProjectCard from "./ProjectCard.astro";
+import type { ComponentProps } from "astro/types";
+
+type Project = ComponentProps<typeof ProjectCard>["project"];
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+
+const featuredProjects = projects
+  .filter((project) => project.featured)
+  .sort(
+    (a, b) =>
+      b.startDate.getTime() - a.startDate.getTime()
+  )
+  .slice(0, 3);
+---
+
+<section id="projects" class="py-24 px-4 bg-base-200">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="font-heading text-4xl font-semibold mb-4">
+        Featured Projects
+      </h2>
+
+      <p class="text-lg text-base-content/80">
+        Exploring cybersecurity through practical
+        applications, independent research,
+        and hands-on development.
+      </p>
+    </div>
+
+    {
+      featuredProjects.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featuredProjects.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      ) : (
+        <p class="text-center text-base-content/60">
+          Projects coming soon.
+        </p>
+      )
+    }
+  </div>
+</section>

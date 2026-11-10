@@ -4,6 +4,8 @@ import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
 import aboutPhoto from "../assets/ElectroLock.png";
 import herophoto from "../assets/Digital_Security.png";
+import Projects from "../components/Projects.astro";
+import projectImage from "../assets/Digital_Security.png";
 import type { ComponentProps } from "astro/types";
 
 const hero = {
@@ -52,10 +54,29 @@ const about = {
   ],
 };
 
-
+const projects = [
+  {
+    id: "an-earnest-defense",
+    title: "An.Earnest.Defense | A Cyberfolio",
+    description:
+      "A cybersecurity portfolio developed from the ground up using Astro, TypeScript, Tailwind CSS, and DaisyUI.",
+    image: projectImage,
+    startDate: new Date("2026-07-01"),
+    featured: true,
+    skills: [
+      "Astro",
+      "TypeScript",
+      "Tailwind CSS",
+      "DaisyUI",
+      "Git",
+    ],
+    detailsAvailable: false,
+  },
+];
 ---
 
 <Layout>
   <Hero hero={hero} />
   <About {...about} />
+  <Projects projects={projects} />
 </Layout>
