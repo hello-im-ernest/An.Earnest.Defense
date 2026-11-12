@@ -6,6 +6,10 @@ import aboutPhoto from "../assets/ElectroLock.png";
 import herophoto from "../assets/Digital_Security.png";
 import Projects from "../components/Projects.astro";
 import projectImage from "../assets/Digital_Security.png";
+import amazonLogo from "../assets/logos/amazon.png";
+import instacartLogo from "../assets/logos/instacart.png";
+import WFMLogo from "../assets/logos/WFM.svg";
+import Timeline from "../components/Timeline.astro";
 import type { ComponentProps } from "astro/types";
 
 const hero = {
@@ -73,10 +77,100 @@ const projects = [
     detailsAvailable: false,
   },
 ];
+
+
+
+const work = [
+  {
+    id: "amazon-it-logistics",
+    title: "IT Logistics Associate",
+    subtitle: "Amazon", 
+    location: "San Antonio, TX USA",
+    logo: amazonLogo,
+    startDate: new Date(2023, 4, 1),
+    endDate: new Date(2024, 10, 1),
+    skills: [
+      "Device Imaging",
+      "IT Asset Management",
+      "Secure Asset Destruction",
+      "Security Baselines",
+    ],
+    paragraphs: [
+      "Standardized device imaging, preparation, and deployment procedures across a 12-site regional footprint, reducing configuration errors and accelerating onboarding through consistent, security-hardened baselines.",
+      "Prepared, transported, and securely destroyed IT assets and media in accordance with InfoSec policy, safeguarding data throughout the asset lifecycle.",
+    ],
+  },
+  {
+    id: "instacart-shopper",
+    title: "Personal Shopper",
+    subtitle: "Instacart",
+    logo: instacartLogo,
+    startDate: new Date(2021, 2, 1),
+    location: "San Antonio, TX USA",
+    skills: [
+      "Customer Communication",
+      "Data Privacy",
+      "Order Fulfillment",
+    ],
+    paragraphs: [
+      "Communicated proactively with customers to ensure accurate and prompt order fulfillment.",
+      "Handled customer payment and personal information securely with care and discretion.",
+    ],
+  },
+  {
+    id: "whole-foods-production",
+    title: "Culinary Production Coordinator",
+    subtitle: "Whole Foods Market",
+    logo: WFMLogo,
+    startDate: new Date(2015, 5, 1),
+    endDate: new Date(2022, 11, 1),
+    location: "San Antonio, TX USA",
+    skills: [
+      "Operations Management",
+      "HACCP Compliance",
+      "Team Leadership",
+      "Inventory Management",
+    ],
+    paragraphs: [
+      "Directed daily kitchen operations and HACCP food safety compliance for a 45-member production team.",
+      "Managed inventory, stock rotation, and shrink control while maintaining quality and safety standards.",
+    ],
+  },
+  {
+    id: "whole-foods-compliance",
+    title: "Regional Compliance Auditor",
+    subtitle: "Whole Foods Market",
+    logo: WFMLogo,
+    startDate: new Date(2012, 7, 1),
+    endDate: new Date(2015, 5, 1),
+    location: "Austin, TX USA",
+    skills: [
+      "Regulatory Compliance",
+      "Auditing",
+      "OSHA",
+      "Training",
+    ],
+    paragraphs: [
+      "Conducted on-site regulatory and brand-standard audits across the Southwest region, evaluating compliance with local, state, and national safety and certification requirements, including OSHA and food safety credentialing.",
+      "Delivered team training to close certification gaps ahead of regulatory deadlines and new store openings, reinforcing accountability across departments.",
+    ],
+  },
+];
+
+
+
 ---
 
 <Layout>
   <Hero hero={hero} />
   <About {...about} />
   <Projects projects={projects} />
-</Layout>
+
+  <Timeline
+    collection="work"
+    variant="timeline"
+    entries={work}
+    sectionTitle="Work Experience"
+    sectionSubtitle="A career built on operations, compliance, and technology."
+  />
+</Layout>œœ

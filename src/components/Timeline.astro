@@ -1,0 +1,471 @@
+
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import {
+  BriefcaseBusiness,
+  GraduationCap,
+  ExternalLink,
+} from "@lucide/astro";
+import SkillBadge from "./SkillBadge.astro";
+
+interface TimelineEntry {
+  id: string;
+  title: string;
+  subtitle: string;
+  startDate: Date;
+  endDate?: Date;
+  logo?: ImageMetadata;
+  location?: string;
+  skills?: string[];
+  paragraphs?: string[];
+  link?: string;
+}
+
+interface Props {
+  collection: "work" | "education";
+  variant: "timeline" | "list";
+  entries: TimelineEntry[];
+  sectionTitle: string;
+  sectionSubtitle?: string;
+}
+
+const {
+  collection,
+  variant,
+  entries,
+  sectionTitle,
+  sectionSubtitle,
+} = Astro.props;
+
+// Display settings
+// TEMPORARY TEST VALUE: 3
+// After verification, this becomes 4.
+const initialVisibleCount = 4;
+
+// Work and Education use different icons.
+const IconComponent =
+  collection === "work"
+    ? BriefcaseBusiness
+    : GraduationCap;
+
+// Date validation
+const validTime = (date?: Date) =>
+  date instanceof Date && !Number.isNaN(date.getTime())
+    ? date.getTime()
+    : 0;
+
+// Sort timeline entries.
+const sortedEntries = [...entries].sort((a, b) => {
+  if (collection === "education") {
+    const aOngoing = !a.endDate;
+    const bOngoing = !b.endDate;
+
+    if (aOngoing !== bOngoing) {
+      return aOngoing ? -1 : 1;
+    }
+  }
+
+  return validTime(b.startDate) - validTime(a.startDate);
+});
+
+// Format employment and education dates.
+function formatPeriod(startDate: Date, endDate?: Date) {
+  const options: Intl.DateTimeFormatOptions = {
+    month: "short",
+    year: "numeric",
+  };
+
+  const start = validTime(startDate)
+    ? startDate.toLocaleDateString("en-US", options)
+    : "Date unavailable";
+
+  const end = validTime(endDate)
+    ? endDate!.toLocaleDateString("en-US", options)
+    : "Present";
+
+  return `${start} – ${end}`;
+}
+
+// Calculate completed durations.
+function calculateDuration(
+  startDate: Date,
+  endDate?: Date
+): string | null {
+  if (!validTime(startDate) || !validTime(endDate)) {
+    return null;
+  }
+
+  const totalMonths =
+    (endDate!.getFullYear() - startDate.getFullYear()) * 12 +
+    (endDate!.getMonth() - startDate.getMonth()) +
+    1;
+
+  if (totalMonths <= 0) return null;
+
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+
+  const parts: string[] = [];
+
+  if (years > 0) {
+    parts.push(
+      `${years} yr${years === 1 ? "" : "s"}`
+    );
+  }
+
+  if (months > 0) {
+    parts.push(
+      `${months} mo${months === 1 ? "" : "s"}`
+    );
+  }
+
+  return `(${parts.join(" ")})`;
+}
+---
+
+<section
+  id={collection}
+  class={
+    collection === "work"
+      ? "px-4 py-24 bg-base-100"
+      : "px-4 py-24 bg-base-200"
+  }
+>
+  <div class="mx-auto max-w-5xl">
+
+    <!-- Section heading -->
+    <div class="mb-12 text-center">
+      <h2 class="font-heading text-4xl font-semibold">
+        {sectionTitle}
+      </h2>
+
+      {
+        sectionSubtitle && (
+          <p class="mt-3 text-base-content/80">
+            {sectionSubtitle}
+          </p>
+        )
+      }
+    </div>
+
+    {
+      variant === "timeline" ? (
+        <>
+          <!-- Work Experience: alternating timeline -->
+          <ul class="timeline timeline-vertical timeline-snap-icon">
+
+            {sortedEntries.map((entry, index) => (
+              <li
+                class={
+                  collection === "work" &&
+                  index >= initialVisibleCount
+                    ? "extra-work-item"
+                    : ""
+                }
+                style={
+                  collection === "work" &&
+                  index >= initialVisibleCount
+                    ? "display: none;"
+                    : undefined
+                }
+              >
+                {index > 0 && (
+                  <hr class="bg-base-300" />
+                )}
+
+                <div class="timeline-middle">
+                  <IconComponent
+                    class="size-5 text-primary mx-3 my-1"
+                  />
+                </div>
+
+                <div
+                  class={
+                    index % 2 === 0
+                      ? "timeline-start w-full max-w-md pt-3 mb-4"
+                      : "timeline-end w-full max-w-md pt-3 mb-4"
+                  }
+                >
+                  <time
+                    class="block text-sm text-base-content/70 font-caption"
+                  >
+                    {formatPeriod(
+                      entry.startDate,
+                      entry.endDate
+                    )}
+
+                    {
+                      calculateDuration(
+                        entry.startDate,
+                        entry.endDate
+                      ) && (
+                        <span class="ml-1 text-base-content/60">
+                          {calculateDuration(
+                            entry.startDate,
+                            entry.endDate
+                          )}
+                        </span>
+                      )
+                    }
+                  </time>
+
+                  <div class="card bg-base-200 shadow-lg mt-2">
+                    <div class="card-body">
+                      <div class="flex items-center gap-4">
+
+                        {
+                          entry.logo && (
+                            <div class="avatar">
+                              <div
+                                class="w-12 h-12 mask mask-squircle"
+                              >
+                                <Image
+                                  src={entry.logo}
+                                  alt={entry.title}
+                                  class="w-full h-full object-contain"
+                                />
+                              </div>
+                            </div>
+                          )
+                        }
+
+                        <div class="min-w-0 flex-1">
+                          <h3 class="card-title text-lg">
+                            {entry.title}
+                          </h3>
+
+                          <p class="text-primary font-semibold">
+                            {entry.subtitle}
+                          </p>
+
+                          {
+                            entry.location && (
+                              <p
+                                class="text-sm text-base-content/70"
+                              >
+                                {entry.location}
+                              </p>
+                            )
+                          }
+                        </div>
+                      </div>
+
+                      <div class="card-actions justify-end mt-2">
+                        <button
+                          type="button"
+                          class="btn btn-ghost btn-sm"
+                          onclick={`document.getElementById('modal-${collection}-${entry.id}')?.showModal()`}
+                        >
+                          Read more
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {
+                  index < sortedEntries.length - 1 && (
+                    <hr class="bg-base-300" />
+                  )
+                }
+              </li>
+            ))}
+          </ul>
+
+          <!-- Reveal older employment entries -->
+          {
+            collection === "work" &&
+            sortedEntries.length > initialVisibleCount && (
+              <div class="mt-10 text-center">
+                <button
+                  id="load-more-work"
+                  type="button"
+                  class="btn btn-primary btn-outline"
+                  onclick="document.querySelectorAll('#work .extra-work-item').forEach((item) => { item.style.removeProperty('display'); }); this.parentElement.remove();"
+                >
+                  Load Older Experience
+                </button>
+              </div>
+            )
+          }
+
+          <!-- Detail modals for Work Experience -->
+          {sortedEntries.map((entry) => (
+            <dialog
+              id={`modal-${collection}-${entry.id}`}
+              class="modal"
+            >
+              <div class="modal-box max-w-2xl">
+
+                <!-- Modal header -->
+                <div class="flex items-center gap-4 mb-5">
+                  {
+                    entry.logo && (
+                      <div class="avatar">
+                        <div
+                          class="w-16 h-16 mask mask-squircle"
+                        >
+                          <Image
+                            src={entry.logo}
+                            alt={entry.title}
+                            class="w-full h-full object-contain"
+                          />
+                        </div>
+                      </div>
+                    )
+                  }
+
+                  <div>
+                    <h3
+                      class="font-heading text-xl font-semibold"
+                    >
+                      {entry.title}
+                    </h3>
+
+                    <p class="text-primary font-semibold">
+                      {entry.subtitle}
+                    </p>
+
+                    <p class="text-sm text-base-content/70">
+                      {formatPeriod(
+                        entry.startDate,
+                        entry.endDate
+                      )}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Skills -->
+                {
+                  entry.skills &&
+                  entry.skills.length > 0 && (
+                    <div class="flex flex-wrap gap-2 mb-5">
+                      {entry.skills.map((skill) => (
+                        <SkillBadge skill={skill} />
+                      ))}
+                    </div>
+                  )
+                }
+
+                <!-- Description -->
+                <div class="space-y-4 text-base leading-relaxed">
+                  {
+                    entry.paragraphs?.map((paragraph) => (
+                      <p>{paragraph}</p>
+                    ))
+                  }
+                </div>
+
+                <!-- Modal controls -->
+                <div class="modal-action">
+                  {
+                    entry.link && (
+                      <a
+                        href={entry.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-ghost gap-2"
+                      >
+                        View Company
+                        <ExternalLink class="size-4" />
+                      </a>
+                    )
+                  }
+
+                  <form method="dialog">
+                    <button class="btn">
+                      Close
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+              <form
+                method="dialog"
+                class="modal-backdrop"
+              >
+                <button>Close</button>
+              </form>
+            </dialog>
+          ))}
+        </>
+      ) : (
+        <ul class="list bg-base-100 rounded-box shadow-lg">
+          {sortedEntries.map((entry) => (
+            <li
+              class="border-b border-base-300 last:border-0"
+            >
+              <details class="collapse">
+                <summary class="collapse-title">
+                  <div class="flex items-center gap-4">
+
+                    {
+                      entry.logo && (
+                        <div class="avatar">
+                          <div
+                            class="w-12 h-12 mask mask-squircle"
+                          >
+                            <Image
+                              src={entry.logo}
+                              alt={entry.title}
+                              class="w-full h-full object-contain"
+                            />
+                          </div>
+                        </div>
+                      )
+                    }
+
+                    <div class="min-w-0 flex-1">
+                      <h3 class="font-semibold text-lg">
+                        {entry.title}
+                      </h3>
+
+                      <p class="text-primary text-sm">
+                        {entry.subtitle}
+                      </p>
+                    </div>
+
+                    <time
+                      class="text-sm text-base-content/70 font-caption"
+                    >
+                      {formatPeriod(
+                        entry.startDate,
+                        entry.endDate
+                      )}
+                    </time>
+                  </div>
+                </summary>
+
+                <div class="collapse-content">
+
+                  <!-- Education description -->
+                  <div class="space-y-3 text-base">
+                    {
+                      entry.paragraphs?.map((paragraph) => (
+                        <p>{paragraph}</p>
+                      ))
+                    }
+                  </div>
+
+                  <!-- Education skills -->
+                  {
+                    entry.skills &&
+                    entry.skills.length > 0 && (
+                      <div class="flex flex-wrap gap-2 mt-4">
+                        {entry.skills.map((skill) => (
+                          <SkillBadge skill={skill} />
+                        ))}
+                      </div>
+                    )
+                  }
+
+                </div>
+              </details>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>
