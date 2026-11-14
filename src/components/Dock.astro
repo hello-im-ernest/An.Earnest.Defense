@@ -1,0 +1,59 @@
+
+---
+import {
+  House,
+  FolderKanban,
+  BriefcaseBusiness,
+  GraduationCap,
+  Mail,
+} from "@lucide/astro";
+
+const destinations = [
+  {
+    label: "Home",
+    href: "#top",
+    Icon: House,
+  },
+  {
+    label: "Projects",
+    href: "#projects",
+    Icon: FolderKanban,
+  },
+  {
+    label: "Work",
+    href: "#work",
+    Icon: BriefcaseBusiness,
+  },
+  {
+    label: "Education",
+    href: "#education",
+    Icon: GraduationCap,
+  },
+  {
+    label: "Contact",
+    href: "#contact",
+    Icon: Mail,
+  },
+];
+---
+
+<nav
+  class="dock dock-sm z-50 border-t border-base-300
+         bg-neutral text-neutral-content lg:hidden"
+  aria-label="Mobile section navigation"
+>
+  {
+    destinations.map(({ label, href, Icon }) => (
+      <a
+        href={href}
+        aria-label={label}
+        class="dock-item"
+      >
+        <Icon class="size-5" aria-hidden="true" />
+        <span class="dock-label text-xs">
+          {label}
+        </span>
+      </a>
+    ))
+  }
+</nav>

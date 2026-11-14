@@ -1,0 +1,113 @@
+
+---
+import {
+  Link2,
+  Globe,
+  FileText,
+} from "@lucide/astro";
+
+const extraLinks = [
+  {
+    label: "Personal Website",
+    href: "https://hello-im-ernest.github.io/",
+    icon: "website",
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/hello-im-ernest",
+    icon: "github",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/hello-im-ernest/",
+    icon: "linkedin",
+  },
+  {
+    label: "View Résumé",
+    href: "/resume.pdf",
+    icon: "resume",
+  },
+];
+---
+
+<nav
+  class="fab fab-flower hidden lg:grid"
+  aria-label="Additional professional links"
+>
+  <div
+    class="tooltip tooltip-top"
+    data-tip="More links"
+  >
+    <div
+      tabindex="0"
+      role="button"
+      aria-label="Open additional links"
+      class="btn btn-lg btn-accent btn-circle"
+    >
+      <Link2
+        class="size-6"
+        aria-hidden="true"
+      />
+    </div>
+  </div>
+
+  <div class="fab-close">
+    Close
+    <span class="btn btn-circle btn-lg btn-error">
+      ✕
+    </span>
+  </div>
+
+  {
+    extraLinks.map((link) => (
+      <div
+        class="tooltip tooltip-left"
+        data-tip={link.label}
+      >
+        <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={link.label}
+          class="btn btn-lg btn-circle"
+        >
+          {link.icon === "website" && (
+            <Globe
+              class="size-5"
+              aria-hidden="true"
+            />
+          )}
+
+          {link.icon === "github" && (
+            <img
+              src="/icons/github.svg"
+              alt=""
+              aria-hidden="true"
+              class="size-5 object-contain"
+              width="20"
+              height="20"
+            />
+          )}
+
+          {link.icon === "linkedin" && (
+            <img
+              src="/icons/LI-In-Bug.png"
+              alt=""
+              aria-hidden="true"
+              class="size-5 object-contain"
+              width="20"
+              height="20"
+            />
+          )}
+
+          {link.icon === "resume" && (
+            <FileText
+              class="size-5"
+              aria-hidden="true"
+            />
+          )}
+        </a>
+      </div>
+    ))
+  }
+</nav>

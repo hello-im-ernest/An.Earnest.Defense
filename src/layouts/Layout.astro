@@ -1,5 +1,11 @@
+
 ---
 import "../styles/global.css";
+
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+import FabFlower from "../components/FabFlower.astro";
+import Dock from "../components/Dock.astro";
 
 interface Props {
   title?: string;
@@ -11,41 +17,95 @@ const {
   description =
     "Exploring cybersecurity, defensive architecture, and information security through projects, experience, and education.",
 } = Astro.props;
-
-const origin = Astro.url.origin;
 ---
 
 <!doctype html>
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
 
-    <meta name="description" content={description} />
-    <meta name="generator" content={Astro.generator} />
+    <meta
+      name="description"
+      content={description}
+    />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="generator"
+      content={Astro.generator}
+    />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
 
     <title>{title}</title>
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url.href} />
+    <meta
+      property="og:description"
+      content={description}
+    />
+    <meta
+      property="og:type"
+      content="website"
+    />
+    <meta
+      property="og:url"
+      content={Astro.url.href}
+    />
 
     <!-- Social Media -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta
+      name="twitter:card"
+      content="summary"
+    />
+    <meta
+      name="twitter:title"
+      content={title}
+    />
+    <meta
+      name="twitter:description"
+      content={description}
+    />
   </head>
 
-  <body class="min-h-screen bg-base-100 text-base-content">
-    <slot />
+  <body
+    class="min-h-screen bg-base-100 text-base-content"
+  >
+    <div id="top"></div>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <Contact />
+    <Footer />
+
+    <FabFlower />
+    <Dock />
 
     <style is:global>
       html {
         scroll-behavior: smooth;
+      }
+
+      @media (max-width: 1023px) {
+        body {
+          padding-bottom: 4.5rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
       }
     </style>
   </body>

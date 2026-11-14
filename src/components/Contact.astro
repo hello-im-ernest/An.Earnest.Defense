@@ -1,0 +1,116 @@
+
+---
+import { ArrowUpRight } from "@lucide/astro";
+
+const email = "hello.im.ernest@gmail.com";
+
+const links = [
+  {
+    label: "LinkedIn",
+    url: "https://www.linkedin.com/in/hello-im-ernest/",
+    icon: "/icons/LI-In-Bug.png",
+  },
+  {
+    label: "GitHub",
+    url: "https://github.com/hello-im-ernest",
+    icon: "/icons/github.svg",
+  },
+];
+---
+
+<section
+  id="contact"
+  aria-labelledby="contact-heading"
+  class="border-t border-base-300 bg-base-100 px-4 py-20"
+>
+  <div class="mx-auto max-w-5xl">
+    <div
+      class="flex flex-col gap-8 md:flex-row
+             md:items-center md:justify-between"
+    >
+      <div class="max-w-xl">
+        <p
+          class="mb-3 font-mono text-xs uppercase
+                 tracking-[0.2em] text-primary"
+        >
+          Let's Connect
+        </p>
+
+        <h2
+          id="contact-heading"
+          class="font-heading text-3xl font-semibold
+                 sm:text-4xl"
+        >
+          Let's Talk Security.
+        </h2>
+
+        <p
+          class="mt-4 text-base leading-relaxed
+                 text-base-content/75"
+        >
+          I'm interested in opportunities to contribute,
+          collaborate, and continue growing in cybersecurity.
+          Whether it's a role, a project, or a conversation
+          about defensive security, I'd welcome the connection.
+        </p>
+      </div>
+
+      <div
+        class="flex w-full shrink-0 flex-col gap-3
+               md:w-auto md:min-w-56"
+      >
+        <a
+          href={`mailto:${email}`}
+          class="btn btn-primary gap-2"
+        >
+          <img
+            src="/icons/email.png"
+            alt=""
+            aria-hidden="true"
+            class="size-5 object-contain"
+            width="20"
+            height="20"
+          />
+          Send an Email
+        </a>
+
+        {
+          links.map(({ label, url, icon }) => (
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline gap-2"
+            >
+              <img
+                src={icon}
+                alt=""
+                aria-hidden="true"
+                class="size-5 object-contain"
+                width="20"
+                height="20"
+              />
+
+              {label}
+
+              <ArrowUpRight
+                class="ml-auto size-4"
+                aria-hidden="true"
+              />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mt-8 border-t border-base-300 pt-5">
+      <a
+        href={`mailto:${email}`}
+        class="font-mono text-sm text-base-content/70
+               transition-colors hover:text-primary"
+      >
+        {email}
+      </a>
+    </div>
+  </div>
+</section>
