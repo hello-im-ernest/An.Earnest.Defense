@@ -1,0 +1,194 @@
+
+---
+import { Award, Terminal, ExternalLink, ChevronDown } from "@lucide/astro";
+
+interface RecognitionItem {
+  id: string;
+  title: string;
+  organization: string;
+  date?: string;
+  description: string[];
+  highlights?: string[];
+  link?: string;
+}
+
+interface Props {
+  training: RecognitionItem[];
+  honors: RecognitionItem[];
+}
+
+const { training, honors } = Astro.props;
+
+const groups = [
+  {
+    id: "training",
+    title: "Training & Competitions",
+    subtitle: "Practical training, CTFs, and national competitions",
+    buttonLabel: "Explore Training",
+    items: training,
+  },
+  {
+    id: "honors",
+    title: "Honors & Recognition",
+    subtitle: "Academic distinctions, scholarships, and leadership",
+    buttonLabel: "View Recognition",
+    items: honors,
+  },
+];
+---
+
+<div
+  id="recognition-hub"
+  class="mx-auto mt-10 max-w-5xl"
+>
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    {groups.map((group) => (
+      <div
+        class="card border border-base-300 bg-base-100 shadow-sm"
+      >
+        <div class="card-body gap-3">
+          <div class="flex items-center gap-3">
+            <div
+              class="flex size-11 shrink-0 items-center justify-center
+                     rounded-lg bg-primary/10 text-primary"
+            >
+              {group.id === "training" ? (
+                <Terminal class="size-6" />
+              ) : (
+                <Award class="size-6" />
+              )}
+            </div>
+
+            <h3 class="font-heading text-lg font-semibold">
+              {group.title}
+            </h3>
+          </div>
+
+          <p class="text-sm text-base-content/75">
+            {group.subtitle}
+          </p>
+
+          <div class="card-actions mt-auto justify-end">
+            <button
+              type="button"
+              class="btn btn-primary btn-outline btn-sm"
+              onclick={`document.getElementById('recognition-${group.id}')?.showModal()`}
+            >
+              {group.buttonLabel}
+            </button>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  {groups.map((group) => (
+    <dialog
+      id={`recognition-${group.id}`}
+      class="modal"
+    >
+      <div
+        class="modal-box max-h-[85vh] max-w-2xl overflow-y-auto"
+      >
+        <div class="mb-6">
+          <div class="mb-2 flex items-center gap-3">
+            {group.id === "training" ? (
+              <Terminal class="size-6 text-primary" />
+            ) : (
+              <Award class="size-6 text-primary" />
+            )}
+
+            <h3 class="font-heading text-2xl font-semibold">
+              {group.title}
+            </h3>
+          </div>
+
+          <p class="text-sm text-base-content/75">
+            {group.subtitle}
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          {group.items.map((item) => (
+            <details
+              name={`recognition-accordion-${group.id}`}
+              class="group rounded-lg border border-base-300
+                     bg-base-200"
+            >
+              <summary
+                class="flex cursor-pointer list-none items-center
+                       gap-3 p-4 [&::-webkit-details-marker]:hidden"
+              >
+                <div class="min-w-0 flex-1">
+                  <h4 class="font-semibold">
+                    {item.title}
+                  </h4>
+
+                  <p class="text-sm text-primary">
+                    {item.organization}
+                  </p>
+
+                  {item.date && (
+                    <p class="mt-1 text-xs text-base-content/65">
+                      {item.date}
+                    </p>
+                  )}
+                </div>
+
+                <ChevronDown
+                  class="size-5 shrink-0 text-base-content/60
+                         transition-transform group-open:rotate-180"
+                />
+              </summary>
+
+              <div class="border-t border-base-300 px-4 py-4">
+                <div class="space-y-3 text-sm leading-relaxed">
+                  {item.description.map((paragraph) => (
+                    <p>{paragraph}</p>
+                  ))}
+                </div>
+
+                {item.highlights && item.highlights.length > 0 && (
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    {item.highlights.map((highlight) => (
+                      <span
+                        class="badge badge-primary badge-outline
+                               badge-sm"
+                      >
+                        {highlight}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {item.link && (
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-ghost btn-sm mt-4 gap-2"
+                  >
+                    View Supporting Profile
+                    <ExternalLink class="size-4" />
+                  </a>
+                )}
+              </div>
+            </details>
+          ))}
+        </div>
+
+        <div class="modal-action">
+          <form method="dialog">
+            <button class="btn">
+              Close
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <form method="dialog" class="modal-backdrop">
+        <button aria-label="Close dialog">Close</button>
+      </form>
+    </dialog>
+  ))}
+</div>

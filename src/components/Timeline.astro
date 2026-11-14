@@ -13,8 +13,10 @@ interface TimelineEntry {
   id: string;
   title: string;
   subtitle: string;
-  startDate: Date;
+  startDate?: Date;
   endDate?: Date;
+  dateLabel?: string;
+  ongoing?: boolean;
   logo?: ImageMetadata;
   location?: string;
   skills?: string[];
@@ -38,47 +40,41 @@ const {
   sectionSubtitle,
 } = Astro.props;
 
-// Display settings
-// TEMPORARY TEST VALUE: 3
-// After verification, this becomes 4.
 const initialVisibleCount = 4;
 
-// Work and Education use different icons.
 const IconComponent =
-  collection === "work"
-    ? BriefcaseBusiness
-    : GraduationCap;
+  collection === "work" ? BriefcaseBusiness : GraduationCap;
 
-// Date validation
-const validTime = (date?: Date) =>
-  date instanceof Date && !Number.isNaN(date.getTime())
+function validTime(date?: Date): number {
+  return date instanceof Date && !Number.isNaN(date.getTime())
     ? date.getTime()
     : 0;
+}
 
-// Sort timeline entries.
 const sortedEntries = [...entries].sort((a, b) => {
   if (collection === "education") {
-    const aOngoing = !a.endDate;
-    const bOngoing = !b.endDate;
-
-    if (aOngoing !== bOngoing) {
-      return aOngoing ? -1 : 1;
+    if (Boolean(a.ongoing) !== Boolean(b.ongoing)) {
+      return a.ongoing ? -1 : 1;
     }
   }
 
   return validTime(b.startDate) - validTime(a.startDate);
 });
 
-// Format employment and education dates.
-function formatPeriod(startDate: Date, endDate?: Date) {
+function formatPeriod(
+  startDate?: Date,
+  endDate?: Date
+): string {
+  if (!validTime(startDate)) {
+    return "Date unavailable";
+  }
+
   const options: Intl.DateTimeFormatOptions = {
     month: "short",
     year: "numeric",
   };
 
-  const start = validTime(startDate)
-    ? startDate.toLocaleDateString("en-US", options)
-    : "Date unavailable";
+  const start = startDate!.toLocaleDateString("en-US", options);
 
   const end = validTime(endDate)
     ? endDate!.toLocaleDateString("en-US", options)
@@ -87,9 +83,8 @@ function formatPeriod(startDate: Date, endDate?: Date) {
   return `${start} – ${end}`;
 }
 
-// Calculate completed durations.
 function calculateDuration(
-  startDate: Date,
+  startDate?: Date,
   endDate?: Date
 ): string | null {
   if (!validTime(startDate) || !validTime(endDate)) {
@@ -97,30 +92,30 @@ function calculateDuration(
   }
 
   const totalMonths =
-    (endDate!.getFullYear() - startDate.getFullYear()) * 12 +
-    (endDate!.getMonth() - startDate.getMonth()) +
+    (endDate!.getFullYear() - startDate!.getFullYear()) * 12 +
+    (endDate!.getMonth() - startDate!.getMonth()) +
     1;
 
   if (totalMonths <= 0) return null;
 
   const years = Math.floor(totalMonths / 12);
   const months = totalMonths % 12;
-
   const parts: string[] = [];
 
   if (years > 0) {
-    parts.push(
-      `${years} yr${years === 1 ? "" : "s"}`
-    );
+    parts.push(`${years} yr${years === 1 ? "" : "s"}`);
   }
 
   if (months > 0) {
-    parts.push(
-      `${months} mo${months === 1 ? "" : "s"}`
-    );
+    parts.push(`${months} mo${months === 1 ? "" : "s"}`);
   }
 
   return `(${parts.join(" ")})`;
+}
+
+function displayDate(entry: TimelineEntry): string {
+  return entry.dateLabel ??
+    formatPeriod(entry.startDate, entry.endDate);
 }
 ---
 
@@ -133,8 +128,6 @@ function calculateDuration(
   }
 >
   <div class="mx-auto max-w-5xl">
-
-    <!-- Section heading -->
     <div class="mb-12 text-center">
       <h2 class="font-heading text-4xl font-semibold">
         {sectionTitle}
@@ -152,9 +145,7 @@ function calculateDuration(
     {
       variant === "timeline" ? (
         <>
-          <!-- Work Experience: alternating timeline -->
           <ul class="timeline timeline-vertical timeline-snap-icon">
-
             {sortedEntries.map((entry, index) => (
               <li
                 class={
@@ -190,10 +181,7 @@ function calculateDuration(
                   <time
                     class="block text-sm text-base-content/70 font-caption"
                   >
-                    {formatPeriod(
-                      entry.startDate,
-                      entry.endDate
-                    )}
+                    {displayDate(entry)}
 
                     {
                       calculateDuration(
@@ -213,7 +201,6 @@ function calculateDuration(
                   <div class="card bg-base-200 shadow-lg mt-2">
                     <div class="card-body">
                       <div class="flex items-center gap-4">
-
                         {
                           entry.logo && (
                             <div class="avatar">
@@ -222,7 +209,7 @@ function calculateDuration(
                               >
                                 <Image
                                   src={entry.logo}
-                                  alt={entry.title}
+                                  alt={`${entry.subtitle} logo`}
                                   class="w-full h-full object-contain"
                                 />
                               </div>
@@ -273,7 +260,6 @@ function calculateDuration(
             ))}
           </ul>
 
-          <!-- Reveal older employment entries -->
           {
             collection === "work" &&
             sortedEntries.length > initialVisibleCount && (
@@ -290,25 +276,20 @@ function calculateDuration(
             )
           }
 
-          <!-- Detail modals for Work Experience -->
           {sortedEntries.map((entry) => (
             <dialog
               id={`modal-${collection}-${entry.id}`}
               class="modal"
             >
               <div class="modal-box max-w-2xl">
-
-                <!-- Modal header -->
                 <div class="flex items-center gap-4 mb-5">
                   {
                     entry.logo && (
                       <div class="avatar">
-                        <div
-                          class="w-16 h-16 mask mask-squircle"
-                        >
+                        <div class="w-16 h-16 mask mask-squircle">
                           <Image
                             src={entry.logo}
-                            alt={entry.title}
+                            alt={`${entry.subtitle} logo`}
                             class="w-full h-full object-contain"
                           />
                         </div>
@@ -328,15 +309,11 @@ function calculateDuration(
                     </p>
 
                     <p class="text-sm text-base-content/70">
-                      {formatPeriod(
-                        entry.startDate,
-                        entry.endDate
-                      )}
+                      {displayDate(entry)}
                     </p>
                   </div>
                 </div>
 
-                <!-- Skills -->
                 {
                   entry.skills &&
                   entry.skills.length > 0 && (
@@ -348,7 +325,6 @@ function calculateDuration(
                   )
                 }
 
-                <!-- Description -->
                 <div class="space-y-4 text-base leading-relaxed">
                   {
                     entry.paragraphs?.map((paragraph) => (
@@ -357,7 +333,6 @@ function calculateDuration(
                   }
                 </div>
 
-                <!-- Modal controls -->
                 <div class="modal-action">
                   {
                     entry.link && (
@@ -381,10 +356,7 @@ function calculateDuration(
                 </div>
               </div>
 
-              <form
-                method="dialog"
-                class="modal-backdrop"
-              >
+              <form method="dialog" class="modal-backdrop">
                 <button>Close</button>
               </form>
             </dialog>
@@ -393,22 +365,20 @@ function calculateDuration(
       ) : (
         <ul class="list bg-base-100 rounded-box shadow-lg">
           {sortedEntries.map((entry) => (
-            <li
-              class="border-b border-base-300 last:border-0"
-            >
-              <details class="collapse">
+            <li class="border-b border-base-300 last:border-0">
+              <details
+                name="education-credentials"
+                class="collapse"
+              >
                 <summary class="collapse-title">
                   <div class="flex items-center gap-4">
-
                     {
                       entry.logo && (
                         <div class="avatar">
-                          <div
-                            class="w-12 h-12 mask mask-squircle"
-                          >
+                          <div class="w-12 h-12 mask mask-squircle">
                             <Image
                               src={entry.logo}
-                              alt={entry.title}
+                              alt={`${entry.subtitle} logo`}
                               class="w-full h-full object-contain"
                             />
                           </div>
@@ -427,19 +397,14 @@ function calculateDuration(
                     </div>
 
                     <time
-                      class="text-sm text-base-content/70 font-caption"
+                      class="text-sm text-base-content/70 font-caption text-right"
                     >
-                      {formatPeriod(
-                        entry.startDate,
-                        entry.endDate
-                      )}
+                      {displayDate(entry)}
                     </time>
                   </div>
                 </summary>
 
                 <div class="collapse-content">
-
-                  <!-- Education description -->
                   <div class="space-y-3 text-base">
                     {
                       entry.paragraphs?.map((paragraph) => (
@@ -448,7 +413,6 @@ function calculateDuration(
                     }
                   </div>
 
-                  <!-- Education skills -->
                   {
                     entry.skills &&
                     entry.skills.length > 0 && (
@@ -460,6 +424,19 @@ function calculateDuration(
                     )
                   }
 
+                  {
+                    entry.link && (
+                      <a
+                        href={entry.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-ghost btn-sm mt-4 gap-2"
+                      >
+                        View Credential
+                        <ExternalLink class="size-4" />
+                      </a>
+                    )
+                  }
                 </div>
               </details>
             </li>

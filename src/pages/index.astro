@@ -1,15 +1,22 @@
+
 ---
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
+import Projects from "../components/Projects.astro";
+import Timeline from "../components/Timeline.astro";
+import RecognitionHub from "../components/RecognitionHub.astro";
+
 import aboutPhoto from "../assets/ElectroLock.png";
 import herophoto from "../assets/Digital_Security.png";
-import Projects from "../components/Projects.astro";
 import projectImage from "../assets/Digital_Security.png";
+
 import amazonLogo from "../assets/logos/amazon.png";
 import instacartLogo from "../assets/logos/instacart.png";
 import WFMLogo from "../assets/logos/WFM.svg";
-import Timeline from "../components/Timeline.astro";
+import stPhilipsLogo from "../assets/logos/spc-icon.jpeg";
+import googleLogo from "../assets/logos/google-icon.jpeg";
+
 import type { ComponentProps } from "astro/types";
 
 const hero = {
@@ -78,13 +85,11 @@ const projects = [
   },
 ];
 
-
-
 const work = [
   {
     id: "amazon-it-logistics",
     title: "IT Logistics Associate",
-    subtitle: "Amazon", 
+    subtitle: "Amazon",
     location: "San Antonio, TX USA",
     logo: amazonLogo,
     startDate: new Date(2023, 4, 1),
@@ -96,8 +101,8 @@ const work = [
       "Security Baselines",
     ],
     paragraphs: [
-      "Standardized device imaging, preparation, and deployment procedures across a 12-site regional footprint, reducing configuration errors and accelerating onboarding through consistent, security-hardened baselines.",
-      "Prepared, transported, and securely destroyed IT assets and media in accordance with InfoSec policy, safeguarding data throughout the asset lifecycle.",
+      "• Standardized device imaging, preparation, and deployment procedures across a 12-site regional footprint, reducing configuration errors and accelerating onboarding through consistent, security-hardened baselines.",
+      "• Prepared, transported, and securely destroyed IT assets and media in accordance with InfoSec policy, safeguarding data throughout the asset lifecycle.",
     ],
   },
   {
@@ -113,8 +118,8 @@ const work = [
       "Order Fulfillment",
     ],
     paragraphs: [
-      "Communicated proactively with customers to ensure accurate and prompt order fulfillment.",
-      "Handled customer payment and personal information securely with care and discretion.",
+      "• Communicated proactively with customers to ensure accurate and prompt order fulfillment.",
+      "• Handled customer payment and personal information securely with care and discretion.",
     ],
   },
   {
@@ -132,8 +137,8 @@ const work = [
       "Inventory Management",
     ],
     paragraphs: [
-      "Directed daily kitchen operations and HACCP food safety compliance for a 45-member production team.",
-      "Managed inventory, stock rotation, and shrink control while maintaining quality and safety standards.",
+      "• Directed daily kitchen operations and HACCP food safety compliance for a 45-member production team.",
+      "• Managed inventory, stock rotation, and shrink control while maintaining quality and safety standards.",
     ],
   },
   {
@@ -151,14 +156,182 @@ const work = [
       "Training",
     ],
     paragraphs: [
-      "Conducted on-site regulatory and brand-standard audits across the Southwest region, evaluating compliance with local, state, and national safety and certification requirements, including OSHA and food safety credentialing.",
-      "Delivered team training to close certification gaps ahead of regulatory deadlines and new store openings, reinforcing accountability across departments.",
+      "• Conducted on-site regulatory and brand-standard audits across the Southwest region, evaluating compliance with local, state, and national safety and certification requirements, including OSHA and food safety credentialing.",
+      "• Delivered team training to close certification gaps ahead of regulatory deadlines and new store openings, reinforcing accountability across departments.",
     ],
   },
 ];
 
+const education = [
+  {
+    id: "st-philips-bat",
+    title: "Bachelor of Applied Technology in Cybersecurity",
+    subtitle: "St. Philip's College",
+    logo: stPhilipsLogo,
+    dateLabel: "Expected May 2028",
+    ongoing: true,
+    location: "San Antonio, TX",
+    skills: [
+      "Cybersecurity",
+      "Security Operations",
+      "Risk Management",
+    ],
+    paragraphs: [
+      "Currently pursuing a Bachelor of Applied Technology in Cybersecurity at St. Philip's College in San Antonio, Texas.",
+      "Cumulative GPA: 3.77. Anticipated graduation: May 2028.",
+    ],
+  },
+  {
+    id: "cyber-first-responders",
+    title: "Cyber First Responders — Occupational Skills Award",
+    subtitle: "St. Philip's College",
+    logo: stPhilipsLogo,
+    startDate: new Date(2026, 7, 1),
+    dateLabel: "Aug 2026",
+    paragraphs: [
+      "Earned the Cyber First Responders Occupational Skills Award from St. Philip's College in August 2026.",
+    ],
+  },
+  {
+    id: "google-cybersecurity",
+    title: "Google Cybersecurity Professional Certificate",
+    subtitle: "Google",
+    logo: googleLogo,
+    startDate: new Date(2026, 5, 1),
+    dateLabel: "Jun 2026",
+    paragraphs: [
+      "Completed the Google Cybersecurity Professional Certificate in June 2026.",
+    ],
+  },
+  {
+    id: "it-cybersecurity-level-one",
+    title: "Information Technology Cybersecurity Specialist, Level 1 Certificate",
+    subtitle: "St. Philip's College",
+    logo: stPhilipsLogo,
+    startDate: new Date(2025, 11, 1),
+    dateLabel: "Dec 2025",
+    paragraphs: [
+      "Earned the Information Technology Cybersecurity Specialist, Level 1 Certificate from St. Philip's College in December 2025.",
+    ],
+  },
+];
 
+const training = [
+  {
+    id: "tryhackme",
+    title: "TryHackMe — Independent Cybersecurity Training",
+    organization: "TryHackMe",
+    date: "Ongoing",
+    description: [
+      "Hands-on cybersecurity training through guided rooms, practical exercises, and independent problem-solving.",
+      "Achieved a top 1% global ranking with 257 completed rooms and 49 badges, as recorded on my résumé.",
+    ],
+    highlights: [
+      "Top 1% Globally",
+      "257 Rooms",
+      "49 Badges",
+    ],
+    link: "https://tryhackme.com/p/hello-im-ernest",
+  },
+  {
+    id: "cyber-quests-fall-2026",
+    title: "Cyber Quests — Fall 2026",
+    organization: "US Cyber Challenge",
+    date: "October 2026",
+    description: [
+      "Participated in the Fall 2026 Cyber Quests competition, completing 28 of 29 challenges.",
+      "The competition tested applied problem-solving under time constraints.",
+    ],
+    highlights: [
+      "28 / 29 Challenges",
+      "National Competition",
+    ],
+  },
+  {
+    id: "ncl-fall-2026",
+    title: "National Cyber League — Fall 2026",
+    organization: "National Cyber League",
+    date: "Fall 2026",
+    description: [
+      "Participated in the Fall 2026 NCL competition season, including the Individual Game and Team Game.",
+      "Developed practical experience through cybersecurity challenges and independent preparation in the NCL Gym.",
+    ],
+    highlights: [
+      "CTF",
+      "Individual Game",
+      "Team Game",
+    ],
+  },
+];
 
+const honors = [
+  {
+    id: "presidents-honors-list",
+    title: "President's Honors List",
+    organization: "St. Philip's College",
+    date: "Six consecutive semesters",
+    description: [
+      "Recognized for sustained academic achievement while pursuing cybersecurity education.",
+      "Maintained a cumulative GPA of 3.77.",
+    ],
+    highlights: [
+      "Six Consecutive Semesters",
+      "3.77 GPA",
+    ],
+  },
+  {
+    id: "hsf-scholar",
+    title: "HSF Scholar",
+    organization: "Hispanic Scholarship Fund",
+    date: "2025–2026",
+    description: [
+      "Recognized through the Hispanic Scholarship Fund Scholar program, as listed on my résumé.",
+    ],
+    highlights: ["HSF Scholar"],
+  },
+  {
+    id: "fall-2026-scholarships",
+    title: "Academic Scholarships — Fall 2026",
+    organization: "St. Philip's College & Scholarship Programs",
+    date: "Fall 2026",
+    description: [
+      "Received the Dr. Adena Williams Loston Presidential Scholarship, Enno Jean Cottrell Scholarship, Ida V. Holland Educational Scholarship, and J. Kent Trinkle Scholarship.",
+    ],
+    highlights: [
+      "Academic Recognition",
+      "Scholarships",
+    ],
+  },
+  {
+    id: "other-scholarships",
+    title: "Additional Scholarship Recognition",
+    organization: "Kia America, Last Mile Education Fund & St. Philip's College",
+    date: "Fall 2025 – Spring 2026",
+    description: [
+      "Received the Kia America Accelerate the Good Scholarship in Spring 2026.",
+      "Received the Last Mile Education Fund Scholarship and St. Philip's College Alumni Scholarship in Fall 2025.",
+    ],
+    highlights: [
+      "Kia America",
+      "Last Mile Education Fund",
+      "Alumni Scholarship",
+    ],
+  },
+  {
+    id: "cyber-tigers-leadership",
+    title: "Cyber Tigers — Student Leadership",
+    organization: "St. Philip's College",
+    date: "Spring 2025 – Present",
+    description: [
+      "Serving as Secretary of Cyber Tigers, contributing to peer learning, cybersecurity awareness initiatives, and community service.",
+    ],
+    highlights: [
+      "Student Leadership",
+      "Cybersecurity Awareness",
+      "Community Service",
+    ],
+  },
+];
 ---
 
 <Layout>
@@ -173,4 +346,21 @@ const work = [
     sectionTitle="Work Experience"
     sectionSubtitle="A career built on operations, compliance, and technology."
   />
-</Layout>œœ
+
+  <div class="bg-base-200 px-4 pt-24 pb-24">
+    <div class="-mt-24">
+      <Timeline
+        collection="education"
+        variant="list"
+        entries={education}
+        sectionTitle="Education & Certifications"
+        sectionSubtitle="Academic foundations and professional credentials."
+      />
+    </div>
+
+    <RecognitionHub
+      training={training}
+      honors={honors}
+    />
+  </div>
+</Layout>
