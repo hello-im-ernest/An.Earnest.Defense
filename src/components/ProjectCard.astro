@@ -1,15 +1,17 @@
+
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 import SkillBadge from "./SkillBadge.astro";
-import { ExternalLink, Eye } from "@lucide/astro";
+import { ExternalLink } from "@lucide/astro";
 import Github from "./icons/GitHub.astro";
 
 export interface Project {
   id: string;
   title: string;
   description: string;
-  image: ImageMetadata;
+  image?: ImageMetadata;
+  video?: string;
   startDate: Date;
   endDate?: Date;
   featured: boolean;
@@ -26,59 +28,101 @@ interface Props {
 
 const { project, categoryLabel } = Astro.props;
 
-function formatPeriod(startDate: Date, endDate?: Date) {
+function formatProjectStatus(startDate: Date, endDate?: Date) {
   const options: Intl.DateTimeFormatOptions = {
     month: "short",
     year: "numeric",
   };
 
-  const start = startDate.toLocaleDateString("en-US", options);
-  const end = endDate
-    ? endDate.toLocaleDateString("en-US", options)
-    : "Present";
+  if (endDate) {
+    return `Completed · ${endDate.toLocaleDateString("en-US", options)}`;
+  }
 
-  return `${start} - ${end}`;
+  return `In Progress · ${startDate.toLocaleDateString("en-US", options)}`;
 }
 
+const activeDate = project.endDate ?? project.startDate;
 const detailsUrl = `/projects/${project.id}`;
 ---
 
-<article class="card bg-base-100 shadow-xl hover:shadow-2xl transition-shadow overflow-hidden">
-
+<article
+  class="card bg-base-200 shadow-md hover:shadow-xl
+         transition-shadow overflow-hidden"
+>
   {
-    project.detailsAvailable ? (
-      <a
-        class="hover:opacity-80 transition-opacity"
-        href={detailsUrl}
-      >
-        <figure class="aspect-video">
-          <Image
-            src={project.image}
-            alt={project.title}
-            class="w-full h-full object-cover"
-            width={600}
-            height={400}
-          />
+    (project.video || project.image) && (
+      project.detailsAvailable ? (
+        <a
+          class="hover:opacity-80 transition-opacity"
+          href={detailsUrl}
+          aria-label={`View ${project.title} details`}
+        >
+          <figure class="aspect-video bg-base-300">
+            {
+              project.video ? (
+                <video
+                  src={project.video}
+                  poster={project.image?.src}
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  class="w-full h-full object-cover"
+                />
+              ) : (
+                project.image && (
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    class="class="w-full h-full object-contain""
+                    width={600}
+                    height={400}
+                  />
+                )
+              )
+            }
+          </figure>
+        </a>
+      ) : (
+        <figure class="aspect-video bg-base-300">
+          {
+            project.video ? (
+              <video
+                src={project.video}
+                poster={project.image?.src}
+                autoplay
+                loop
+                muted
+                playsinline
+                class="w-full h-full object-cover"
+              />
+            ) : (
+              project.image && (
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  class="class="w-full h-full object-contain""
+                  width={600}
+                  height={400}
+                />
+              )
+            )
+          }
         </figure>
-      </a>
-    ) : (
-      <figure class="aspect-video">
-        <Image
-          src={project.image}
-          alt={project.title}
-          class="w-full h-full object-cover"
-          width={600}
-          height={400}
-        />
-      </figure>
+      )
     )
   }
 
   <div class="card-body">
-    <h3 class="card-title font-heading hover:text-primary transition-colors">
+    <h3
+      class="card-title font-heading text-xl font-semibold
+             hover:text-primary transition-colors"
+    >
       {
         project.detailsAvailable ? (
-          <a href={detailsUrl}>{project.title}</a>
+          <a href={detailsUrl}>
+            {project.title}
+          </a>
         ) : (
           project.title
         )
@@ -86,20 +130,23 @@ const detailsUrl = `/projects/${project.id}`;
     </h3>
 
     <div class="flex items-center gap-2 flex-wrap">
-      <time class="text-sm text-base-content/60">
-        {formatPeriod(project.startDate, project.endDate)}
+      <time
+        datetime={activeDate.toISOString()}
+        class="font-mono text-xs tracking-wide text-base-content/60"
+      >
+        {formatProjectStatus(project.startDate, project.endDate)}
       </time>
 
       {
         categoryLabel && (
-          <span class="badge badge-outline badge-sm">
+          <span class="badge badge-outline badge-sm font-mono">
             {categoryLabel}
           </span>
         )
       }
     </div>
 
-    <p class="text-base-content/80">
+    <p class="font-sans text-base leading-relaxed text-base-content/85">
       {project.description}
     </p>
 
@@ -137,20 +184,6 @@ const detailsUrl = `/projects/${project.id}`;
             <Github class="size-4" />
             Source
           </a>
-        )
-      }
-
-      {
-        project.detailsAvailable && (
-          <div class="tooltip" data-tip="View project details">
-            <a
-              href={detailsUrl}
-              class="btn btn-sm btn-primary"
-              aria-label={`View ${project.title} details`}
-            >
-              <Eye class="size-4" />
-            </a>
-          </div>
         )
       }
     </div>

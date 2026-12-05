@@ -2,10 +2,10 @@
 ---
 import "../styles/global.css";
 
-import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
 import FabFlower from "../components/FabFlower.astro";
 import Dock from "../components/Dock.astro";
+import ThreatLabLauncher from "../components/ThreatLabLauncher.astro";
 
 interface Props {
   title?: string;
@@ -17,6 +17,12 @@ const {
   description =
     "Exploring cybersecurity, defensive architecture, and information security through projects, experience, and education.",
 } = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+const challengePath = `${base}challenge/`;
+
+const isChallengePage =
+  Astro.url.pathname.replace(/\/?$/, "/") === challengePath;
 ---
 
 <!doctype html>
@@ -28,15 +34,8 @@ const {
       content="width=device-width, initial-scale=1"
     />
 
-    <meta
-      name="description"
-      content={description}
-    />
-
-    <meta
-      name="generator"
-      content={Astro.generator}
-    />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
 
     <link
       rel="icon"
@@ -52,44 +51,31 @@ const {
       property="og:description"
       content={description}
     />
-    <meta
-      property="og:type"
-      content="website"
-    />
-    <meta
-      property="og:url"
-      content={Astro.url.href}
-    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.url.href} />
 
     <!-- Social Media -->
-    <meta
-      name="twitter:card"
-      content="summary"
-    />
-    <meta
-      name="twitter:title"
-      content={title}
-    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
     <meta
       name="twitter:description"
       content={description}
     />
   </head>
 
-  <body
-    class="min-h-screen bg-base-100 text-base-content"
-  >
+  <body class="min-h-screen bg-base-100 text-base-content">
     <div id="top"></div>
 
     <main id="main-content">
       <slot />
     </main>
 
-    <Contact />
     <Footer />
 
     <FabFlower />
     <Dock />
+
+    {!isChallengePage && <ThreatLabLauncher />}
 
     <style is:global>
       html {
@@ -98,7 +84,7 @@ const {
 
       @media (max-width: 1023px) {
         body {
-          padding-bottom: 4.5rem;
+          padding-bottom: 5rem;
         }
       }
 

@@ -24,7 +24,7 @@ const hero = {
   title: "An.Earnest.Defense | A Cyberfolio",
   tagline: "Building Skills | Defending Systems | Creating Impact",
   description:
-    "I bridge the gap between complex technical security and high-stakes operational resilience. I'm building expertise in cybersecurity, defensive architecture, and risk management.",
+    "I'm drawn to what most ignore until it fails: the invisible infrastructure that powers modern organizations. I approach security with offensive insight to drive defensive foresight—deconstructing vulnerabilities to engineer resilient defenses using secure-by-design principles & Zero-Trust frameworks, so no single points of failure can bring it all down.",
   avatar: herophoto,
   socialLinks: [
     {
@@ -33,7 +33,7 @@ const hero = {
       label: "Email",
     },
     {
-      url: "https://hello-im-ernest.github.io/",
+      url: "https://github.com/hello-im-ernest",
       icon: "GitHub",
       label: "GitHub",
     },
@@ -47,21 +47,16 @@ const hero = {
       icon: "Tryhackme",
       label: "TryHackMe",
     },
-    {
-      url: "/resume.pdf",
-      icon: "FileText",
-      label: "Résumé",
-    },
   ],
 } satisfies ComponentProps<typeof Hero>["hero"];
 
 const about = {
   title: "About Me",
+  subtitle: "My Approach to Security",
   photo: aboutPhoto,
   paragraphs: [
-    "My path into cybersecurity began with a curiosity about how systems fail and what can prevent those failures from happening again.",
-    "After nearly two decades in operations and compliance, I returned to college to build on that experience through cybersecurity, network defense, and risk management.",
-    "My long-term goal is to become an Information Security Architect, helping organizations develop secure-by-design systems grounded in resilience, defense-in-depth, and sound security practices.",
+    "Security architecture is the blueprint that decides whether a system withstands an attack or just survives one. With a background managing IT logistics and compliance audits, I ask that question of every system: does this hold together under pressure, or does it just look secure on paper?",
+    "Governance, Risk, and Compliance isn't a checkbox exercise to me — it's the foundation every packet and permission gets built on. That's the thinking behind Defense in Depth: no single control is infallible, so resilience means redundant, overlapping layers, from rigorous IAM to real-time detection with tools like Snort 3.",
   ],
 };
 
@@ -82,6 +77,23 @@ const projects = [
       "Git",
     ],
     detailsAvailable: false,
+  },
+  {
+    id: "secure-openvpn-architecture",
+    title: "Secure Remote Access: OpenVPN Architecture & Threat Modeling",
+    description:
+      "A proposed organizational VPN architecture combining modern cryptography, mutual certificate authentication, and MFA, evaluated against three realistic attack scenarios.",
+    startDate: new Date(2026, 9, 30),
+    endDate: new Date(2026, 9, 30),
+    featured: true,
+    skills: [
+      "OpenVPN",
+      "TLS 1.3",
+      "AES-256-GCM",
+      "MFA",
+      "Threat Modeling",
+    ],
+    detailsAvailable: true,
   },
 ];
 
@@ -336,19 +348,39 @@ const honors = [
 
 <Layout>
   <Hero hero={hero} />
-  <About {...about} />
-  <Projects projects={projects} />
 
-  <Timeline
-    collection="work"
-    variant="timeline"
-    entries={work}
-    sectionTitle="Work Experience"
-    sectionSubtitle="A career built on operations, compliance, and technology."
-  />
+  <section
+    id="about"
+    class="min-h-screen flex flex-col justify-center px-4 py-24"
+  >
+    <About {...about} />
+  </section>
 
-  <div class="bg-base-200 px-4 pt-24 pb-24">
-    <div class="-mt-24">
+  <section
+    id="projects"
+    class="min-h-screen flex flex-col justify-center px-4 py-24"
+  >
+    <Projects projects={projects} />
+  </section>
+
+  <section
+    id="work"
+    class="min-h-screen flex flex-col justify-center px-4 py-24"
+  >
+    <Timeline
+      collection="work"
+      variant="timeline"
+      entries={work}
+      sectionTitle="Work Experience"
+      sectionSubtitle="A career built on operations, compliance, and technology."
+    />
+  </section>
+
+  <section
+    id="education"
+    class="min-h-screen flex flex-col justify-center px-4 py-24"
+  >
+    <div class="w-full max-w-6xl mx-auto flex flex-col gap-20 lg:gap-24">
       <Timeline
         collection="education"
         variant="list"
@@ -356,11 +388,11 @@ const honors = [
         sectionTitle="Education & Certifications"
         sectionSubtitle="Academic foundations and professional credentials."
       />
-    </div>
 
-    <RecognitionHub
-      training={training}
-      honors={honors}
-    />
-  </div>
+      <RecognitionHub
+        training={training}
+        honors={honors}
+      />
+    </div>
+  </section>
 </Layout>

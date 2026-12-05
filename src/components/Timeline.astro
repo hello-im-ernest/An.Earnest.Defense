@@ -119,14 +119,7 @@ function displayDate(entry: TimelineEntry): string {
 }
 ---
 
-<section
-  id={collection}
-  class={
-    collection === "work"
-      ? "px-4 py-24 bg-base-100"
-      : "px-4 py-24 bg-base-200"
-  }
->
+<section class="bg-transparent px-4 py-24">
   <div class="mx-auto max-w-5xl">
     <div class="mb-12 text-center">
       <h2 class="font-heading text-4xl font-semibold">
@@ -204,9 +197,7 @@ function displayDate(entry: TimelineEntry): string {
                         {
                           entry.logo && (
                             <div class="avatar">
-                              <div
-                                class="w-12 h-12 mask mask-squircle"
-                              >
+                              <div class="w-12 h-12 mask mask-squircle">
                                 <Image
                                   src={entry.logo}
                                   alt={`${entry.subtitle} logo`}
@@ -228,9 +219,7 @@ function displayDate(entry: TimelineEntry): string {
 
                           {
                             entry.location && (
-                              <p
-                                class="text-sm text-base-content/70"
-                              >
+                              <p class="text-sm text-base-content/70">
                                 {entry.location}
                               </p>
                             )
@@ -298,9 +287,7 @@ function displayDate(entry: TimelineEntry): string {
                   }
 
                   <div>
-                    <h3
-                      class="font-heading text-xl font-semibold"
-                    >
+                    <h3 class="font-heading text-xl font-semibold">
                       {entry.title}
                     </h3>
 

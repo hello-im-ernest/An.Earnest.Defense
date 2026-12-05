@@ -1,31 +1,106 @@
 
 ---
+import { ArrowUpRight } from "@lucide/astro";
+
 const year = new Date().getFullYear();
+const email = "hello.im.ernest@gmail.com";
 ---
 
 <footer
-  id="footer"
-  class="border-t border-base-300 bg-base-200 px-4 py-5"
+  id="contact"
+  aria-labelledby="contact-heading"
+  class="border-t border-base-300 bg-base-200/80 px-4 py-8"
 >
-  <div
-    class="mx-auto flex max-w-5xl flex-col items-center
-           justify-between gap-3 text-center
-           sm:flex-row sm:gap-4"
-  >
-    <p class="text-xs text-base-content/65">
-      © {year} Ernest B. Hernandez
-    </p>
+  <div class="mx-auto max-w-5xl">
 
-    <span class="font-heading text-sm font-semibold text-base-content">
-      An.Earnest.Defense
-    </span>
-
-    <a
-      href="#top"
-      class="text-xs text-primary transition-colors
-             hover:text-primary/75"
+    <!-- Compact contact strip -->
+    <div
+      class="flex flex-col items-center justify-between gap-5
+             sm:flex-row sm:gap-6"
     >
-      Back to top ↑
-    </a>
+      <h2
+        id="contact-heading"
+        class="font-heading text-2xl font-semibold text-primary
+               sm:text-3xl"
+      >
+        Get in Touch
+      </h2>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+
+        <a
+          href={`mailto:${email}`}
+          class="btn btn-primary btn-sm gap-2"
+          aria-label="Send an email"
+        >
+          <img
+            src="/icons/email.png"
+            alt=""
+            aria-hidden="true"
+            class="size-4 object-contain"
+            width="16"
+            height="16"
+          />
+
+          Say Hello
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/hello-im-ernest/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline btn-sm gap-2"
+          aria-label="Visit LinkedIn profile"
+        >
+          <img
+            src="/icons/LI-In-Bug.png"
+            alt=""
+            aria-hidden="true"
+            class="size-4 object-contain"
+            width="16"
+            height="16"
+          />
+
+          LinkedIn
+
+          <ArrowUpRight
+            class="size-4"
+            aria-hidden="true"
+          />
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Compact footer -->
+    <div
+      id="footer"
+      class="mt-7 grid grid-cols-1 items-center gap-3
+             border-t border-base-300 pt-5 text-center
+             sm:grid-cols-3"
+    >
+      <p
+        class="text-xs text-base-content/65
+               sm:justify-self-start"
+      >
+        © {year} Ernest B. Hernandez
+      </p>
+
+      <span
+        class="font-heading text-sm font-semibold text-base-content
+               sm:justify-self-center"
+      >
+        An.Earnest.Defense
+      </span>
+
+      <a
+        href="#top"
+        class="text-xs text-primary transition-colors
+               hover:text-primary/75 sm:justify-self-end"
+      >
+        Back to top ↑
+      </a>
+    </div>
+
   </div>
 </footer>

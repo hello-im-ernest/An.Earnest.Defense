@@ -23,14 +23,13 @@ interface Props {
 const { hero } = Astro.props;
 ---
 
-<section class="hero min-h-screen">
+<section class="hero min-h-dvh flex items-center justify-center px-4 py-20 lg:py-0">
   <div
     class="hero-content w-full max-w-6xl
          flex-col lg:flex-row-reverse
          items-center justify-between
          gap-12 lg:gap-20"
   >
-
     <div class="hover-3d">
       <figure class="w-60 lg:w-76 mask mask-squircle">
         <Image
@@ -46,54 +45,55 @@ const { hero } = Astro.props;
       <div></div><div></div><div></div><div></div>
     </div>
 
-    <div class="w-full lg:w-140 lg:max-w-140 min-w-0 text-center lg:text-left">
-      <h1 class="text-4xl lg:text-5xl font-bold mb-3">
+    <div class="w-full lg:w-152 lg:max-w-152 min-w-0 text-center lg:text-left">
+      <h1 class="text-5xl lg:text-[56px] font-bold mb-3">
         Hi, I'm {hero.name}
       </h1>
 
       <p
-        class="text-xl lg:text-2xl text-base-content/80 mb-2"
+        class="font-sans text-2xl lg:text-[27px] font-medium text-base-content mb-2"
         set:html={parseInlineLinks(hero.title)}
       />
 
-      <div class="inline-block max-w-full">
-        <p class="text-sm text-base-content/70">
-          {hero.tagline}
-        </p>
-        <hr class="border-t border-base-content/20 w-full my-4" />
-      </div>
+      <p class="font-mono text-xs sm:text-[15px] lg:text-base tracking-wide text-base-content/80">
+        {hero.tagline}
+      </p>
+
+      <hr class="border-t border-base-content/40 w-full max-w-143 my-4 mx-auto lg:mx-0" />
 
       {
         hero.location && (
-          <p class="text-sm text-base-content/60 mb-4">
+          <p class="font-mono text-xs text-base-content/60 mb-4">
             {hero.location}
           </p>
         )
       }
 
       <p
-        class="text-base leading-relaxed mb-6 max-w-xl"
+        class="font-sans text-[17px] leading-relaxed text-base-content/85 mb-6 max-w-2xl mx-auto lg:mx-0"
         set:html={parseInlineLinks(hero.description)}
       />
 
       <div
-        class="grid grid-cols-4 gap-2 justify-items-center
-               lg:flex lg:gap-4 lg:justify-start"
+        class="flex flex-wrap items-center justify-center gap-3
+               lg:justify-start lg:gap-4"
       >
         {
           hero.socialLinks.map((link) => {
             const IconComponent = getIcon(link.icon);
-            
+
             if (!IconComponent) {
               throw new Error(`Unknown Hero icon: ${link.icon}`);
             }
+
+            const isMailto = link.url.startsWith("mailto:");
 
             return (
               <div class="tooltip tooltip-top" data-tip={link.label}>
                 <a
                   href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={isMailto ? undefined : "_blank"}
+                  rel={isMailto ? undefined : "noopener noreferrer"}
                   class="btn btn-circle btn-primary lg:btn-ghost"
                   aria-label={link.label}
                 >

@@ -2,6 +2,7 @@
 ---
 import ProjectCard from "./ProjectCard.astro";
 import type { ComponentProps } from "astro/types";
+import openvpnImage from "../assets/openvpn_project_card.png";
 
 type Project = ComponentProps<typeof ProjectCard>["project"];
 
@@ -13,6 +14,14 @@ const { projects } = Astro.props;
 
 const featuredProjects = projects
   .filter((project) => project.featured)
+  .map((project) =>
+    project.id === "secure-openvpn-architecture"
+      ? {
+          ...project,
+          image: project.image ?? openvpnImage,
+        }
+      : project
+  )
   .sort(
     (a, b) =>
       b.startDate.getTime() - a.startDate.getTime()
@@ -20,14 +29,17 @@ const featuredProjects = projects
   .slice(0, 3);
 ---
 
-<section id="projects" class="py-24 px-4 bg-base-200">
+<section id="projects" class="py-24 px-4">
   <div class="max-w-6xl mx-auto">
     <div class="text-center mb-12">
       <h2 class="font-heading text-4xl font-semibold mb-4">
         Featured Projects
       </h2>
 
-      <p class="text-lg text-base-content/80">
+      <p
+        class="font-sans text-[17px] leading-relaxed
+               text-base-content/85 max-w-2xl mx-auto"
+      >
         Exploring cybersecurity through practical
         applications, independent research,
         and hands-on development.
@@ -42,7 +54,7 @@ const featuredProjects = projects
           ))}
         </div>
       ) : (
-        <p class="text-center text-base-content/60">
+        <p class="font-mono text-sm text-center text-base-content/60">
           Projects coming soon.
         </p>
       )

@@ -1,0 +1,688 @@
+
+---
+import Layout from "../../layouts/Layout.astro";
+import {
+  ArrowLeft,
+  ShieldCheck,
+  LockKeyhole,
+  Network,
+  TriangleAlert,
+  ArrowDown,
+  ExternalLink,
+  FingerprintPattern,
+  ShieldAlert,
+} from "@lucide/astro";
+
+const homeUrl = `${import.meta.env.BASE_URL}#projects`;
+
+const securityDecisions = [
+  {
+    decision: "VPN Protocol",
+    selection: "OpenVPN with TLS 1.3",
+  },
+  {
+    decision: "Data Encryption",
+    selection: "AES-256-GCM",
+  },
+  {
+    decision: "Key Exchange",
+    selection: "ECDHE (secp384r1)",
+  },
+  {
+    decision: "Certificate Authentication",
+    selection: "ECDSA P-384",
+  },
+  {
+    decision: "Hashing / Key Derivation",
+    selection: "SHA-384",
+  },
+  {
+    decision: "User Authentication",
+    selection: "Username, password, and TOTP",
+  },
+  {
+    decision: "Forward Secrecy",
+    selection: "Ephemeral session keys",
+  },
+  {
+    decision: "Certificate Management",
+    selection: "Unique client certificates and revocation",
+  },
+];
+
+const architecture = [
+  {
+    number: "01",
+    title: "Remote User Device",
+    subtitle: "OpenVPN Client",
+    description:
+      "The user initiates the connection using a unique client certificate, username, password, and TOTP.",
+    border: "border-primary",
+  },
+  {
+    number: "02",
+    title: "Encrypted VPN Tunnel",
+    subtitle: "TLS 1.3 · ECDHE · AES-256-GCM",
+    description:
+      "The client establishes the protected connection and encrypts application traffic before transmission.",
+    border: "border-info",
+  },
+  {
+    number: "03",
+    title: "Untrusted Internet",
+    subtitle: "Encrypted Transit",
+    description:
+      "Encapsulated traffic crosses an untrusted network with confidentiality and integrity protection.",
+    border: "border-error",
+  },
+  {
+    number: "04",
+    title: "OpenVPN Gateway",
+    subtitle: "Authentication & Validation",
+    description:
+      "The gateway validates certificates and user authentication before authorizing access.",
+    border: "border-warning",
+  },
+  {
+    number: "05",
+    title: "Internal Network",
+    subtitle: "Authorization & Access Controls",
+    description:
+      "Authorized traffic enters the organizational network, where internal security controls remain necessary.",
+    border: "border-success",
+  },
+  {
+    number: "06",
+    title: "Protected Resources",
+    subtitle: "Applications & File Servers",
+    description:
+      "Access to internal services remains subject to organizational authorization and security policies.",
+    border: "border-success",
+  },
+];
+
+const threats = [
+  {
+    number: "01",
+    title: "Rogue Airport Wi-Fi",
+    outcome: "Mitigated by layered controls",
+    scenario:
+      "An employee connects through an attacker-controlled wireless network.",
+    analysis:
+      "Mutual certificate authentication helps prevent gateway impersonation. AES-256-GCM protects tunneled traffic against interception and tampering. An always-on VPN policy would provide additional protection against traffic leaks.",
+    residual:
+      "Endpoint compromise and traffic outside the configured tunnel remain relevant concerns.",
+  },
+  {
+    number: "02",
+    title: "Stolen VPN Credentials",
+    outcome: "Additional factors required",
+    scenario:
+      "An attacker obtains an employee's username and password through phishing.",
+    analysis:
+      "The stolen credentials alone would not satisfy the proposed authentication requirements. The attacker would also need access to a valid client certificate and the additional authentication factor.",
+    residual:
+      "TOTP can be phished or relayed. Hardware-backed private keys and phishing-resistant authentication such as FIDO2 would strengthen the design.",
+  },
+  {
+    number: "03",
+    title: "Harvest Now, Decrypt Later",
+    outcome: "Partially mitigated",
+    scenario:
+      "An adversary records encrypted VPN traffic in anticipation of future cryptanalytic capabilities.",
+    analysis:
+      "ECDHE provides forward secrecy against subsequent compromise of long-term private keys. It does not, however, make the recorded key exchange resistant to a sufficiently capable quantum computer running Shor's algorithm.",
+    residual:
+      "A future migration path includes hybrid post-quantum key establishment using ML-KEM alongside classical key exchange where implementation support exists.",
+  },
+];
+
+const references = [
+  {
+    label: "NIST SP 800-52 Rev. 2 — TLS Guidelines",
+    url: "https://csrc.nist.gov/pubs/sp/800/52/r2/final",
+  },
+  {
+    label: "NIST SP 800-77 Rev. 1 — Guide to IPsec VPNs",
+    url: "https://csrc.nist.gov/pubs/sp/800/77/r1/final",
+  },
+  {
+    label: "OpenVPN — tls-crypt-v2 Documentation",
+    url: "https://github.com/OpenVPN/openvpn/blob/master/doc/tls-crypt-v2.txt",
+  },
+  {
+    label: "RFC 9846 — TLS 1.3",
+    url: "https://www.rfc-editor.org/rfc/rfc9846.html",
+  },
+];
+---
+
+<Layout
+  title="Secure OpenVPN Architecture | An.Earnest.Defense"
+  description="An OpenVPN security architecture and threat-modeling project examining cryptographic choices, layered authentication, and realistic attack scenarios."
+>
+  <article class="bg-base-100 px-4 py-16 sm:px-6 sm:py-20">
+
+    <div class="mx-auto w-full max-w-5xl">
+
+      <!-- BACK NAVIGATION -->
+      <a
+        href={homeUrl}
+        class="mb-10 inline-flex items-center gap-2 text-sm text-primary hover:underline"
+      >
+        <ArrowLeft class="size-4" />
+        Back to Projects
+      </a>
+
+      <!-- PROJECT HEADER -->
+      <header class="mb-14">
+        <p
+          class="mb-4 font-mono text-xs uppercase tracking-widest text-primary"
+        >
+          Security Architecture / Threat Modeling
+        </p>
+
+        <h1
+          class="max-w-4xl font-heading text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl"
+        >
+          Secure Remote Access:
+          OpenVPN Architecture & Threat Modeling
+        </h1>
+
+        <p
+          class="mt-6 max-w-3xl text-base leading-relaxed text-base-content/80 sm:text-lg"
+        >
+          Designing a layered remote-access security architecture
+          and evaluating how its cryptographic and authentication
+          controls respond to real-world attack scenarios.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-2">
+          {[
+            "OpenVPN",
+            "TLS 1.3",
+            "AES-256-GCM",
+            "ECDHE",
+            "MFA",
+            "Threat Modeling",
+          ].map((skill) => (
+            <span class="badge badge-primary badge-outline">
+              {skill}
+            </span>
+          ))}
+        </div>
+
+        <div
+          class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-base-content/65"
+        >
+          <span>October 2026</span>
+          <span aria-hidden="true">•</span>
+          <span>CYBR 3310: Introduction to Cryptography</span>
+          <span aria-hidden="true">•</span>
+          <span>Architecture & Research Project</span>
+        </div>
+      </header>
+
+      <!-- OVERVIEW & SCOPE -->
+      <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+
+        <section
+          aria-labelledby="overview-heading"
+          class="card min-w-0 border border-base-300 bg-base-200 lg:col-span-2"
+        >
+          <div class="card-body gap-5">
+            <div class="flex items-center gap-3">
+              <ShieldCheck class="size-6 shrink-0 text-primary" />
+
+              <h2
+                id="overview-heading"
+                class="font-heading text-2xl font-semibold"
+              >
+                Project Overview
+              </h2>
+            </div>
+
+            <div class="space-y-4 leading-relaxed text-base-content/85">
+              <p>
+                This project examines the design of a secure
+                organizational VPN for remote users operating
+                across untrusted networks.
+              </p>
+
+              <p>
+                Three technologies were considered: OpenVPN,
+                WireGuard, and IPsec/IKEv2. OpenVPN was selected
+                for its TLS-based architecture, certificate
+                authentication, and ability to incorporate
+                additional user-authentication controls.
+              </p>
+
+              <p>
+                The resulting security profile combines
+                authenticated encryption, ephemeral key exchange,
+                mutual certificates, and multifactor authentication.
+                The design is then tested conceptually against
+                three adversarial scenarios.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <aside
+          aria-labelledby="scope-heading"
+          class="card min-w-0 border border-base-300 bg-base-200"
+        >
+          <div class="card-body gap-5">
+            <h2
+              id="scope-heading"
+              class="font-heading text-xl font-semibold"
+            >
+              Project Scope
+            </h2>
+
+            <dl class="space-y-5 text-sm">
+              <div>
+                <dt class="font-semibold text-primary">
+                  Approach
+                </dt>
+                <dd class="mt-1 leading-relaxed text-base-content/80">
+                  Research, architecture design, and threat analysis
+                </dd>
+              </div>
+
+              <div>
+                <dt class="font-semibold text-primary">
+                  Target Environment
+                </dt>
+                <dd class="mt-1 leading-relaxed text-base-content/80">
+                  Organizational remote access
+                </dd>
+              </div>
+
+              <div>
+                <dt class="font-semibold text-primary">
+                  Implementation Status
+                </dt>
+                <dd class="mt-1 leading-relaxed text-base-content/80">
+                  Proposed design, not a deployed VPN
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+
+      <!-- CRYPTOGRAPHIC DESIGN -->
+      <section
+        class="mt-20"
+        aria-labelledby="design-heading"
+      >
+        <div class="mb-6 flex items-center gap-3">
+          <LockKeyhole class="size-6 shrink-0 text-primary" />
+
+          <h2
+            id="design-heading"
+            class="font-heading text-2xl font-semibold"
+          >
+            Cryptographic Design
+          </h2>
+        </div>
+
+        <p
+          class="mb-8 max-w-3xl leading-relaxed text-base-content/80"
+        >
+          The proposed profile emphasizes authenticated encryption,
+          individual client identities, session-specific keys,
+          and layered authentication.
+        </p>
+
+        <div
+          class="overflow-x-auto rounded-xl border border-base-300 bg-base-200"
+        >
+          <table
+            class="w-full min-w-[560px] border-collapse text-left text-sm"
+          >
+            <colgroup>
+              <col style="width: 42%;" />
+              <col style="width: 58%;" />
+            </colgroup>
+
+            <thead class="bg-base-300/60">
+              <tr>
+                <th
+                  scope="col"
+                  class="px-5 py-4 font-semibold text-base-content sm:px-7"
+                >
+                  Security Decision
+                </th>
+
+                <th
+                  scope="col"
+                  class="px-5 py-4 font-semibold text-base-content sm:px-7"
+                >
+                  Proposed Selection
+                </th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {securityDecisions.map((item, index) => (
+                <tr
+                  class={
+                    index % 2 === 0
+                      ? "bg-base-200"
+                      : "bg-base-100/50"
+                  }
+                >
+                  <th
+                    scope="row"
+                    class="border-t border-base-300 px-5 py-4 align-top font-semibold leading-relaxed sm:px-7"
+                  >
+                    {item.decision}
+                  </th>
+
+                  <td
+                    class="border-t border-base-300 px-5 py-4 align-top leading-relaxed text-base-content/85 sm:px-7"
+                  >
+                    {item.selection}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p
+          class="mt-5 max-w-4xl text-sm leading-relaxed text-base-content/70"
+        >
+          These selections reflect the original coursework.
+          Exact configuration requirements and compatibility
+          would need validation against the selected OpenVPN
+          version and deployment environment.
+        </p>
+      </section>
+
+      <!-- ARCHITECTURE -->
+      <section
+        class="mt-20"
+        aria-labelledby="architecture-heading"
+      >
+        <div class="mb-6 flex items-center gap-3">
+          <Network class="size-6 shrink-0 text-primary" />
+
+          <h2
+            id="architecture-heading"
+            class="font-heading text-2xl font-semibold"
+          >
+            Logical Connection Architecture
+          </h2>
+        </div>
+
+        <p
+          class="mb-8 max-w-3xl leading-relaxed text-base-content/80"
+        >
+          The architecture separates untrusted transport
+          from protected organizational resources.
+          Certificate and user-authentication checks occur
+          before internal network access is authorized.
+        </p>
+
+        <div
+          class="rounded-xl border border-base-300 bg-base-200 p-4 sm:p-8 lg:p-10"
+        >
+          <div class="mx-auto max-w-2xl">
+
+            {architecture.map((step, index) => (
+              <div>
+                <div
+                  class={`rounded-xl border-l-4 ${step.border} border-t border-r border-b border-t-base-300 border-r-base-300 border-b-base-300 bg-base-100 px-5 py-5 shadow-sm sm:px-7`}
+                >
+                  <div class="flex items-start gap-4">
+                    <span
+                      class="shrink-0 font-mono text-sm font-semibold text-primary"
+                    >
+                      {step.number}
+                    </span>
+
+                    <div class="min-w-0 flex-1">
+                      <h3
+                        class="font-heading text-lg font-semibold sm:text-xl"
+                      >
+                        {step.title}
+                      </h3>
+
+                      <p
+                        class="mt-1 text-sm font-medium text-primary"
+                      >
+                        {step.subtitle}
+                      </p>
+
+                      <p
+                        class="mt-3 text-sm leading-relaxed text-base-content/75"
+                      >
+                        {step.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {index < architecture.length - 1 && (
+                  <div
+                    class="flex h-12 items-center justify-center"
+                    aria-hidden="true"
+                  >
+                    <ArrowDown class="size-5 text-primary" />
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div
+            class="mx-auto mt-8 flex max-w-2xl items-start gap-3 rounded-lg border border-warning/40 bg-warning/5 p-5"
+          >
+            <ShieldAlert
+              class="mt-0.5 size-5 shrink-0 text-warning"
+            />
+
+            <p
+              class="text-sm leading-relaxed text-base-content/85"
+            >
+              <strong class="text-warning">
+                Security boundary:
+              </strong>
+              VPN tunnel protection ends at the gateway.
+              Internal authorization, segmentation, endpoint
+              controls, and monitoring remain necessary.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- THREAT SCENARIOS -->
+      <section
+        class="mt-20"
+        aria-labelledby="threats-heading"
+      >
+        <div class="mb-6 flex items-center gap-3">
+          <TriangleAlert class="size-6 shrink-0 text-primary" />
+
+          <h2
+            id="threats-heading"
+            class="font-heading text-2xl font-semibold"
+          >
+            Attack My VPN: Threat Scenarios
+          </h2>
+        </div>
+
+        <p
+          class="mb-8 max-w-3xl leading-relaxed text-base-content/80"
+        >
+          The proposed architecture was assessed against
+          three scenarios to identify mitigated risks,
+          remaining exposures, and potential improvements.
+        </p>
+
+        <div class="space-y-6">
+          {threats.map((threat) => (
+            <article
+              class="card border border-base-300 bg-base-200"
+            >
+              <div class="card-body gap-5">
+
+                <div
+                  class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between"
+                >
+                  <h3
+                    class="font-heading text-xl font-semibold"
+                  >
+                    {threat.number} / {threat.title}
+                  </h3>
+
+                  <span
+                    class="badge badge-primary badge-outline h-auto shrink-0 whitespace-normal py-2 text-center"
+                  >
+                    {threat.outcome}
+                  </span>
+                </div>
+
+                <p
+                  class="font-medium leading-relaxed text-base-content"
+                >
+                  {threat.scenario}
+                </p>
+
+                <div
+                  class="grid grid-cols-1 gap-6 border-t border-base-300 pt-5 lg:grid-cols-2"
+                >
+                  <div>
+                    <h4
+                      class="mb-2 font-semibold text-primary"
+                    >
+                      Security Analysis
+                    </h4>
+
+                    <p
+                      class="text-sm leading-relaxed text-base-content/85"
+                    >
+                      {threat.analysis}
+                    </p>
+                  </div>
+
+                  <div>
+                    <h4
+                      class="mb-2 font-semibold text-primary"
+                    >
+                      Residual Risk & Improvements
+                    </h4>
+
+                    <p
+                      class="text-sm leading-relaxed text-base-content/85"
+                    >
+                      {threat.residual}
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- FINDINGS -->
+      <section
+        class="mt-20"
+        aria-labelledby="findings-heading"
+      >
+        <div class="mb-6 flex items-center gap-3">
+          <FingerprintPattern class="size-6 shrink-0 text-primary" />
+
+          <h2
+            id="findings-heading"
+            class="font-heading text-2xl font-semibold"
+          >
+            Findings & Design Lessons
+          </h2>
+        </div>
+
+        <div
+          class="max-w-4xl space-y-5 leading-relaxed text-base-content/85"
+        >
+          <p>
+            Strong encryption does not compensate for weak
+            identity controls. The proposed design combines
+            certificate authentication with user credentials
+            and MFA to reduce reliance on any single factor.
+          </p>
+
+          <p>
+            Forward secrecy limits the consequences of
+            long-term private-key compromise, but it is not
+            equivalent to post-quantum security. Sensitive
+            information with a long confidentiality lifetime
+            requires consideration of future key-establishment
+            mechanisms.
+          </p>
+
+          <p>
+            Finally, the VPN protects traffic across an
+            untrusted network. It does not eliminate the need
+            for authorization, monitoring, endpoint security,
+            or internal network segmentation.
+          </p>
+        </div>
+      </section>
+
+      <!-- REFERENCES -->
+      <section
+        class="mt-20 border-t border-base-300 pt-10"
+        aria-labelledby="sources-heading"
+      >
+        <h2
+          id="sources-heading"
+          class="font-heading text-2xl font-semibold"
+        >
+          Sources & Further Reading
+        </h2>
+
+        <p
+          class="mt-4 max-w-3xl text-sm leading-relaxed text-base-content/75"
+        >
+          Adapted from my October 2026 CYBR 3310 assignment,
+          “VPNs: Securing Connections in an Untrusted World.”
+        </p>
+
+        <ul class="mt-6 space-y-4">
+          {references.map((reference) => (
+            <li>
+              <a
+                href={reference.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-start gap-3 text-sm leading-relaxed text-primary hover:underline"
+              >
+                <ExternalLink
+                  class="mt-0.5 size-4 shrink-0"
+                />
+                {reference.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- RETURN NAVIGATION -->
+      <div class="mt-16 border-t border-base-300 pt-8">
+        <a
+          href={homeUrl}
+          class="btn btn-primary btn-outline gap-2"
+        >
+          <ArrowLeft class="size-4" />
+          Return to Featured Projects
+        </a>
+      </div>
+
+    </div>
+  </article>
+</Layout>
