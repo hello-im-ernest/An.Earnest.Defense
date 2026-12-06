@@ -1,3 +1,4 @@
+
 {
   "name": "projects-an-earnest-defense",
   "type": "module",
@@ -13,8 +14,7 @@
   },
   "dependencies": {
     "@lucide/astro": "^1.66.0",
-    "astro": "^7.4.13",
-    "fsevents": "^2.3.3"
+    "astro": "^7.4.13"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
@@ -22,8 +22,5 @@
     "daisyui": "^5.7.50",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3"
-  },
-  "allowScripts": {
-    "fsevents@2.3.3": true
   }
 }
