@@ -45,6 +45,8 @@ const activeDate = project.endDate ?? project.startDate;
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const detailsUrl = `${base}/projects/${project.id}`;
+
+const isOpenVPN = project.id === "secure-openvpn-architecture";
 ---
 
 <article
@@ -59,31 +61,48 @@ const detailsUrl = `${base}/projects/${project.id}`;
           href={detailsUrl}
           aria-label={`View ${project.title} details`}
         >
-          <figure class="aspect-video bg-base-300">
-            {
-              project.video ? (
-                <video
-                  src={project.video}
-                  poster={project.image?.src}
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  class="w-full h-full object-cover"
+          {
+            isOpenVPN && project.image ? (
+              <figure
+                class="aspect-video bg-base-300 overflow-hidden"
+                style="display: flex; align-items: center; justify-content: center;"
+              >
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  width={1200}
+                  height={675}
+                  style="display: block; width: 100%; height: 100%; object-fit: contain;"
                 />
-              ) : (
-                project.image && (
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    class="class="w-full h-full object-contain""
-                    width={600}
-                    height={400}
-                  />
-                )
-              )
-            }
-          </figure>
+              </figure>
+            ) : (
+              <figure class="aspect-video bg-base-300">
+                {
+                  project.video ? (
+                    <video
+                      src={project.video}
+                      poster={project.image?.src}
+                      autoplay
+                      loop
+                      muted
+                      playsinline
+                      class="w-full h-full object-cover"
+                    />
+                  ) : (
+                    project.image && (
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        class="class="w-full h-full object-contain""
+                        width={600}
+                        height={400}
+                      />
+                    )
+                  )
+                }
+              </figure>
+            )
+          }
         </a>
       ) : (
         <figure class="aspect-video bg-base-300">
