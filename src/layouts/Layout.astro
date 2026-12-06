@@ -18,8 +18,9 @@ const {
     "Exploring cybersecurity, defensive architecture, and information security through projects, experience, and education.",
 } = Astro.props;
 
-const base = import.meta.env.BASE_URL;
-const challengePath = `${base}challenge/`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const challengePath = `${base}/challenge/`;
+const faviconPath = `${base}/favicon.svg`;
 
 const isChallengePage =
   Astro.url.pathname.replace(/\/?$/, "/") === challengePath;
@@ -40,7 +41,7 @@ const isChallengePage =
     <link
       rel="icon"
       type="image/svg+xml"
-      href="/favicon.svg"
+      href={faviconPath}
     />
 
     <title>{title}</title>

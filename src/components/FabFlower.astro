@@ -6,6 +6,11 @@ import {
   FileText,
 } from "@lucide/astro";
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+const githubIcon = `${base}/icons/github.svg`;
+const linkedInIcon = `${base}/icons/LI-In-Bug.png`;
+
 const extraLinks = [
   {
     label: "Personal Website",
@@ -24,7 +29,7 @@ const extraLinks = [
   },
   {
     label: "View Résumé",
-    href: "/resume.pdf",
+    href: `${base}/resume.pdf`,
     icon: "resume",
   },
 ];
@@ -80,7 +85,7 @@ const extraLinks = [
 
           {link.icon === "github" && (
             <img
-              src="/icons/github.svg"
+              src={githubIcon}
               alt=""
               aria-hidden="true"
               class="size-5 object-contain"
@@ -91,7 +96,7 @@ const extraLinks = [
 
           {link.icon === "linkedin" && (
             <img
-              src="/icons/LI-In-Bug.png"
+              src={linkedInIcon}
               alt=""
               aria-hidden="true"
               class="size-5 object-contain"

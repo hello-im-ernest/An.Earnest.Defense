@@ -1,13 +1,17 @@
+
 ---
 interface Props {
   class?: string;
 }
 
 const { class: className = "" } = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const iconPath = `${base}/icons/github.svg`;
 ---
 
 <img
-  src="/icons/github.svg"
+  src={iconPath}
   alt=""
   aria-hidden="true"
   class={className}

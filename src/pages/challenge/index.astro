@@ -12,7 +12,8 @@ import {
   Shuffle,
 } from "@lucide/astro";
 
-const homeUrl = `${import.meta.env.BASE_URL}#projects`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const homeUrl = `${base}/#projects`;
 ---
 
 <Layout

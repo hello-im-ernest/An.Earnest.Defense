@@ -2,7 +2,8 @@
 ---
 import { ShieldAlert, X, ArrowUpRight } from "@lucide/astro";
 
-const challengeUrl = `${import.meta.env.BASE_URL}challenge/`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const challengeUrl = `${base}/challenge/`;
 ---
 
 <aside
@@ -271,12 +272,12 @@ const challengeUrl = `${import.meta.env.BASE_URL}challenge/`;
     let showTimer: number | undefined;
     let hideTimer: number | undefined;
 
-function endAutomaticInvitation() {
-  if (!launcher) return;
+    function endAutomaticInvitation() {
+      if (!launcher) return;
 
-  launcher.dataset.autoVisible = "false";
-  launcher.dataset.hoverEnabled = "true";
-}
+      launcher.dataset.autoVisible = "false";
+      launcher.dataset.hoverEnabled = "true";
+    }
 
     dismiss.addEventListener("click", () => {
       window.clearTimeout(showTimer);
