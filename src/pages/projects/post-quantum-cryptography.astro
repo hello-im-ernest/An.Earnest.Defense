@@ -1,0 +1,1209 @@
+
+---
+import Layout from "../../layouts/Layout.astro";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  ShieldCheck,
+  Cpu,
+  Network,
+  KeyRound,
+  Database,
+  Layers,
+  GitBranch,
+  CircleAlert,
+  CircleCheck,
+  LockKeyhole,
+  HardDrive,
+  ShieldAlert,
+  LockKeyholeOpen,
+  ExternalLink,
+} from "@lucide/astro";
+
+const homeUrl = `${import.meta.env.BASE_URL}#projects`;
+
+const standards = [
+  {
+    standard: "FIPS 203",
+    name: "ML-KEM",
+    function: "Key establishment",
+    foundation: "Module-lattice",
+    origin: "CRYSTALS-Kyber",
+    description:
+      "Establishes shared secrets for symmetric encryption without relying on RSA or elliptic-curve key exchange.",
+    href: "https://doi.org/10.6028/NIST.FIPS.203",
+    accent: "primary",
+  },
+  {
+    standard: "FIPS 204",
+    name: "ML-DSA",
+    function: "Digital signatures",
+    foundation: "Module-lattice",
+    origin: "CRYSTALS-Dilithium",
+    description:
+      "Provides quantum-resistant signatures for authentication, integrity, and trust.",
+    href: "https://doi.org/10.6028/NIST.FIPS.204",
+    accent: "secondary",
+  },
+  {
+    standard: "FIPS 205",
+    name: "SLH-DSA",
+    function: "Digital signatures",
+    foundation: "Hash-based",
+    origin: "SPHINCS+",
+    description:
+      "Offers a mathematically distinct signature alternative, reducing reliance on lattice-based assumptions.",
+    href: "https://doi.org/10.6028/NIST.FIPS.205",
+    accent: "primary",
+  },
+];
+
+const algorithmSizes = [
+  {
+    algorithm: "X25519",
+    function: "Classical key agreement",
+    publicKey: "32 B",
+    output: "32 B*",
+  },
+  {
+    algorithm: "ML-KEM-768",
+    function: "Key encapsulation",
+    publicKey: "1,184 B",
+    output: "1,088 B",
+  },
+  {
+    algorithm: "RSA-2048",
+    function: "Classical signatures",
+    publicKey: "256 B",
+    output: "256 B",
+  },
+  {
+    algorithm: "ML-DSA-65",
+    function: "Digital signatures",
+    publicKey: "1,952 B",
+    output: "3,309 B",
+  },
+  {
+    algorithm: "SLH-DSA-SHA2-128s",
+    function: "Digital signatures",
+    publicKey: "32 B",
+    output: "7,856 B",
+  },
+];
+
+const migrationSteps = [
+  {
+    number: "01",
+    title: "Discover",
+    description:
+      "Inventory algorithms, key lengths, certificates, protocols, hardware, firmware, and vendor dependencies.",
+  },
+  {
+    number: "02",
+    title: "Prioritize",
+    description:
+      "Evaluate data confidentiality lifetimes, asset criticality, exposure, and replacement lead times.",
+  },
+  {
+    number: "03",
+    title: "Transition",
+    description:
+      "Plan standards-based migration, evaluate hybrid key establishment, and test interoperability and downgrade resistance.",
+  },
+  {
+    number: "04",
+    title: "Adapt",
+    description:
+      "Build cryptographic agility through configurable policies, replaceable primitives, and ongoing dependency management.",
+  },
+];
+
+const references = [
+  {
+    label:
+      "NIST IR 8547 — Transition to Post-Quantum Cryptography Standards",
+    url: "https://doi.org/10.6028/NIST.IR.8547",
+  },
+  {
+    label:
+      "NIST SP 800-227 — Recommendations for Key-Encapsulation Mechanisms",
+    url: "https://doi.org/10.6028/NIST.SP.800-227",
+  },
+  {
+    label: "NIST FIPS 203 — ML-KEM",
+    url: "https://doi.org/10.6028/NIST.FIPS.203",
+  },
+  {
+    label: "NIST FIPS 204 — ML-DSA",
+    url: "https://doi.org/10.6028/NIST.FIPS.204",
+  },
+  {
+    label: "NIST FIPS 205 — SLH-DSA",
+    url: "https://doi.org/10.6028/NIST.FIPS.205",
+  },
+  {
+    label: "Cloudflare — Post-Quantum Cryptography",
+    url: "https://developers.cloudflare.com/ssl/post-quantum-cryptography/",
+  },
+  {
+    label: "Signal — Signal Protocol and Post-Quantum Ratchets",
+    url: "https://signal.org/blog/spqr/",
+  },
+  {
+    label: "Gidney (2025) — RSA-2048 Factoring Resource Estimate",
+    url: "https://arxiv.org/abs/2505.15917",
+  },
+];
+---
+
+<Layout
+  title="Post-Quantum Cryptography | An.Earnest.Defense"
+  description="Research on NIST post-quantum cryptography standards, quantum computing threats, hybrid implementations, and risk-based cryptographic migration."
+>
+  <article class="pqc-page bg-base-100">
+    <div class="mx-auto w-full max-w-5xl">
+
+      <!-- BACK NAVIGATION -->
+      <a
+        href={homeUrl}
+        class="mb-10 inline-flex items-center gap-2 text-sm text-primary hover:underline"
+      >
+        <ArrowLeft class="size-4" />
+        Back to Projects
+      </a>
+
+      <!-- PROJECT HEADER -->
+      <header class="pqc-header">
+        <p
+          class="mb-4 font-mono text-xs uppercase tracking-widest text-primary"
+        >
+          Cryptographic Research / Risk & Architecture
+        </p>
+
+        <h1
+          class="max-w-4xl font-heading text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl"
+        >
+          Post-Quantum Cryptography:
+          Securing Tomorrow's Data
+        </h1>
+
+        <p
+          class="mt-6 max-w-3xl text-base leading-relaxed text-base-content/80 sm:text-lg"
+        >
+          Examining how quantum computing challenges today's
+          public-key cryptography, why encrypted data captured
+          now may be vulnerable later, and how organizations
+          can migrate without undermining operational resilience.
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-2">
+          {[
+            "NIST FIPS 203–205",
+            "HNDL",
+            "Hybrid Cryptography",
+            "Crypto Agility",
+            "Critical Infrastructure",
+          ].map((skill) => (
+            <span class="badge badge-primary badge-outline">
+              {skill}
+            </span>
+          ))}
+        </div>
+
+        <div
+          class="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-base-content/65"
+        >
+          <span>Fall 2026</span>
+          <span aria-hidden="true">•</span>
+          <span>CYBR 3310: Introduction to Cryptography</span>
+          <span aria-hidden="true">•</span>
+          <span>Research & Analysis Project</span>
+        </div>
+      </header>
+
+      <!-- RESEARCH OVERVIEW & SCOPE -->
+      <div class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3">
+
+        <section
+          aria-labelledby="overview-heading"
+          class="card min-w-0 border border-base-300 bg-base-200 lg:col-span-2"
+        >
+          <div class="card-body gap-5">
+            <div class="flex items-center gap-3">
+              <ShieldCheck
+                class="size-6 shrink-0 text-primary"
+              />
+
+              <h2
+                id="overview-heading"
+                class="font-heading text-2xl font-semibold"
+              >
+                Research Overview
+              </h2>
+            </div>
+
+            <div
+              class="space-y-4 leading-relaxed text-base-content/85"
+            >
+              <p>
+                This project examines the security implications
+                of quantum computing for public-key
+                cryptography, with particular attention
+                to RSA and elliptic-curve cryptography.
+              </p>
+
+              <p>
+                It evaluates NIST's first three standardized
+                post-quantum algorithms, compares engineering
+                trade-offs, and examines early hybrid
+                implementations by Cloudflare and Signal.
+              </p>
+
+              <p>
+                The findings inform a risk-based migration
+                approach for systems with long-lived
+                confidentiality requirements, including
+                critical infrastructure.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <aside
+          aria-labelledby="scope-heading"
+          class="card min-w-0 border border-base-300 bg-base-200"
+        >
+          <div class="card-body gap-5">
+            <h2
+              id="scope-heading"
+              class="font-heading text-xl font-semibold"
+            >
+              Project Scope
+            </h2>
+
+            <dl class="space-y-5 text-sm">
+              <div>
+                <dt class="font-semibold text-primary">
+                  Approach
+                </dt>
+                <dd
+                  class="mt-1 leading-relaxed text-base-content/80"
+                >
+                  Standards review, literature analysis,
+                  and deployment case studies
+                </dd>
+              </div>
+
+              <div>
+                <dt class="font-semibold text-primary">
+                  Focus
+                </dt>
+                <dd
+                  class="mt-1 leading-relaxed text-base-content/80"
+                >
+                  Quantum risk, algorithm selection,
+                  migration, and cryptographic agility
+                </dd>
+              </div>
+
+              <div>
+                <dt class="font-semibold text-primary">
+                  Project Status
+                </dt>
+                <dd
+                  class="mt-1 leading-relaxed text-base-content/80"
+                >
+                  Completed academic research,
+                  not a deployed PQC implementation
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+
+      <!-- QUANTUM THREAT -->
+      <section
+        class="pqc-section"
+        aria-labelledby="quantum-threat-heading"
+      >
+        <div class="mb-6 flex items-center gap-3">
+          <Cpu class="size-6 shrink-0 text-primary" />
+
+          <h2
+            id="quantum-threat-heading"
+            class="font-heading text-2xl font-semibold"
+          >
+            The Quantum Threat
+          </h2>
+        </div>
+
+        <p
+          class="pqc-intro max-w-3xl leading-relaxed text-base-content/80"
+        >
+          RSA depends on the difficulty of factoring large
+          integers, while elliptic-curve cryptography relies
+          on discrete logarithms. A sufficiently capable
+          fault-tolerant quantum computer running Shor's
+          algorithm could undermine both assumptions.
+          No such cryptographically relevant attack
+          has been demonstrated.
+        </p>
+
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+          <article
+            class="rounded-xl border border-primary/40 bg-base-200 p-6"
+          >
+            <p
+              class="font-mono text-xs font-semibold uppercase tracking-wider text-primary"
+            >
+              2021 / Research Estimate
+            </p>
+
+            <p class="mt-4 font-heading text-3xl font-semibold">
+              ~20 million
+            </p>
+
+            <p class="mt-3 text-sm leading-relaxed text-base-content/80">
+              Noisy physical qubits to factor RSA-2048
+              in approximately eight hours.
+            </p>
+          </article>
+
+          <article
+            class="rounded-xl border border-secondary/40 bg-base-200 p-6"
+          >
+            <p
+              class="font-mono text-xs font-semibold uppercase tracking-wider text-secondary"
+            >
+              2025 / Revised Estimate
+            </p>
+
+            <p class="mt-4 font-heading text-3xl font-semibold">
+              &lt;1 million
+            </p>
+
+            <p class="mt-3 text-sm leading-relaxed text-base-content/80">
+              Noisy physical qubits to factor RSA-2048
+              in under one week.
+            </p>
+          </article>
+
+        </div>
+
+        <p
+          class="mt-5 max-w-4xl text-sm leading-relaxed text-base-content/70"
+        >
+          These are hypothetical resource projections, not
+          demonstrated attacks. Their computational runtimes
+          also differ, so the figures are not a direct
+          like-for-like performance comparison.
+        </p>
+      </section>
+
+      <!-- HARVEST NOW, DECRYPT LATER -->
+      <section
+        class="pqc-section"
+        aria-labelledby="hndl-heading"
+      >
+        <div class="mb-6 flex items-center gap-3">
+          <Database class="size-6 shrink-0 text-primary" />
+
+          <h2
+            id="hndl-heading"
+            class="font-heading text-2xl font-semibold"
+          >
+            Harvest Now, Decrypt Later
+          </h2>
+        </div>
+
+        <p
+          class="pqc-intro max-w-3xl leading-relaxed text-base-content/80"
+        >
+          Attackers can capture encrypted communications
+          today and retain them for attempted decryption
+          in the future. The threat depends on how long
+          the information remains sensitive and how long
+          organizations need to replace vulnerable cryptography.
+        </p>
+
+        <div
+          class="rounded-xl border border-base-300 bg-base-200 p-5 sm:p-8"
+        >
+          <!-- MOSCA'S INEQUALITY -->
+          <div
+            class="rounded-lg border border-base-300 bg-base-100 p-6 text-center"
+          >
+            <h3
+              class="font-mono text-2xl font-semibold text-primary sm:text-3xl"
+            >
+              X + Y &gt; Z
+            </h3>
+
+            <div
+              class="mt-5 space-y-2 text-sm leading-relaxed text-base-content/80"
+            >
+              <p>
+                <strong class="text-primary">X</strong>
+                = information confidentiality lifetime
+              </p>
+
+              <p>
+                <strong class="text-primary">Y</strong>
+                = time required for migration
+              </p>
+
+              <p>
+                <strong class="text-primary">Z</strong>
+                = time until a cryptanalytically relevant
+                quantum computer
+              </p>
+            </div>
+          </div>
+
+          <!-- HNDL SEQUENCE -->
+          <div class="pqc-diagram">
+            <h3
+              class="font-heading text-xl font-semibold"
+            >
+              How Today's Ciphertext Becomes Tomorrow's Risk
+            </h3>
+
+            <p
+              class="mt-3 text-sm leading-relaxed text-base-content/75"
+            >
+              A conceptual sequence showing why exposure
+              can begin before quantum code-breaking
+              becomes practical.
+            </p>
+
+            <div
+              class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2"
+            >
+              <article
+                class="rounded-xl border-l-4 border-l-primary border-t border-r border-b border-base-300 bg-base-100 p-5"
+              >
+                <LockKeyhole
+                  class="mb-4 size-6 text-primary"
+                />
+
+                <p
+                  class="font-mono text-xs font-semibold text-primary"
+                >
+                  01 / TODAY
+                </p>
+
+                <h4
+                  class="mt-2 font-heading text-lg font-semibold"
+                >
+                  Traffic Captured
+                </h4>
+
+                <p
+                  class="mt-3 text-sm leading-relaxed text-base-content/75"
+                >
+                  Encrypted communications are
+                  intercepted and collected.
+                </p>
+              </article>
+
+              <article
+                class="rounded-xl border-l-4 border-l-secondary border-t border-r border-b border-base-300 bg-base-100 p-5"
+              >
+                <HardDrive
+                  class="mb-4 size-6 text-secondary"
+                />
+
+                <p
+                  class="font-mono text-xs font-semibold text-secondary"
+                >
+                  02 / STORAGE
+                </p>
+
+                <h4
+                  class="mt-2 font-heading text-lg font-semibold"
+                >
+                  Ciphertext Retained
+                </h4>
+
+                <p
+                  class="mt-3 text-sm leading-relaxed text-base-content/75"
+                >
+                  Captured information remains valuable
+                  for years or decades.
+                </p>
+              </article>
+
+              <article
+                class="rounded-xl border-l-4 border-l-warning border-t border-r border-b border-base-300 bg-base-100 p-5"
+              >
+                <ShieldAlert
+                  class="mb-4 size-6 text-warning"
+                />
+
+                <p
+                  class="font-mono text-xs font-semibold text-warning"
+                >
+                  03 / FUTURE
+                </p>
+
+                <h4
+                  class="mt-2 font-heading text-lg font-semibold"
+                >
+                  Quantum Capability
+                </h4>
+
+                <p
+                  class="mt-3 text-sm leading-relaxed text-base-content/75"
+                >
+                  Cryptographically relevant,
+                  fault-tolerant hardware becomes available.
+                </p>
+              </article>
+
+              <article
+                class="rounded-xl border-l-4 border-l-error border-t border-r border-b border-base-300 bg-base-100 p-5"
+              >
+                <LockKeyholeOpen
+                  class="mb-4 size-6 text-error"
+                />
+
+                <p
+                  class="font-mono text-xs font-semibold text-error"
+                >
+                  04 / EXPOSURE
+                </p>
+
+                <h4
+                  class="mt-2 font-heading text-lg font-semibold"
+                >
+                  Retrospective Decryption
+                </h4>
+
+                <p
+                  class="mt-3 text-sm leading-relaxed text-base-content/75"
+                >
+                  Vulnerable key establishment can expose
+                  previously recorded communications.
+                </p>
+              </article>
+            </div>
+
+            <p
+              class="mt-5 text-xs italic leading-relaxed text-base-content/65"
+            >
+              This is a conceptual threat pathway,
+              not a prediction of quantum hardware availability.
+            </p>
+          </div>
+
+          <div
+            class="pqc-hndl-note rounded-lg border border-warning/40 bg-warning/5 p-5"
+          >
+            <p class="text-sm leading-relaxed text-base-content/85">
+              <strong class="text-warning">
+                Migration implication:
+              {" "}</strong>
+              Mosca's inequality shows why organizations
+              protecting long-lived secrets may need
+              post-quantum migration plans before
+              quantum code-breaking is feasible.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- NIST STANDARDS -->
+      <section
+        class="pqc-section"
+        aria-labelledby="standards-heading"
+      >
+        <div class="mb-6 flex items-center gap-3">
+          <KeyRound class="size-6 shrink-0 text-primary" />
+
+          <h2
+            id="standards-heading"
+            class="font-heading text-2xl font-semibold"
+          >
+            NIST's Post-Quantum Standards
+          </h2>
+        </div>
+
+        <p
+          class="pqc-intro max-w-3xl leading-relaxed text-base-content/80"
+        >
+          NIST finalized its first three post-quantum
+          standards in August 2024, combining lattice-based
+          key establishment and signatures with
+          a mathematically distinct hash-based alternative.
+        </p>
+
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-3">
+          {standards.map((item) => (
+            <article
+              class:list={[
+                "card min-w-0 border border-base-300 border-t-4 bg-base-200",
+                item.accent === "secondary"
+                  ? "border-t-secondary"
+                  : "border-t-primary",
+              ]}
+            >
+              <div class="card-body gap-4">
+
+                <p
+                  class="font-mono text-xs font-semibold text-primary"
+                >
+                  {item.standard}
+                </p>
+
+                <h3
+                  class="font-heading text-xl font-semibold"
+                >
+                  {item.name}
+                </h3>
+
+                <p
+                  class="text-sm font-medium text-base-content/85"
+                >
+                  {item.function}
+                </p>
+
+                <p
+                  class="flex-1 text-sm leading-relaxed text-base-content/80"
+                >
+                  {item.description}
+                </p>
+
+                <div
+                  class="border-t border-base-300 pt-4"
+                >
+                  <p class="text-xs text-base-content/65">
+                    {item.foundation} · {item.origin}
+                  </p>
+
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+                  >
+                    Read standard
+                    <ArrowUpRight class="size-4" />
+                  </a>
+                </div>
+
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- ENGINEERING TRADE-OFFS -->
+      <section
+        class="pqc-section"
+        aria-labelledby="tradeoffs-heading"
+      >
+        <div class="mb-6 flex items-center gap-3">
+          <Network class="size-6 shrink-0 text-primary" />
+
+          <h2
+            id="tradeoffs-heading"
+            class="font-heading text-2xl font-semibold"
+          >
+            Engineering Trade-offs
+          </h2>
+        </div>
+
+        <p
+          class="pqc-intro max-w-3xl leading-relaxed text-base-content/80"
+        >
+          Post-quantum algorithms run on conventional hardware,
+          but their public keys, ciphertexts, and signatures
+          may be substantially larger than classical equivalents.
+          Those differences affect TLS handshakes, bandwidth,
+          certificates, and compatibility with legacy systems.
+        </p>
+
+        <div
+          class="overflow-x-auto rounded-xl border border-base-300 bg-base-200"
+        >
+          <table
+            class="pqc-comparison w-full min-w-160 border-collapse text-left text-sm"
+          >
+            <colgroup>
+              <col style="width: 27%;" />
+              <col style="width: 35%;" />
+              <col style="width: 19%;" />
+              <col style="width: 19%;" />
+            </colgroup>
+
+            <thead class="bg-base-300/60">
+              <tr>
+                <th
+                  scope="col"
+                  class="px-5 py-4 font-semibold text-base-content sm:px-7"
+                >
+                  Algorithm
+                </th>
+
+                <th
+                  scope="col"
+                  class="px-5 py-4 font-semibold text-base-content sm:px-7"
+                >
+                  Function
+                </th>
+
+                <th
+                  scope="col"
+                  class="px-5 py-4 text-right font-semibold text-base-content"
+                >
+                  Public Key
+                </th>
+
+                <th
+                  scope="col"
+                  class="px-5 py-4 text-right font-semibold text-base-content"
+                >
+                  Output Size
+                </th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {algorithmSizes.map((item, index) => (
+                <tr
+                  class={
+                    index % 2 === 0
+                      ? "bg-base-200"
+                      : "bg-base-100/50"
+                  }
+                >
+                  <th
+                    scope="row"
+                    class="border-t border-base-300 px-5 py-4 align-top font-semibold leading-relaxed sm:px-7"
+                  >
+                    {item.algorithm}
+                  </th>
+
+                  <td
+                    class="border-t border-base-300 px-5 py-4 align-top leading-relaxed text-base-content/85 sm:px-7"
+                  >
+                    {item.function}
+                  </td>
+
+                  <td
+                    class="border-t border-base-300 px-5 py-4 text-right align-top tabular-nums text-base-content/85"
+                  >
+                    {item.publicKey}
+                  </td>
+
+                  <td
+                    class="border-t border-base-300 px-5 py-4 text-right align-top tabular-nums text-base-content/85"
+                  >
+                    {item.output}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p
+          class="mt-5 max-w-4xl text-sm leading-relaxed text-base-content/70"
+        >
+          *X25519's 32-byte output is a shared secret,
+          not a transmitted ciphertext. These values compare
+          cryptographic object sizes rather than identical functions.
+        </p>
+      </section>
+
+      <!-- HYBRID DEPLOYMENT -->
+      <section
+        class="pqc-section"
+        aria-labelledby="hybrid-heading"
+      >
+        <div class="mb-6 flex items-center gap-3">
+          <Layers class="size-6 shrink-0 text-primary" />
+
+          <h2
+            id="hybrid-heading"
+            class="font-heading text-2xl font-semibold"
+          >
+            Hybrid Deployment in Practice
+          </h2>
+        </div>
+
+        <p
+          class="pqc-intro max-w-3xl leading-relaxed text-base-content/80"
+        >
+          Combining classical and post-quantum key establishment
+          allows organizations to begin migration while retaining
+          protections grounded in established cryptography.
+          Real-world implementations illustrate why protocol
+          compatibility and secure key combination matter.
+        </p>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+          <article
+            class="card border border-base-300 bg-base-200"
+          >
+            <div class="card-body gap-5">
+              <p
+                class="font-mono text-xs font-semibold uppercase tracking-widest text-primary"
+              >
+                Case Study 01
+              </p>
+
+              <h3
+                class="font-heading text-xl font-semibold"
+              >
+                Cloudflare
+              </h3>
+
+              <p
+                class="flex-1 leading-relaxed text-base-content/85"
+              >
+                Cloudflare's hybrid key agreement pairs
+                X25519 with ML-KEM-768. Its deployment
+                highlights larger TLS handshakes, packet
+                fragmentation, interoperability with origins,
+                and the importance of preventing
+                downgrade attacks.
+              </p>
+
+              <div
+                class="border-t border-base-300 pt-5"
+              >
+                <p
+                  class="text-sm leading-relaxed text-base-content/80"
+                >
+                  <strong class="text-primary">
+                    Research highlight:
+                  </strong>{" "}
+                  2029 product-wide post-quantum coverage target.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article
+            class="card border border-base-300 bg-base-200"
+          >
+            <div class="card-body gap-5">
+              <p
+                class="font-mono text-xs font-semibold uppercase tracking-widest text-primary"
+              >
+                Case Study 02
+              </p>
+
+              <h3
+                class="font-heading text-xl font-semibold"
+              >
+                Signal
+              </h3>
+
+              <p
+                class="flex-1 leading-relaxed text-base-content/85"
+              >
+                Signal introduced PQXDH in 2023
+                and expanded its protocol with
+                the Triple Ratchet in 2025.
+                The implementation distributes larger
+                post-quantum key material across
+                messages to manage transmission overhead.
+              </p>
+
+              <div
+                class="border-t border-base-300 pt-5"
+              >
+                <p
+                  class="text-sm leading-relaxed text-base-content/80"
+                >
+                  <strong class="text-primary">
+                    Research highlight:
+                  </strong>{" "}
+                  37 public-key fragments and 34 ciphertext
+                  fragments in the ratchet design.
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- MIGRATION ROADMAP -->
+      <section
+        class="pqc-section"
+        aria-labelledby="migration-heading"
+      >
+        <div class="mb-6 flex items-center gap-3">
+          <GitBranch class="size-6 shrink-0 text-primary" />
+
+          <h2
+            id="migration-heading"
+            class="font-heading text-2xl font-semibold"
+          >
+            From Standards to Migration
+          </h2>
+        </div>
+
+        <p
+          class="pqc-intro max-w-3xl leading-relaxed text-base-content/80"
+        >
+          The challenge is not simply choosing a
+          post-quantum algorithm. It is locating
+          vulnerable cryptography across applications,
+          hardware, firmware, vendor libraries,
+          and systems with limited maintenance windows.
+        </p>
+
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          {migrationSteps.map((step) => (
+            <article
+              class="card border border-base-300 bg-base-200"
+            >
+              <div class="card-body gap-4">
+                <span
+                  class="font-mono text-sm font-semibold text-primary"
+                >
+                  {step.number}
+                </span>
+
+                <h3
+                  class="font-heading text-xl font-semibold"
+                >
+                  {step.title}
+                </h3>
+
+                <p
+                  class="text-sm leading-relaxed text-base-content/80"
+                >
+                  {step.description}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <aside
+          class="pqc-infrastructure rounded-xl border border-warning/40 bg-warning/5 p-6"
+        >
+          <div class="mb-4 flex items-center gap-3">
+            <CircleAlert
+              class="size-5 shrink-0 text-warning"
+            />
+
+            <h3
+              class="font-heading text-xl font-semibold"
+            >
+              Critical Infrastructure Consideration
+            </h3>
+          </div>
+
+          <p class="leading-relaxed text-base-content/85">
+            A municipal water treatment facility may rely
+            on industrial controllers that cannot easily
+            be updated or taken offline. Migration might
+            require gateway protections, authentication
+            changes, vendor coordination, and carefully
+            sequenced maintenance, balancing long-term
+            confidentiality risk against immediate
+            operational continuity.
+          </p>
+        </aside>
+      </section>
+
+      <!-- ARCHITECTURAL FINDINGS -->
+      <section
+        class="pqc-section"
+        aria-labelledby="findings-heading"
+      >
+        <div class="mb-6 flex items-center gap-3">
+          <CircleCheck
+            class="size-6 shrink-0 text-primary"
+          />
+
+          <h2
+            id="findings-heading"
+            class="font-heading text-2xl font-semibold"
+          >
+            Architectural Findings
+          </h2>
+        </div>
+
+        <div
+          class="rounded-xl border border-primary/40 bg-base-200 p-6 sm:p-8"
+        >
+          <div
+            class="space-y-5 leading-relaxed text-base-content/85"
+          >
+            <p>
+              Post-quantum readiness is both a security
+              architecture problem and a governance challenge.
+              Organizations need accurate cryptographic
+              inventories, risk-based migration priorities,
+              and hybrid implementations that resist
+              downgrade attacks.
+            </p>
+
+            <p>
+              Larger keys and signatures introduce engineering
+              considerations, but the more persistent
+              challenge is replacing cryptographic dependencies
+              without destabilizing essential systems.
+            </p>
+
+            <p>
+              The enduring design principle is{" "}
+              <strong class="text-primary">
+                cryptographic agility
+              </strong>
+              : building systems capable of adapting when
+              security assumptions change, without requiring
+              the systems themselves to be rebuilt.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- REFERENCES -->
+      <section
+        class="pqc-section pqc-references border-t border-base-300 pt-10"
+        aria-labelledby="sources-heading"
+      >
+        <h2
+          id="sources-heading"
+          class="font-heading text-2xl font-semibold"
+        >
+          Sources & Further Reading
+        </h2>
+
+        <p
+          class="mt-4 max-w-3xl text-sm leading-relaxed text-base-content/75"
+        >
+          Adapted from my Fall 2026 CYBR 3310 research paper,
+          “Post-Quantum Cryptography: NIST Standardization
+          and the Transition Beyond RSA.”
+          This project documents research and architectural
+          analysis, not a deployed cryptographic implementation.
+        </p>
+
+        <ul class="mt-6 space-y-4">
+          {references.map((reference) => (
+            <li>
+              <a
+                href={reference.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-start gap-3 text-sm leading-relaxed text-primary hover:underline"
+              >
+                <ExternalLink
+                  class="mt-0.5 size-4 shrink-0"
+                />
+                {reference.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- RETURN NAVIGATION -->
+      <div class="pqc-return border-t border-base-300 pt-8">
+        <a
+          href={homeUrl}
+          class="btn btn-primary btn-outline gap-2"
+        >
+          <ArrowLeft class="size-4" />
+          Return to Featured Projects
+        </a>
+      </div>
+
+    </div>
+  </article>
+</Layout>
+
+<style>
+  /*
+   * PQC page spacing.
+   *
+   * These rules provide explicit spacing because
+   * Safari diagnostics showed that some spacing
+   * utilities were not affecting the intended
+   * elements.
+   */
+
+  .pqc-page {
+    padding: 4rem 1rem 6rem;
+  }
+
+  .pqc-header {
+    margin-bottom: 3.5rem;
+  }
+
+  .pqc-section {
+    margin-top: 5rem;
+  }
+
+  .pqc-intro {
+    margin-bottom: 2rem;
+  }
+
+  .pqc-diagram {
+    margin-top: 2rem;
+  }
+
+  .pqc-hndl-note {
+    margin-top: 2rem;
+  }
+
+  .pqc-infrastructure {
+    margin-top: 2rem;
+  }
+
+  .pqc-return {
+    margin-top: 4rem;
+  }
+
+  /*
+   * Table layout follows the OpenVPN
+   * project's bordered, alternating-row pattern.
+   */
+
+  .pqc-comparison {
+    width: 100%;
+  }
+
+  .pqc-comparison th,
+  .pqc-comparison td {
+    vertical-align: top;
+  }
+
+  .pqc-comparison td:nth-child(3),
+  .pqc-comparison td:nth-child(4) {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 640px) {
+    .pqc-page {
+      padding: 5rem 1.5rem 7rem;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .pqc-section {
+      margin-top: 4rem;
+    }
+
+    .pqc-header {
+      margin-bottom: 3rem;
+    }
+
+    .pqc-return {
+      margin-top: 3.5rem;
+    }
+  }
+</style>
