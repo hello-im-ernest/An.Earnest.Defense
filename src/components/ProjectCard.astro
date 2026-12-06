@@ -42,7 +42,9 @@ function formatProjectStatus(startDate: Date, endDate?: Date) {
 }
 
 const activeDate = project.endDate ?? project.startDate;
-const detailsUrl = `/projects/${project.id}`;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const detailsUrl = `${base}/projects/${project.id}`;
 ---
 
 <article
