@@ -1,0 +1,350 @@
+---
+/**
+ * Ghost Current
+ * A subtle, theme-aware electrical atmosphere.
+ *
+ * - Decorative only
+ * - No audio or interaction required
+ * - Randomized discharge paths and colors
+ * - Respects prefers-reduced-motion
+ * - No external dependencies
+ */
+---
+
+<div
+  id="ghost-current"
+  class="ghost-current"
+  aria-hidden="true"
+>
+  <svg
+    viewBox="0 0 1440 900"
+    preserveAspectRatio="xMidYMid slice"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <!-- Path 1: Upper-left circuitry -->
+    <path
+      class="trace"
+      d="M-80 195 H185 L270 280 H530 L615 195 H820"
+    />
+    <path
+      class="pulse"
+      data-ghost-pulse
+      pathLength="100"
+      d="M-80 195 H185 L270 280 H530 L615 195 H820"
+    />
+
+    <!-- Path 2: Upper-right circuitry -->
+    <path
+      class="trace"
+      d="M1510 110 H1240 L1140 210 H930 L850 290 H680"
+    />
+    <path
+      class="pulse"
+      data-ghost-pulse
+      pathLength="100"
+      d="M1510 110 H1240 L1140 210 H930 L850 290 H680"
+    />
+
+    <!-- Path 3: Central conductive pathway -->
+    <path
+      class="trace"
+      d="M-80 480 H250 L335 395 H710 L805 490 H1090 L1195 385 H1510"
+    />
+    <path
+      class="pulse"
+      data-ghost-pulse
+      pathLength="100"
+      d="M-80 480 H250 L335 395 H710 L805 490 H1090 L1195 385 H1510"
+    />
+
+    <!-- Path 4: Lower-left circuitry -->
+    <path
+      class="trace"
+      d="M-80 780 H175 L280 675 H455 L550 770 H790"
+    />
+    <path
+      class="pulse"
+      data-ghost-pulse
+      pathLength="100"
+      d="M-80 780 H175 L280 675 H455 L550 770 H790"
+    />
+
+    <!-- Path 5: Lower-right circuitry -->
+    <path
+      class="trace"
+      d="M1510 720 H1240 L1140 620 H950 L850 720 H650"
+    />
+    <path
+      class="pulse"
+      data-ghost-pulse
+      pathLength="100"
+      d="M1510 720 H1240 L1140 620 H950 L850 720 H650"
+    />
+  </svg>
+</div>
+
+<style>
+  .ghost-current {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0.75;
+
+    /*
+     * Defaults match Gunmetal & Gold.
+     * Amberlectric overrides these below.
+     */
+    --ghost-trace: #8c7850;
+    --ghost-trace-opacity: 0.16;
+
+    --ghost-pulse-a: #f5b700;
+    --ghost-pulse-b: #00e5ff;
+    --ghost-pulse-c: #939bff;
+  }
+
+  .ghost-current svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .trace,
+  .pulse {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .trace {
+    stroke: var(--ghost-trace);
+    stroke-width: 1.15;
+    opacity: var(--ghost-trace-opacity);
+  }
+
+  .pulse {
+    color: var(
+      --ghost-active-color,
+      var(--ghost-pulse-a)
+    );
+
+    stroke: currentColor;
+    stroke-width: 2.7;
+
+    stroke-dasharray: 12 100;
+    stroke-dashoffset: 112;
+
+    opacity: 0;
+
+    filter:
+      drop-shadow(0 0 4px currentColor);
+  }
+
+  .pulse.is-active {
+    animation:
+      ghost-discharge 950ms
+      ease-in-out 1;
+  }
+
+  @keyframes ghost-discharge {
+    0% {
+      stroke-dashoffset: 112;
+      opacity: 0;
+    }
+
+    12% {
+      opacity: 0.68;
+    }
+
+    65% {
+      opacity: 0.8;
+    }
+
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+
+  /*
+   * Amberlectric
+   * Warm metallic structure,
+   * energized blue/cyan/violet pulses.
+   */
+
+  :global(html[data-theme="light"]) .ghost-current {
+    --ghost-trace: #6a5b40;
+    --ghost-trace-opacity: 0.19;
+
+    --ghost-pulse-a: #145bff;
+    --ghost-pulse-b: #00b4d8;
+    --ghost-pulse-c: #7540ff;
+  }
+
+  /*
+   * Respect reduced-motion preferences.
+   * The subtle static traces remain.
+   */
+
+  @media (prefers-reduced-motion: reduce) {
+    .pulse {
+      display: none;
+      animation: none !important;
+    }
+  }
+</style>
+
+<script>
+  function initializeGhostCurrent() {
+    const layer = document.getElementById("ghost-current");
+
+    if (!layer || layer.dataset.initialized === "true") {
+      return;
+    }
+
+    layer.dataset.initialized = "true";
+
+    const pulses = Array.from(
+      layer.querySelectorAll<SVGPathElement>(
+        "[data-ghost-pulse]"
+      )
+    );
+
+    if (!pulses.length) return;
+
+    const colors = [
+      "var(--ghost-pulse-a)",
+      "var(--ghost-pulse-b)",
+      "var(--ghost-pulse-c)",
+    ];
+
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    let timer: number | undefined;
+    let previousPath = -1;
+    let previousColor = -1;
+
+    function randomBetween(min: number, max: number) {
+      return Math.random() * (max - min) + min;
+    }
+
+    function chooseDifferent(
+      length: number,
+      previous: number
+    ) {
+      if (length <= 1) return 0;
+
+      let selection = Math.floor(
+        Math.random() * length
+      );
+
+      if (selection === previous) {
+        selection = (selection + 1) % length;
+      }
+
+      return selection;
+    }
+
+    function discharge() {
+      if (
+        !layer?.isConnected ||
+        motionPreference.matches
+      ) {
+        return;
+      }
+
+      if (document.hidden) {
+        scheduleNext();
+        return;
+      }
+
+      const pathIndex = chooseDifferent(
+        pulses.length,
+        previousPath
+      );
+
+      const colorIndex = chooseDifferent(
+        colors.length,
+        previousColor
+      );
+
+      previousPath = pathIndex;
+      previousColor = colorIndex;
+
+      const pulse = pulses[pathIndex];
+
+      pulse.style.setProperty(
+        "--ghost-active-color",
+        colors[colorIndex]
+      );
+
+      pulse.classList.remove("is-active");
+
+      // Restart the CSS animation when this path
+      // is selected again.
+      void pulse.getBoundingClientRect();
+
+      pulse.classList.add("is-active");
+
+      scheduleNext();
+    }
+
+    function scheduleNext(first = false) {
+      window.clearTimeout(timer);
+
+      if (
+        !layer?.isConnected ||
+        motionPreference.matches
+      ) {
+        return;
+      }
+
+      // Shorter first interval for testing.
+      // Later events remain intentionally rare.
+      const delay = first
+        ? randomBetween(8000, 12000)
+        : randomBetween(25000, 60000);
+
+      timer = window.setTimeout(
+        discharge,
+        delay
+      );
+    }
+
+    pulses.forEach((pulse) => {
+      pulse.addEventListener(
+        "animationend",
+        () => {
+          pulse.classList.remove("is-active");
+        }
+      );
+    });
+
+    motionPreference.addEventListener(
+      "change",
+      () => {
+        if (motionPreference.matches) {
+          window.clearTimeout(timer);
+
+          pulses.forEach((pulse) => {
+            pulse.classList.remove("is-active");
+          });
+        } else {
+          scheduleNext(true);
+        }
+      }
+    );
+
+    scheduleNext(true);
+  }
+
+  initializeGhostCurrent();
+
+  document.addEventListener(
+    "astro:page-load",
+    initializeGhostCurrent
+  );
+</script>

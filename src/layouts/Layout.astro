@@ -6,6 +6,7 @@ import Footer from "../components/Footer.astro";
 import FabFlower from "../components/FabFlower.astro";
 import Dock from "../components/Dock.astro";
 import ThreatLabLauncher from "../components/ThreatLabLauncher.astro";
+import GhostCurrent from "../components/GhostCurrent.astro";
 
 interface Props {
   title?: string;
@@ -27,9 +28,10 @@ const isChallengePage =
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
+
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1"
@@ -48,16 +50,19 @@ const isChallengePage =
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
+
     <meta
       property="og:description"
       content={description}
     />
+
     <meta property="og:type" content="website" />
     <meta property="og:url" content={Astro.url.href} />
 
     <!-- Social Media -->
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
+
     <meta
       name="twitter:description"
       content={description}
@@ -67,11 +72,20 @@ const isChallengePage =
   <body class="min-h-screen bg-base-100 text-base-content">
     <div id="top"></div>
 
-    <main id="main-content">
+    <!-- Decorative, theme-aware background atmosphere -->
+    <GhostCurrent />
+
+    <!-- Main content sits above the electrical layer -->
+    <main
+      id="main-content"
+      class="relative z-10"
+    >
       <slot />
     </main>
 
-    <Footer />
+    <div class="relative z-10">
+      <Footer />
+    </div>
 
     <FabFlower />
     <Dock />

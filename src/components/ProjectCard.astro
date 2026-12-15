@@ -51,7 +51,7 @@ const isOpenVPN = project.id === "secure-openvpn-architecture";
 
 <article
   class="card bg-base-200 shadow-md hover:shadow-xl
-         transition-shadow overflow-hidden"
+         transition-shadow overflow-hidden h-full"
 >
   {
     (project.video || project.image) && (
@@ -76,7 +76,7 @@ const isOpenVPN = project.id === "secure-openvpn-architecture";
                 />
               </figure>
             ) : (
-              <figure class="aspect-video bg-base-300">
+              <figure class="aspect-video bg-base-300 overflow-hidden">
                 {
                   project.video ? (
                     <video
@@ -93,7 +93,7 @@ const isOpenVPN = project.id === "secure-openvpn-architecture";
                       <Image
                         src={project.image}
                         alt={project.title}
-                        class="class="w-full h-full object-contain""
+                        class="w-full h-full object-contain"
                         width={600}
                         height={400}
                       />
@@ -105,7 +105,7 @@ const isOpenVPN = project.id === "secure-openvpn-architecture";
           }
         </a>
       ) : (
-        <figure class="aspect-video bg-base-300">
+        <figure class="aspect-video bg-base-300 overflow-hidden">
           {
             project.video ? (
               <video
@@ -122,7 +122,7 @@ const isOpenVPN = project.id === "secure-openvpn-architecture";
                 <Image
                   src={project.image}
                   alt={project.title}
-                  class="class="w-full h-full object-contain""
+                  class="w-full h-full object-contain"
                   width={600}
                   height={400}
                 />
@@ -134,10 +134,10 @@ const isOpenVPN = project.id === "secure-openvpn-architecture";
     )
   }
 
-  <div class="card-body">
+  <div class="card-body p-5 gap-3">
     <h3
-      class="card-title font-heading text-xl font-semibold
-             hover:text-primary transition-colors"
+      class="card-title font-heading text-lg font-semibold
+             hover:text-primary transition-colors leading-snug"
     >
       {
         project.detailsAvailable ? (
@@ -153,7 +153,7 @@ const isOpenVPN = project.id === "secure-openvpn-architecture";
     <div class="flex items-center gap-2 flex-wrap">
       <time
         datetime={activeDate.toISOString()}
-        class="font-mono text-xs tracking-wide text-base-content/60"
+        class="font-mono text-xs tracking-wide text-base-content/70"
       >
         {formatProjectStatus(project.startDate, project.endDate)}
       </time>
@@ -167,11 +167,11 @@ const isOpenVPN = project.id === "secure-openvpn-architecture";
       }
     </div>
 
-    <p class="font-sans text-base leading-relaxed text-base-content/85">
+    <p class="font-sans text-sm leading-relaxed text-base-content/85">
       {project.description}
     </p>
 
-    <div class="flex flex-wrap gap-2 mt-2">
+    <div class="flex flex-wrap gap-2 mt-1">
       {
         project.skills.map((skill) => (
           <SkillBadge skill={skill} />
@@ -179,7 +179,7 @@ const isOpenVPN = project.id === "secure-openvpn-architecture";
       }
     </div>
 
-    <div class="card-actions justify-end mt-4 gap-2">
+    <div class="card-actions justify-end mt-auto pt-3 gap-2">
       {
         project.demoLink && (
           <a
