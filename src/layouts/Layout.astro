@@ -6,6 +6,8 @@ import Footer from "../components/Footer.astro";
 import FabFlower from "../components/FabFlower.astro";
 import Dock from "../components/Dock.astro";
 import ThreatLabLauncher from "../components/ThreatLabLauncher.astro";
+import GhostCurrent from "../components/GhostCurrent.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
 
 interface Props {
   title?: string;
@@ -27,9 +29,35 @@ const isChallengePage =
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
+
+    <!--
+      Restore the visitor's selected theme immediately.
+      This runs before the document body is rendered.
+    -->
+    <script is:inline>
+      (function () {
+        var theme = "light";
+
+        try {
+          var saved = localStorage.getItem("cyberfolio-theme");
+
+          if (saved === "light" || saved === "dark") {
+            theme = saved;
+          }
+        } catch (error) {
+          // Amberlectric remains the default.
+        }
+
+        document.documentElement.setAttribute(
+          "data-theme",
+          theme
+        );
+      })();
+    </script>
+
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1"
@@ -48,16 +76,19 @@ const isChallengePage =
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
+
     <meta
       property="og:description"
       content={description}
     />
+
     <meta property="og:type" content="website" />
     <meta property="og:url" content={Astro.url.href} />
 
     <!-- Social Media -->
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
+
     <meta
       name="twitter:description"
       content={description}
@@ -67,11 +98,22 @@ const isChallengePage =
   <body class="min-h-screen bg-base-100 text-base-content">
     <div id="top"></div>
 
-    <main id="main-content">
+    <!-- Shared decorative electrical atmosphere -->
+    <GhostCurrent />
+
+    <main
+      id="main-content"
+      class="relative z-10"
+    >
       <slot />
     </main>
 
-    <Footer />
+    <div class="relative z-10">
+      <Footer />
+    </div>
+
+    <!-- Shared appearance control -->
+    <ThemeToggle />
 
     <FabFlower />
     <Dock />
@@ -81,6 +123,20 @@ const isChallengePage =
     <style is:global>
       html {
         scroll-behavior: smooth;
+      }
+      
+      /*
+       * PROJECT PAGE BACKGROUNDS
+       *
+       * Reveal the shared Ghost Current atmosphere
+       * in both Amberlectric and Gunmetal & Gold.
+       *
+       * Internal cards and panels retain their
+       * existing theme-specific backgrounds.
+       */
+
+      #main-content > article.bg-base-100 {
+        background-color: transparent;
       }
 
       @media (max-width: 1023px) {

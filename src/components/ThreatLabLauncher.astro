@@ -227,6 +227,94 @@ const challengeUrl = `${base}/challenge/`;
     text-decoration: underline;
   }
 
+  /*
+   * AMBERLECTRIC
+   * Light-theme-specific styling.
+   * The original dark-theme presentation remains unchanged.
+   */
+
+  :global([data-theme="light"]) .launcher-button {
+    background: #293747;
+    border-color: #2458df;
+    color: #b7caff;
+    box-shadow:
+      0 0 0 4px rgb(36 88 223 / 0.12),
+      0 6px 20px rgb(41 55 71 / 0.22);
+  }
+
+  :global([data-theme="light"]) .launcher-button:hover {
+    background: #34475c;
+    box-shadow:
+      0 0 0 7px rgb(36 88 223 / 0.16),
+      0 8px 26px rgb(41 55 71 / 0.28);
+  }
+
+  :global([data-theme="light"]) .notification-dot {
+    background: #71dce6;
+    border-color: #293747;
+  }
+
+  :global([data-theme="light"]) .launcher-label {
+    color: #293747;
+  }
+
+  :global([data-theme="light"]) .invite {
+    background: #293747;
+    border-color: #527cff;
+    color: #f9f4e7;
+    box-shadow:
+      0 15px 40px rgb(41 55 71 / 0.28),
+      0 0 0 1px rgb(36 88 223 / 0.12);
+  }
+
+  :global([data-theme="light"]) .invite::after {
+    background: #293747;
+    border-color: #527cff;
+  }
+
+  :global([data-theme="light"]) .invite-header {
+    color: #86e3eb;
+  }
+
+  :global([data-theme="light"]) .invite-title {
+    color: #ffffff;
+  }
+
+  :global([data-theme="light"]) .invite-description {
+    color: #e2e9f2;
+    opacity: 1;
+  }
+
+  :global([data-theme="light"]) .invite-link {
+    color: #b7caff;
+  }
+
+  :global([data-theme="light"]) .invite-link:hover {
+    color: #ffffff;
+  }
+
+  :global([data-theme="light"]) .dismiss-button {
+    color: #e2e9f2;
+  }
+
+  :global([data-theme="light"]) .dismiss-button:hover {
+    background: #40546b;
+  }
+
+  :global([data-theme="light"]) .launcher-button:focus-visible,
+  :global([data-theme="light"]) .dismiss-button:focus-visible,
+  :global([data-theme="light"]) .invite-link:focus-visible {
+    outline-color: #86e3eb;
+  }
+
+  /*
+   * MOBILE AND TABLET
+   *
+   * Keep the Threat Lab launcher above the dock.
+   * Hide the expanded invitation on smaller screens
+   * so it cannot obstruct page content.
+   */
+
   @media (max-width: 1023px) {
     #threat-lab-launcher {
       left: 1rem;
@@ -236,6 +324,10 @@ const challengeUrl = `${base}/challenge/`;
     .launcher-button {
       width: 3.25rem;
       height: 3.25rem;
+    }
+
+    .invite {
+      display: none;
     }
   }
 

@@ -1,6 +1,9 @@
 
 ---
-import { ArrowUpRight } from "@lucide/astro";
+import {
+  ArrowUpRight,
+  CircleUserRound,
+} from "@lucide/astro";
 
 const year = new Date().getFullYear();
 const email = "hello.im.ernest@gmail.com";
@@ -8,6 +11,8 @@ const email = "hello.im.ernest@gmail.com";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const emailIcon = `${base}/icons/email.png`;
 const linkedInIcon = `${base}/icons/LI-In-Bug.png`;
+const resumeUrl = `${base}/resume.pdf`;
+const professionalBioUrl = "https://hello-im-ernest.github.io/";
 ---
 
 <footer
@@ -17,24 +22,35 @@ const linkedInIcon = `${base}/icons/LI-In-Bug.png`;
 >
   <div class="mx-auto max-w-5xl">
 
-    <!-- Compact contact strip -->
+    <!-- Contact and professional links -->
     <div
       class="flex flex-col items-center justify-between gap-5
-             sm:flex-row sm:gap-6"
+             lg:flex-row lg:gap-6"
     >
       <h2
         id="contact-heading"
-        class="font-heading text-2xl font-semibold text-primary
-               sm:text-3xl"
+        class="font-heading text-center text-2xl font-semibold
+               text-primary sm:text-3xl lg:text-left"
       >
-        Get in Touch
+        <span class="lg:hidden">
+          Get in Touch &amp; Learn More
+        </span>
+        <span class="hidden lg:inline">
+          Get in Touch
+        </span>
       </h2>
 
-      <div class="flex flex-wrap items-center justify-center gap-3">
+      <div
+        class="grid w-full grid-cols-2 gap-3
+               lg:flex lg:w-auto lg:flex-wrap
+               lg:items-center lg:justify-center"
+      >
 
+        <!-- Say Hello -->
         <a
           href={`mailto:${email}`}
-          class="btn btn-primary btn-sm gap-2"
+          class="footer-contact-button footer-email
+                 btn btn-primary btn-sm gap-2"
           aria-label="Send an email"
         >
           <img
@@ -49,11 +65,13 @@ const linkedInIcon = `${base}/icons/LI-In-Bug.png`;
           Say Hello
         </a>
 
+        <!-- LinkedIn -->
         <a
           href="https://www.linkedin.com/in/hello-im-ernest/"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-outline btn-sm gap-2"
+          class="footer-contact-button footer-linkedin
+                 btn btn-outline btn-sm gap-2"
           aria-label="Visit LinkedIn profile"
         >
           <img
@@ -66,6 +84,50 @@ const linkedInIcon = `${base}/icons/LI-In-Bug.png`;
           />
 
           LinkedIn
+
+          <ArrowUpRight
+            class="size-4"
+            aria-hidden="true"
+          />
+        </a>
+
+        <!-- Mobile and tablet: Résumé -->
+        <a
+          href={resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-contact-button footer-linkedin
+                 btn btn-outline btn-sm gap-2 lg:hidden"
+          aria-label="View résumé"
+        >
+          <CircleUserRound
+            class="size-4"
+            aria-hidden="true"
+          />
+
+          Résumé
+
+          <ArrowUpRight
+            class="size-4"
+            aria-hidden="true"
+          />
+        </a>
+
+        <!-- Mobile and tablet: Professional Bio -->
+        <a
+          href={professionalBioUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-contact-button footer-linkedin
+                 btn btn-outline btn-sm gap-2 lg:hidden"
+          aria-label="Visit professional biography"
+        >
+          <CircleUserRound
+            class="size-4"
+            aria-hidden="true"
+          />
+
+          Professional Bio
 
           <ArrowUpRight
             class="size-4"
@@ -108,3 +170,101 @@ const linkedInIcon = `${base}/icons/LI-In-Bug.png`;
 
   </div>
 </footer>
+
+<style>
+  /*
+   * AMBERLECTRIC FOOTER ACTIONS
+   *
+   * Primary email action: Electricobalt.
+   * Secondary actions: Platinum and Gunmetal.
+   *
+   * Gunmetal & Gold retains DaisyUI styling.
+   */
+
+  :global(html[data-theme="light"]) .footer-contact-button {
+    font-weight: 600;
+
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+  }
+
+  /* Primary contact action */
+
+  :global(html[data-theme="light"]) .footer-email {
+    background-color: #145bff;
+    border: 1px solid #145bff;
+    color: #ffffff;
+
+    box-shadow:
+      0 3px 12px rgba(20, 91, 255, 0.17);
+  }
+
+  :global(html[data-theme="light"]) .footer-email:hover {
+    background-color: #293747;
+    border-color: #00d9f5;
+    color: #ffffff;
+
+    box-shadow:
+      0 0 0 3px rgba(0, 217, 245, 0.12),
+      0 5px 15px rgba(41, 55, 71, 0.18);
+
+    transform: translateY(-1px);
+  }
+
+  /* Secondary contact and professional actions */
+
+  :global(html[data-theme="light"]) .footer-linkedin {
+    background-color: #f3e9d6;
+    border: 1px solid #145bff;
+    color: #293747;
+
+    box-shadow:
+      0 3px 10px rgba(41, 55, 71, 0.07);
+  }
+
+  :global(html[data-theme="light"]) .footer-linkedin:hover {
+    background-color: #e6dbca;
+    border-color: #007f87;
+    color: #293747;
+
+    box-shadow:
+      0 0 0 3px rgba(0, 217, 245, 0.12),
+      0 5px 14px rgba(41, 55, 71, 0.12);
+
+    transform: translateY(-1px);
+  }
+
+  /*
+   * Preserve the original LinkedIn icon colors.
+   * No brightness or invert filter.
+   */
+
+  :global(html[data-theme="light"]) .footer-linkedin img {
+    filter: none;
+    opacity: 1;
+  }
+
+  /* Keyboard accessibility */
+
+  :global(html[data-theme="light"])
+  .footer-contact-button:focus-visible {
+    outline: 3px solid #00d9f5;
+    outline-offset: 3px;
+  }
+
+  /* Reduced motion */
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html[data-theme="light"]) .footer-contact-button {
+      transition: none;
+    }
+
+    :global(html[data-theme="light"]) .footer-contact-button:hover {
+      transform: none;
+    }
+  }
+</style>

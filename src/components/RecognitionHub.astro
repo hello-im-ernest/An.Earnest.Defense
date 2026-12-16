@@ -1,6 +1,22 @@
 
 ---
-import { Award, Terminal, ExternalLink, ChevronDown } from "@lucide/astro";
+import {
+  Award,
+  Terminal,
+  ExternalLink,
+  ChevronDown,
+  ArrowUpRight,
+} from "@lucide/astro";
+
+interface ScholarshipAward {
+  name: string;
+  renewable?: boolean;
+}
+
+interface ScholarshipTerm {
+  term: string;
+  awards: ScholarshipAward[];
+}
 
 interface RecognitionItem {
   id: string;
@@ -10,6 +26,7 @@ interface RecognitionItem {
   description: string[];
   highlights?: string[];
   link?: string;
+  scholarships?: ScholarshipTerm[];
 }
 
 interface Props {
@@ -39,53 +56,44 @@ const groups = [
 
 <div
   id="recognition-hub"
-  class="mx-auto mt-10 max-w-5xl"
+  class="mx-auto mt-10 w-full max-w-5xl"
 >
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+  <!-- STANDALONE LAUNCH BUTTONS -->
+
+  <div
+    class="recognition-launchers flex flex-wrap items-center justify-between gap-5"
+  >
     {groups.map((group) => (
-      <div
-        class="card border border-base-300 bg-base-100 shadow-sm"
+      <button
+        type="button"
+        data-group={group.id}
+        class="recognition-launcher btn btn-primary gap-3"
+        aria-haspopup="dialog"
+        aria-controls={`recognition-${group.id}`}
+        onclick={`document.getElementById('recognition-${group.id}')?.showModal()`}
       >
-        <div class="card-body gap-3">
-          <div class="flex items-center gap-3">
-            <div
-              class="flex size-11 shrink-0 items-center justify-center
-                     rounded-lg bg-primary/10 text-primary"
-            >
-              {group.id === "training" ? (
-                <Terminal class="size-6" />
-              ) : (
-                <Award class="size-6" />
-              )}
-            </div>
+        {group.id === "training" ? (
+          <Terminal class="size-5 shrink-0" />
+        ) : (
+          <Award class="size-5 shrink-0" />
+        )}
 
-            <h3 class="font-heading text-lg font-semibold">
-              {group.title}
-            </h3>
-          </div>
+        <span>{group.buttonLabel}</span>
 
-          <p class="text-sm text-base-content/75">
-            {group.subtitle}
-          </p>
-
-          <div class="card-actions mt-auto justify-end">
-            <button
-              type="button"
-              class="btn btn-primary btn-outline btn-sm"
-              onclick={`document.getElementById('recognition-${group.id}')?.showModal()`}
-            >
-              {group.buttonLabel}
-            </button>
-          </div>
-        </div>
-      </div>
+        <ArrowUpRight
+          class="recognition-arrow size-4 shrink-0"
+        />
+      </button>
     ))}
   </div>
+
+  <!-- TRAINING AND RECOGNITION MODALS -->
 
   {groups.map((group) => (
     <dialog
       id={`recognition-${group.id}`}
       class="modal"
+      aria-label={group.title}
     >
       <div
         class="modal-box max-h-[85vh] max-w-2xl overflow-y-auto"
@@ -108,16 +116,16 @@ const groups = [
           </p>
         </div>
 
+        <!-- ACCORDION ENTRIES -->
+
         <div class="space-y-3">
           {group.items.map((item) => (
             <details
               name={`recognition-accordion-${group.id}`}
-              class="group rounded-lg border border-base-300
-                     bg-base-200"
+              class="group rounded-lg border border-base-300 bg-base-200"
             >
               <summary
-                class="flex cursor-pointer list-none items-center
-                       gap-3 p-4 [&::-webkit-details-marker]:hidden"
+                class="flex cursor-pointer list-none items-center gap-3 p-4 [&::-webkit-details-marker]:hidden"
               >
                 <div class="min-w-0 flex-1">
                   <h4 class="font-semibold">
@@ -136,30 +144,112 @@ const groups = [
                 </div>
 
                 <ChevronDown
-                  class="size-5 shrink-0 text-base-content/60
-                         transition-transform group-open:rotate-180"
+                  class="size-5 shrink-0 text-base-content/60 transition-transform group-open:rotate-180"
                 />
               </summary>
 
               <div class="border-t border-base-300 px-4 py-4">
-                <div class="space-y-3 text-sm leading-relaxed">
-                  {item.description.map((paragraph) => (
-                    <p>{paragraph}</p>
-                  ))}
-                </div>
 
-                {item.highlights && item.highlights.length > 0 && (
-                  <div class="mt-4 flex flex-wrap gap-2">
-                    {item.highlights.map((highlight) => (
-                      <span
-                        class="badge badge-primary badge-outline
-                               badge-sm"
-                      >
-                        {highlight}
-                      </span>
+                <!-- STANDARD DESCRIPTION -->
+
+                {item.description.length > 0 && (
+                  <div class="space-y-3 text-sm leading-relaxed">
+                    {item.description.map((paragraph) => (
+                      <p>{paragraph}</p>
                     ))}
                   </div>
                 )}
+
+                <!-- STRUCTURED SCHOLARSHIP LISTING -->
+
+                {item.scholarships &&
+                  item.scholarships.length > 0 && (
+                    <div
+                      class="scholarship-list space-y-6"
+                      aria-label="Scholarship awards by semester"
+                    >
+                      {item.scholarships.map((semester) => (
+                        <section
+                          class="scholarship-term"
+                          aria-label={semester.term}
+                        >
+                          <div
+                            class="scholarship-term-heading mb-3 flex items-center justify-between gap-3 border-b border-base-300 pb-2"
+                          >
+                            <h5
+                              class="font-heading text-base font-semibold text-primary"
+                            >
+                              {semester.term}
+                            </h5>
+
+                            <span
+                              class="text-xs text-base-content/60"
+                            >
+                              {semester.awards.length}
+                              {semester.awards.length === 1
+                                ? " award"
+                                : " awards"}
+                            </span>
+                          </div>
+
+                          <ul class="scholarship-awards space-y-3">
+                            {semester.awards.map((award) => (
+                              <li
+                                class="scholarship-award flex flex-col items-start gap-1.5 border-l-2 border-primary/35 pl-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                              >
+                                <span
+                                  class="text-sm font-medium leading-relaxed text-base-content"
+                                >
+                                  {award.name}
+                                </span>
+
+                                {award.renewable && (
+                                  <span
+                                    class="scholarship-renewable inline-flex shrink-0 items-center rounded-md border border-secondary/40 bg-secondary/10 px-2 py-1 text-[11px] font-semibold text-secondary"
+                                  >
+                                    Renewable · Up to 4 years
+                                  </span>
+                                )}
+                              </li>
+                            ))}
+                          </ul>
+                        </section>
+                      ))}
+
+                      <p
+                        class="scholarship-note border-t border-base-300 pt-3 text-xs leading-relaxed text-base-content/65"
+                      >
+                        Multiyear scholarships are subject to
+                        applicable renewal and eligibility
+                        requirements.
+                      </p>
+                    </div>
+                  )}
+
+                <!-- HIGHLIGHT BADGES -->
+
+                {item.highlights &&
+                  item.highlights.length > 0 && (
+                    <div
+                      class:list={[
+                        "flex flex-wrap gap-2",
+                        item.scholarships &&
+                        item.scholarships.length > 0
+                          ? "mt-5 border-t border-base-300 pt-4"
+                          : "mt-4",
+                      ]}
+                    >
+                      {item.highlights.map((highlight) => (
+                        <span
+                          class="badge badge-primary badge-outline badge-sm"
+                        >
+                          {highlight}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                <!-- EXTERNAL SUPPORTING LINK -->
 
                 {item.link && (
                   <a
@@ -177,6 +267,8 @@ const groups = [
           ))}
         </div>
 
+        <!-- CLOSE CONTROL -->
+
         <div class="modal-action">
           <form method="dialog">
             <button class="btn">
@@ -187,8 +279,201 @@ const groups = [
       </div>
 
       <form method="dialog" class="modal-backdrop">
-        <button aria-label="Close dialog">Close</button>
+        <button aria-label="Close dialog">
+          Close
+        </button>
       </form>
     </dialog>
   ))}
 </div>
+
+<style>
+  /*
+   * STANDALONE RECOGNITION LAUNCHERS
+   */
+
+  .recognition-launchers {
+    column-gap: 1.5rem;
+    row-gap: 1rem;
+  }
+
+  .recognition-launcher {
+    min-height: 3rem;
+    padding-inline: 1.25rem;
+    border-radius: 0.7rem;
+    font-weight: 600;
+
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+  }
+
+  .recognition-arrow {
+    transition: transform 180ms ease;
+  }
+
+  .recognition-launcher:hover .recognition-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  /*
+   * AMBERLECTRIC: TRAINING
+   * Cobalt normally, deeper cobalt on hover.
+   */
+
+  :global(html[data-theme="light"])
+  .recognition-launcher[data-group="training"] {
+    background-color: #145bff;
+    border: 1px solid #145bff;
+    color: #ffffff;
+
+    box-shadow:
+      0 4px 14px rgba(20, 91, 255, 0.2);
+  }
+
+  :global(html[data-theme="light"])
+  .recognition-launcher[data-group="training"]:hover {
+    background-color: #0d48d4;
+    border-color: #0d48d4;
+    color: #ffffff;
+
+    box-shadow:
+      0 5px 16px rgba(13, 72, 212, 0.26);
+
+    transform: none;
+  }
+
+  /*
+   * AMBERLECTRIC: RECOGNITION
+   * Teal normally, deeper teal on hover.
+   */
+
+  :global(html[data-theme="light"])
+  .recognition-launcher[data-group="honors"] {
+    background-color: #007f87;
+    border: 1px solid #007f87;
+    color: #ffffff;
+
+    box-shadow:
+      0 4px 14px rgba(0, 127, 135, 0.18);
+  }
+
+  :global(html[data-theme="light"])
+  .recognition-launcher[data-group="honors"]:hover {
+    background-color: #006970;
+    border-color: #006970;
+    color: #ffffff;
+
+    box-shadow:
+      0 5px 16px rgba(0, 105, 112, 0.24);
+
+    transform: none;
+  }
+
+  :global(html[data-theme="light"])
+  .recognition-launcher:focus-visible {
+    outline: 3px solid #145bff;
+    outline-offset: 4px;
+  }
+
+  /*
+   * GUNMETAL & GOLD: RECOGNITION
+   *
+   * Training retains its existing gold styling.
+   * Recognition uses metallic teal with dark text.
+   * The hover state darkens rather than brightens.
+   */
+
+  :global(html[data-theme="dark"])
+  .recognition-launcher[data-group="honors"] {
+    background-color: #356672;
+    border: 1px solid #568d99;
+    color: #071318;
+
+    box-shadow:
+      0 4px 14px rgba(0, 0, 0, 0.22);
+  }
+
+  :global(html[data-theme="dark"])
+  .recognition-launcher[data-group="honors"]:hover {
+    background-color: #28545f;
+    border-color: #427783;
+    color: #071318;
+
+    box-shadow:
+      0 5px 16px rgba(0, 0, 0, 0.26);
+
+    transform: none;
+  }
+
+  :global(html[data-theme="dark"])
+  .recognition-launcher[data-group="honors"]:focus-visible {
+    outline: 3px solid #75a8b4;
+    outline-offset: 4px;
+  }
+
+  /*
+   * SCHOLARSHIP LIST PRESENTATION
+   */
+
+  .scholarship-term {
+    min-width: 0;
+  }
+
+  .scholarship-award {
+    min-width: 0;
+  }
+
+  .scholarship-award span:first-child {
+    overflow-wrap: anywhere;
+  }
+
+  /*
+   * AMBERLECTRIC SCHOLARSHIP REFINEMENTS
+   */
+
+  :global(html[data-theme="light"])
+  .scholarship-renewable {
+    background-color: rgba(0, 127, 135, 0.08);
+    border-color: rgba(0, 127, 135, 0.35);
+    color: #006970;
+  }
+
+  :global(html[data-theme="light"])
+  .scholarship-award {
+    border-left-color: rgba(20, 91, 255, 0.45);
+  }
+
+  /*
+   * RESPONSIVE LAUNCHERS
+   */
+
+  @media (max-width: 639px) {
+    .recognition-launchers {
+      justify-content: center;
+    }
+
+    .recognition-launcher {
+      width: 100%;
+      max-width: 22rem;
+    }
+  }
+
+  /*
+   * REDUCED MOTION
+   */
+
+  @media (prefers-reduced-motion: reduce) {
+    .recognition-launcher,
+    .recognition-arrow {
+      transition: none;
+    }
+
+    .recognition-launcher:hover,
+    .recognition-launcher:hover .recognition-arrow {
+      transform: none;
+    }
+  }
+</style>

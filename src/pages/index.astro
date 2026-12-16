@@ -291,6 +291,20 @@ const training = [
       "Team Game",
     ],
   },
+  {
+    id: "cyber-tigers-leadership",
+    title: "Cyber Tigers",
+    organization: "St. Philip's College",
+    date: "Spring 2025 – Present",
+    description: [
+      "Supporting peer learning, cybersecurity awareness initiatives, and community outreach.",
+    ],
+    highlights: [
+      "Student Leadership",
+      "Cybersecurity Awareness",
+      "Community Outreach",
+    ],
+  }
 ];
 
 const honors = [
@@ -300,66 +314,80 @@ const honors = [
     organization: "St. Philip's College",
     date: "Six consecutive semesters",
     description: [
-      "Recognized for sustained academic achievement while pursuing cybersecurity education.",
-      "Maintained a cumulative GPA of 3.77.",
+      "Recognized on the President's Honors List for six consecutive semesters while pursuing a Bachelor of Applied Technology in Cybersecurity.",
     ],
     highlights: [
       "Six Consecutive Semesters",
-      "3.77 GPA",
+      "3.81 Cumulative GPA",
     ],
   },
   {
     id: "hsf-scholar",
     title: "HSF Scholar",
     organization: "Hispanic Scholarship Fund",
-    date: "2025–2026",
+    date: "2025 & 2026",
     description: [
-      "Recognized through the Hispanic Scholarship Fund Scholar program, as listed on my résumé.",
+      "Recognized as an HSF Scholar for two consecutive years.",
     ],
-    highlights: ["HSF Scholar"],
+    highlights: [
+      "Two Consecutive Years",
+    ],
   },
   {
-    id: "fall-2026-scholarships",
-    title: "Academic Scholarships — Fall 2026",
+    id: "academic-scholarships",
+    title: "Academic Scholarships",
     organization: "St. Philip's College & Scholarship Programs",
-    date: "Fall 2026",
-    description: [
-      "Received the Dr. Adena Williams Loston Presidential Scholarship, Enno Jean Cottrell Scholarship, Ida V. Holland Educational Scholarship, and J. Kent Trinkle Scholarship.",
+    date: "Fall 2025 – Fall 2026",
+    description: [],
+    scholarships: [
+      {
+        term: "Fall 2026",
+        awards: [
+          {
+            name: "Dr. Adena Williams Loston Presidential Endowed Scholarship",
+          },
+          {
+            name: "Enno Jean Cottrell Scholarship",
+            renewable: true,
+          },
+          {
+            name: "Ida V. Holland Educational Scholarship",
+            renewable: true,
+          },
+          {
+            name: "J. Kent Trinkle Scholarship",
+            renewable: true,
+          },
+          {
+            name: "South Texas Fund Scholarship",
+          },
+        ],
+      },
+      {
+        term: "Spring 2026",
+        awards: [
+          {
+            name: "Kia America Accelerate the Good Scholarship",
+          },
+        ],
+      },
+      {
+        term: "Fall 2025",
+        awards: [
+          {
+            name: "Last Mile Education Fund Scholarship",
+          },
+          {
+            name: "St. Philip's College Alumni Scholarship",
+          },
+        ],
+      },
     ],
     highlights: [
-      "Academic Recognition",
-      "Scholarships",
+      "8 Scholarships",
+      "3 Multiyear Awards",
     ],
-  },
-  {
-    id: "other-scholarships",
-    title: "Additional Scholarship Recognition",
-    organization: "Kia America, Last Mile Education Fund & St. Philip's College",
-    date: "Fall 2025 – Spring 2026",
-    description: [
-      "Received the Kia America Accelerate the Good Scholarship in Spring 2026.",
-      "Received the Last Mile Education Fund Scholarship and St. Philip's College Alumni Scholarship in Fall 2025.",
-    ],
-    highlights: [
-      "Kia America",
-      "Last Mile Education Fund",
-      "Alumni Scholarship",
-    ],
-  },
-  {
-    id: "cyber-tigers-leadership",
-    title: "Cyber Tigers — Student Leadership",
-    organization: "St. Philip's College",
-    date: "Spring 2025 – Present",
-    description: [
-      "Serving as Secretary of Cyber Tigers, contributing to peer learning, cybersecurity awareness initiatives, and community service.",
-    ],
-    highlights: [
-      "Student Leadership",
-      "Cybersecurity Awareness",
-      "Community Service",
-    ],
-  },
+  }
 ];
 ---
 
@@ -368,21 +396,21 @@ const honors = [
 
   <section
     id="about"
-    class="min-h-screen flex flex-col justify-center px-4 py-24"
+    class="flex flex-col px-4 py-16 lg:py-20"
   >
     <About {...about} />
   </section>
 
   <section
     id="projects"
-    class="min-h-screen flex flex-col justify-center px-4 py-24"
+    class="flex flex-col px-4 py-16 lg:py-20"
   >
     <Projects projects={projects} />
   </section>
 
   <section
     id="work"
-    class="min-h-screen flex flex-col justify-center px-4 py-24"
+    class="flex flex-col px-4 py-16 lg:py-20"
   >
     <Timeline
       collection="work"
@@ -395,7 +423,7 @@ const honors = [
 
   <section
     id="education"
-    class="min-h-screen flex flex-col justify-center px-4 py-24"
+    class="flex flex-col px-4 py-16 lg:py-20"
   >
     <div class="w-full max-w-6xl mx-auto flex flex-col gap-20 lg:gap-24">
       <Timeline

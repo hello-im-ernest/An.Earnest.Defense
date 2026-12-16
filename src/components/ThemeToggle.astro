@@ -1,0 +1,240 @@
+
+---
+import { Sun, Moon } from "@lucide/astro";
+---
+
+<div class="theme-toggle-container">
+  <button
+    type="button"
+    class="theme-toggle btn btn-circle"
+    data-theme-toggle
+    aria-label="Switch to Gunmetal & Gold dark theme"
+    aria-pressed="false"
+    title="Switch to Gunmetal & Gold"
+  >
+    <Moon
+      class="theme-moon size-5"
+      aria-hidden="true"
+    />
+
+    <Sun
+      class="theme-sun size-5"
+      aria-hidden="true"
+    />
+  </button>
+</div>
+
+<style>
+  .theme-toggle-container {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 60;
+  }
+
+  .theme-toggle {
+    width: 3rem;
+    height: 3rem;
+    min-height: 3rem;
+
+    border-radius: 50%;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+  }
+
+  /*
+   * AMBERLECTRIC
+   */
+
+  :global(html[data-theme="light"]) .theme-toggle {
+    background-color: #f3e9d6;
+    border: 2px solid #145bff;
+    color: #145bff;
+
+    box-shadow:
+      0 4px 16px rgba(41, 55, 71, 0.16);
+  }
+
+  :global(html[data-theme="light"]) .theme-toggle:hover {
+    background-color: #293747;
+    border-color: #00d9f5;
+    color: #ffffff;
+
+    box-shadow:
+      0 0 0 3px rgba(0, 217, 245, 0.13),
+      0 6px 20px rgba(41, 55, 71, 0.2);
+
+    transform: translateY(-2px);
+  }
+
+  /*
+   * GUNMETAL & GOLD
+   */
+
+  :global(html[data-theme="dark"]) .theme-toggle {
+    background-color: #11151d;
+    border: 2px solid #f5b700;
+    color: #f5b700;
+
+    box-shadow:
+      0 4px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  :global(html[data-theme="dark"]) .theme-toggle:hover {
+    background-color: #1c2230;
+    border-color: #00e5ff;
+    color: #00e5ff;
+
+    box-shadow:
+      0 0 0 3px rgba(0, 229, 255, 0.12),
+      0 6px 20px rgba(0, 0, 0, 0.38);
+
+    transform: translateY(-2px);
+  }
+
+  /*
+   * The icon indicates which theme
+   * clicking the button will activate.
+   */
+
+  .theme-sun {
+    display: none;
+  }
+
+  .theme-moon {
+    display: block;
+  }
+
+  :global(html[data-theme="dark"]) .theme-sun {
+    display: block;
+  }
+
+  :global(html[data-theme="dark"]) .theme-moon {
+    display: none;
+  }
+
+  /*
+   * ACCESSIBILITY
+   */
+
+  .theme-toggle:focus-visible {
+    outline: 3px solid #00d9f5;
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 639px) {
+    .theme-toggle-container {
+      top: 1rem;
+      right: 1rem;
+    }
+
+    .theme-toggle {
+      width: 2.75rem;
+      height: 2.75rem;
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .theme-toggle {
+      transition: none;
+    }
+
+    .theme-toggle:hover {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  type CyberfolioTheme = "light" | "dark";
+
+  const storageKey = "cyberfolio-theme";
+
+  function getCurrentTheme(): CyberfolioTheme {
+    return document.documentElement.dataset.theme === "dark"
+      ? "dark"
+      : "light";
+  }
+
+  function updateToggle() {
+    const button = document.querySelector<HTMLButtonElement>(
+      "[data-theme-toggle]"
+    );
+
+    if (!button) return;
+
+    const isDark = getCurrentTheme() === "dark";
+
+    const label = isDark
+      ? "Switch to Amberlectric light theme"
+      : "Switch to Gunmetal & Gold dark theme";
+
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+    button.setAttribute("aria-pressed", String(isDark));
+  }
+
+  function applyTheme(theme: CyberfolioTheme, save = false) {
+    document.documentElement.dataset.theme = theme;
+
+    if (save) {
+      try {
+        localStorage.setItem(storageKey, theme);
+      } catch {
+        // Theme switching remains available if storage is blocked.
+      }
+    }
+
+    updateToggle();
+  }
+
+  function initializeThemeToggle() {
+    const button = document.querySelector<HTMLButtonElement>(
+      "[data-theme-toggle]"
+    );
+
+    if (!button) return;
+
+    updateToggle();
+
+    if (button.dataset.initialized === "true") return;
+
+    button.dataset.initialized = "true";
+
+    button.addEventListener("click", () => {
+      const nextTheme: CyberfolioTheme =
+        getCurrentTheme() === "light" ? "dark" : "light";
+
+      applyTheme(nextTheme, true);
+    });
+  }
+
+  // Initialize on ordinary page loads.
+  initializeThemeToggle();
+
+  // Also support Astro client-side page navigation.
+  document.addEventListener(
+    "astro:page-load",
+    initializeThemeToggle
+  );
+
+  // Keep the page synchronized if another tab changes the theme.
+  window.addEventListener("storage", (event) => {
+    if (event.key !== storageKey) return;
+
+    const nextTheme: CyberfolioTheme =
+      event.newValue === "dark" ? "dark" : "light";
+
+    applyTheme(nextTheme);
+  });
+</script>
