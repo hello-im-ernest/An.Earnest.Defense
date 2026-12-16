@@ -8,8 +8,7 @@
 }
 
 /* =========================================================
-   DARK THEME: GUNMETAL & GOLD
-   Existing production palette preserved.
+   DARK: GUNMETAL & GOLD
    ========================================================= */
 
 @plugin "daisyui/theme" {
@@ -35,8 +34,7 @@
 }
 
 /* =========================================================
-   LIGHT THEME: AMBERLECTRIC
-   Smoked Champagne experiment.
+   LIGHT: AMBERLECTRIC
    ========================================================= */
 
 @plugin "daisyui/theme" {
@@ -45,27 +43,15 @@
   prefersdark: false;
   color-scheme: light;
 
-  /* Smoked metallic atmosphere */
   --color-base-100: #dccba8;
-
-  /* Lighter panels */
   --color-base-200: #f3e9d6;
-
-  /* Deeper metallic surfaces */
   --color-base-300: #cbb991;
-
-  /* Gunmetal Electrichrome */
   --color-base-content: #293747;
 
-  /* Electricobalt */
   --color-primary: #145bff;
   --color-primary-content: #ffffff;
-
-  /* Electriteal */
   --color-secondary: #007f87;
   --color-secondary-content: #ffffff;
-
-  /* Conductive Gold */
   --color-accent: #9c7018;
   --color-accent-content: #ffffff;
 
@@ -88,7 +74,6 @@
   html {
     scroll-behavior: smooth;
     background-color: var(--color-base-100);
-
     transition:
       background-color 0.25s ease,
       color 0.25s ease;
@@ -97,7 +82,6 @@
   body {
     font-family: var(--font-sans);
     background-color: var(--color-base-100);
-
     background-image:
       radial-gradient(
         circle at 50% 0%,
@@ -108,7 +92,6 @@
         ),
         transparent 45%
       );
-
     background-size: 100% 100%;
     background-attachment: fixed;
   }
@@ -134,7 +117,6 @@
         var(--color-base-content) 10%,
         transparent
       );
-
     transition:
       border-color 0.2s ease,
       transform 0.2s ease,
@@ -153,7 +135,7 @@
 }
 
 /* =========================================================
-   AMBERLECTRIC: DESIGN TOKENS
+   AMBERLECTRIC DESIGN TOKENS
    ========================================================= */
 
 [data-theme="light"] {
@@ -165,7 +147,7 @@
 }
 
 /* =========================================================
-   AMBERLECTRIC: TYPOGRAPHY
+   AMBERLECTRIC TYPOGRAPHY
    ========================================================= */
 
 [data-theme="light"] body {
@@ -173,42 +155,32 @@
 }
 
 /* =========================================================
-   AMBERLECTRIC: SMOKED CHAMPAGNE ATMOSPHERE
+   SMOKED CHAMPAGNE ATMOSPHERE
    ========================================================= */
 
 [data-theme="light"] body {
   background-color: var(--color-base-100);
-
   background-image:
-    /* Electricobalt glow */
     radial-gradient(
       ellipse at 82% 8%,
       rgba(20, 91, 255, 0.085),
       transparent 42%
     ),
-
-    /* Metallic gold warmth */
     radial-gradient(
       ellipse at 12% 38%,
       rgba(128, 83, 21, 0.10),
       transparent 48%
     ),
-
-    /* Electricyan energy */
     radial-gradient(
       ellipse at 86% 82%,
       rgba(0, 217, 245, 0.075),
       transparent 42%
     ),
-
-    /* Restrained ultraviolet presence */
     radial-gradient(
       ellipse at 18% 88%,
       rgba(117, 64, 255, 0.045),
       transparent 38%
     ),
-
-    /* Subtle conductive traces */
     linear-gradient(
       118deg,
       transparent 24.9%,
@@ -218,8 +190,6 @@
       rgba(20, 91, 255, 0.04) 69%,
       transparent 69.1%
     ),
-
-    /* Smoked Champagne metallic foundation */
     linear-gradient(
       145deg,
       #e8d9bb 0%,
@@ -232,13 +202,12 @@
 }
 
 /* =========================================================
-   AMBERLECTRIC: CARD SURFACES
+   AMBERLECTRIC CARD SURFACES
    ========================================================= */
 
 [data-theme="light"] .card,
 [data-theme="light"] .timeline-box {
   border-color: rgba(41, 55, 71, 0.19);
-
   box-shadow:
     0 5px 20px rgba(41, 55, 71, 0.065),
     0 1px 0 rgba(255, 255, 255, 0.4);
@@ -247,7 +216,6 @@
 [data-theme="light"] .card:hover,
 [data-theme="light"] .timeline-box:hover {
   border-color: rgba(20, 91, 255, 0.65);
-
   box-shadow:
     0 8px 25px rgba(41, 55, 71, 0.1),
     0 0 0 1px rgba(20, 91, 255, 0.12),
@@ -255,7 +223,7 @@
 }
 
 /* =========================================================
-   AMBERLECTRIC: INTERACTIVE DETAILING
+   INTERACTIVE DETAILING
    ========================================================= */
 
 [data-theme="light"] :is(
@@ -276,7 +244,7 @@
 }
 
 /* =========================================================
-   AMBERLECTRIC: MODALS
+   AMBERLECTRIC MODALS
    ========================================================= */
 
 [data-theme="light"] dialog.modal::backdrop {
@@ -292,12 +260,335 @@
 [data-theme="light"] .modal-box {
   background: #f3e9d6;
   color: #293747;
-
   border: 1px solid rgba(20, 91, 255, 0.3);
-
   box-shadow:
     0 22px 70px rgba(20, 35, 55, 0.28),
     0 0 0 1px rgba(245, 183, 0, 0.12);
+}
+
+/* =========================================================
+   AMBERLECTRIC ACTION BUTTONS
+   ========================================================= */
+
+/*
+ * WORK EXPERIENCE
+ * Electricobalt primary actions, including Read more.
+ */
+
+html[data-theme="light"]
+#work .btn.btn-ghost {
+  background-color: #145bff;
+  border: 1px solid #145bff;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow:
+    0 3px 12px rgb(20 91 255 / 0.2);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+html[data-theme="light"]
+#work .btn.btn-ghost:hover {
+  background-color: #293747;
+  border-color: #00d9f5;
+  color: #ffffff;
+  box-shadow:
+    0 0 0 3px rgb(0 217 245 / 0.12),
+    0 5px 16px rgb(41 55 71 / 0.2);
+  transform: translateY(-1px);
+}
+
+/*
+ * EDUCATION AND RECOGNITION
+ * Secondary actions retain Gunmetal Electrichrome.
+ */
+
+html[data-theme="light"]
+#education .btn.btn-ghost {
+  background-color: #293747;
+  border: 1px solid #293747;
+  color: #f3e9d6;
+  font-weight: 600;
+  box-shadow:
+    0 3px 10px rgb(41 55 71 / 0.12);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+html[data-theme="light"]
+#education .btn.btn-ghost:hover {
+  background-color: #34475c;
+  border-color: #00d9f5;
+  color: #ffffff;
+  box-shadow:
+    0 0 0 3px rgb(0 217 245 / 0.12),
+    0 5px 15px rgb(41 55 71 / 0.18);
+  transform: translateY(-1px);
+}
+
+/*
+ * Primary launchers:
+ * Load Older Experience, Training, Honors.
+ */
+
+html[data-theme="light"]
+:is(#work, #education)
+.btn.btn-primary.btn-outline {
+  background-color: #145bff;
+  border: 1px solid #145bff;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow:
+    0 3px 12px rgb(20 91 255 / 0.17);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+html[data-theme="light"]
+:is(#work, #education)
+.btn.btn-primary.btn-outline:hover {
+  background-color: #293747;
+  border-color: #00d9f5;
+  color: #ffffff;
+  box-shadow:
+    0 0 0 3px rgb(0 217 245 / 0.12),
+    0 5px 16px rgb(41 55 71 / 0.18);
+  transform: translateY(-1px);
+}
+
+/*
+ * Modal dismissals:
+ * Platinum buttons with Gunmetal outlines.
+ */
+
+html[data-theme="light"]
+:is(#work, #education)
+.modal-action .btn:not(.btn-ghost) {
+  background-color: #f3e9d6;
+  border: 1px solid #293747;
+  color: #293747;
+  font-weight: 600;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+html[data-theme="light"]
+:is(#work, #education)
+.modal-action .btn:not(.btn-ghost):hover {
+  background-color: #293747;
+  border-color: #293747;
+  color: #ffffff;
+}
+
+html[data-theme="light"]
+:is(#work, #education)
+.btn:focus-visible {
+  outline: 3px solid #145bff;
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   AMBERLECTRIC: SECURE OPENVPN ARCHITECTURE
+   ========================================================= */
+
+/*
+ * Current page structure:
+ *
+ * The OpenVPN page uses a top-level article
+ * inside #main-content without .pqc-page.
+ *
+ * PQC uses .pqc-page, so it is excluded.
+ *
+ * If additional project pages are added later,
+ * give OpenVPN a dedicated .openvpn-page class
+ * and update these selectors.
+ */
+
+/*
+ * Research and security-control cards.
+ * Metallic platinum with subtle cyan depth.
+ */
+
+html[data-theme="light"]
+#main-content > article:not(.pqc-page)
+.card {
+  border-color: rgba(41, 55, 71, 0.23);
+
+  background-image: linear-gradient(
+    145deg,
+    rgba(0, 217, 245, 0.035),
+    rgba(255, 255, 255, 0.09) 42%,
+    transparent 80%
+  );
+
+  box-shadow:
+    0 6px 22px rgba(41, 55, 71, 0.085),
+    0 1px 0 rgba(255, 255, 255, 0.45);
+
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+html[data-theme="light"]
+#main-content > article:not(.pqc-page)
+.card:hover {
+  border-color: rgba(0, 127, 135, 0.62);
+
+  box-shadow:
+    0 9px 26px rgba(41, 55, 71, 0.12),
+    0 0 0 1px rgba(0, 217, 245, 0.11),
+    0 0 16px rgba(0, 217, 245, 0.07);
+}
+
+/*
+ * Architecture sequence.
+ *
+ * Keep each stage's semantic left-border
+ * color, including primary, error, warning.
+ *
+ * Only refine the stage surface and depth.
+ */
+
+html[data-theme="light"]
+#main-content > article:not(.pqc-page)
+.max-w-2xl .border-l-4 {
+  background-image: linear-gradient(
+    105deg,
+    rgba(20, 91, 255, 0.035),
+    rgba(255, 255, 255, 0.13) 58%,
+    transparent
+  );
+
+  box-shadow:
+    0 3px 14px rgba(41, 55, 71, 0.075),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+  transition:
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+html[data-theme="light"]
+#main-content > article:not(.pqc-page)
+.max-w-2xl .border-l-4:hover {
+  box-shadow:
+    0 6px 20px rgba(41, 55, 71, 0.13),
+    0 0 0 1px rgba(0, 217, 245, 0.12);
+
+  transform: translateY(-1px);
+}
+
+/*
+ * Diagram connectors.
+ *
+ * Existing arrows remain Electricobalt,
+ * with a subtle cyan glow for visual flow.
+ */
+
+html[data-theme="light"]
+#main-content > article:not(.pqc-page)
+.max-w-2xl svg.text-primary {
+  filter: drop-shadow(
+    0 0 4px rgba(0, 217, 245, 0.28)
+  );
+}
+
+/*
+ * Security boundary warning.
+ *
+ * Gold remains a warning color,
+ * not a decorative blue accent.
+ */
+
+html[data-theme="light"]
+#main-content > article:not(.pqc-page)
+.max-w-2xl .border-warning\/40 {
+  border-color: rgba(156, 112, 24, 0.42);
+
+  background-color: rgba(156, 112, 24, 0.075);
+
+  box-shadow:
+    inset 3px 0 0 rgba(156, 112, 24, 0.42),
+    0 3px 12px rgba(41, 55, 71, 0.035);
+}
+
+/*
+ * Technical comparison table.
+ * Refine row separation and inspection states.
+ */
+
+html[data-theme="light"]
+#main-content > article:not(.pqc-page)
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+html[data-theme="light"]
+#main-content > article:not(.pqc-page)
+table thead {
+  color: #293747;
+}
+
+html[data-theme="light"]
+#main-content > article:not(.pqc-page)
+table tbody tr {
+  transition: background-color 160ms ease;
+}
+
+html[data-theme="light"]
+#main-content > article:not(.pqc-page)
+table tbody tr:hover {
+  background-color: rgba(0, 127, 135, 0.075);
+}
+
+/*
+ * Return to Featured Projects.
+ * Matches Amberlectric's other primary actions.
+ */
+
+html[data-theme="light"]
+#main-content > article:not(.pqc-page)
+.btn.btn-primary.btn-outline {
+  background-color: #145bff;
+  border: 1px solid #145bff;
+  color: #ffffff;
+  font-weight: 600;
+
+  box-shadow:
+    0 3px 12px rgba(20, 91, 255, 0.18);
+
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+html[data-theme="light"]
+#main-content > article:not(.pqc-page)
+.btn.btn-primary.btn-outline:hover {
+  background-color: #293747;
+  border-color: #00d9f5;
+  color: #ffffff;
+
+  box-shadow:
+    0 0 0 3px rgba(0, 217, 245, 0.12),
+    0 5px 16px rgba(41, 55, 71, 0.18);
+
+  transform: translateY(-1px);
 }
 
 /* =========================================================
@@ -308,6 +599,101 @@
   html,
   .card,
   .timeline-box {
+    transition: none;
+  }
+
+  html[data-theme="light"]
+  :is(#work, #education)
+  .btn {
+    transition: none;
+  }
+
+  html[data-theme="light"]
+  :is(#work, #education)
+  .btn:hover {
+    transform: none;
+  }
+
+  html[data-theme="light"]
+  #main-content > article:not(.pqc-page)
+  :is(.card, .border-l-4, .btn, table tbody tr) {
+    transition: none;
+  }
+
+  html[data-theme="light"]
+  #main-content > article:not(.pqc-page)
+  :is(.border-l-4, .btn):hover {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   AMBERLECTRIC: EDUCATION & CERTIFICATIONS
+   ========================================================= */
+
+/*
+ * Scoped exclusively to the Education section.
+ * Gunmetal & Gold and Work Experience are unchanged.
+ */
+
+html[data-theme="light"] #education .list {
+  background-color: #f3e9d6;
+  border: 1px solid rgba(41, 55, 71, 0.2);
+  overflow: hidden;
+
+  box-shadow:
+    0 6px 22px rgba(41, 55, 71, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Alternating platinum and champagne rows */
+
+html[data-theme="light"] #education .list > li {
+  background-color: #f3e9d6;
+  border-bottom: 1px solid rgba(41, 55, 71, 0.2);
+
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+html[data-theme="light"] #education .list > li:nth-child(even) {
+  background-color: #e8dcc5;
+}
+
+html[data-theme="light"] #education .list > li:last-child {
+  border-bottom: 0;
+}
+
+/* Interactive hover and expanded credential */
+
+html[data-theme="light"] #education .list > li:hover,
+html[data-theme="light"] #education .list > li:has(details[open]) {
+  background-color: #e4e6df;
+
+  box-shadow:
+    inset 3px 0 0 #145bff,
+    inset 0 0 0 1px rgba(20, 91, 255, 0.09);
+}
+
+/* Keep DaisyUI's expandable content transparent */
+
+html[data-theme="light"] #education .collapse {
+  background-color: transparent;
+}
+
+/* Improve keyboard navigation visibility */
+
+html[data-theme="light"]
+#education .collapse > summary:focus-visible {
+  outline: 3px solid #145bff;
+  outline-offset: -3px;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="light"] #education .list > li {
     transition: none;
   }
 }
