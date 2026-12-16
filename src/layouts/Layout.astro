@@ -72,10 +72,9 @@ const isChallengePage =
   <body class="min-h-screen bg-base-100 text-base-content">
     <div id="top"></div>
 
-    <!-- Decorative, theme-aware background atmosphere -->
+    <!-- Shared decorative electrical atmosphere -->
     <GhostCurrent />
 
-    <!-- Main content sits above the electrical layer -->
     <main
       id="main-content"
       class="relative z-10"
@@ -95,6 +94,21 @@ const isChallengePage =
     <style is:global>
       html {
         scroll-behavior: smooth;
+      }
+
+      /*
+       * AMBERLECTRIC PROJECT BACKGROUNDS
+       *
+       * Reveal the shared Smoked Champagne atmosphere
+       * and Ghost Current behind the project pages.
+       *
+       * Internal project cards and panels retain
+       * their existing backgrounds.
+       */
+
+      html[data-theme="light"]
+      #main-content > article.bg-base-100 {
+        background-color: transparent;
       }
 
       @media (max-width: 1023px) {

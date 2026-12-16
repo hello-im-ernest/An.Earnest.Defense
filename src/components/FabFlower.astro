@@ -47,7 +47,7 @@ const extraLinks = [
       tabindex="0"
       role="button"
       aria-label="Open additional links"
-      class="btn btn-lg btn-accent btn-circle"
+      class="fab-trigger btn btn-lg btn-accent btn-circle"
     >
       <Link2
         class="size-6"
@@ -58,7 +58,7 @@ const extraLinks = [
 
   <div class="fab-close">
     Close
-    <span class="btn btn-circle btn-lg btn-error">
+    <span class="fab-close-button btn btn-circle btn-lg btn-error">
       ✕
     </span>
   </div>
@@ -74,7 +74,8 @@ const extraLinks = [
           target="_blank"
           rel="noopener noreferrer"
           aria-label={link.label}
-          class="btn btn-lg btn-circle"
+          class="fab-link btn btn-lg btn-circle"
+          data-link={link.icon}
         >
           {link.icon === "website" && (
             <Globe
@@ -116,3 +117,129 @@ const extraLinks = [
     ))
   }
 </nav>
+
+<style>
+  /*
+   * AMBERLECTRIC FLOATING NAVIGATION
+   *
+   * Light-theme styling only.
+   * DaisyUI's existing FAB behavior is preserved.
+   */
+
+  :global(html[data-theme="light"]) .fab-trigger {
+    background-color: #145bff;
+    border: 2px solid #145bff;
+    color: #ffffff;
+
+    box-shadow:
+      0 4px 16px rgb(20 91 255 / 0.22);
+
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  :global(html[data-theme="light"]) .fab-trigger:hover {
+    background-color: #293747;
+    border-color: #00d9f5;
+    color: #ffffff;
+
+    box-shadow:
+      0 0 0 4px rgb(0 217 245 / 0.12),
+      0 6px 22px rgb(20 91 255 / 0.18);
+  }
+
+  /*
+   * Individual link buttons
+   */
+
+  :global(html[data-theme="light"]) .fab-link {
+    background-color: #293747;
+    border: 2px solid #293747;
+    color: #f3e9d6;
+
+    box-shadow:
+      0 4px 12px rgb(41 55 71 / 0.2);
+
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+  }
+
+  :global(html[data-theme="light"]) .fab-link:hover {
+    background-color: #34475c;
+    border-color: #145bff;
+    color: #ffffff;
+
+    box-shadow:
+      0 0 0 3px rgb(20 91 255 / 0.13),
+      0 5px 18px rgb(20 91 255 / 0.18);
+
+    transform: scale(1.06);
+  }
+
+  /*
+   * GitHub's dark SVG becomes white
+   * against the gunmetal housing.
+   */
+
+  :global(html[data-theme="light"])
+    .fab-link[data-link="github"] img {
+    filter: brightness(0) invert(1);
+  }
+
+  /*
+   * Keep LinkedIn's original branding.
+   */
+
+  /*
+   * Close control
+   *
+   * Replace DaisyUI's pink error treatment
+   * with metallic gunmetal and cyan.
+   */
+
+  :global(html[data-theme="light"]) .fab-close {
+    color: #293747;
+    font-weight: 600;
+  }
+
+  :global(html[data-theme="light"]) .fab-close-button {
+    background-color: #293747;
+    border: 2px solid #00d9f5;
+    color: #f3e9d6;
+
+    box-shadow:
+      0 4px 14px rgb(41 55 71 / 0.2);
+  }
+
+  :global(html[data-theme="light"]) .fab-close-button:hover {
+    background-color: #34475c;
+    border-color: #145bff;
+    color: #ffffff;
+  }
+
+  /*
+   * Accessible keyboard focus
+   */
+
+  :global(html[data-theme="light"]) .fab-trigger:focus-visible,
+  :global(html[data-theme="light"]) .fab-link:focus-visible {
+    outline: 3px solid #00d9f5;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html[data-theme="light"]) .fab-trigger,
+    :global(html[data-theme="light"]) .fab-link {
+      transition: none;
+    }
+
+    :global(html[data-theme="light"]) .fab-link:hover {
+      transform: none;
+    }
+  }
+</style>

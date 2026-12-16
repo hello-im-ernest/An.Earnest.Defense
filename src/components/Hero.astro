@@ -1,3 +1,4 @@
+
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
@@ -42,7 +43,7 @@ const { hero } = Astro.props;
       </figure>
 
       <div></div><div></div><div></div><div></div>
-      <div></div><div></div><div></div><div></div>
+      <div></div><div></div><div></div>
     </div>
 
     <div class="w-full lg:w-152 lg:max-w-152 min-w-0 text-center lg:text-left">
@@ -51,15 +52,22 @@ const { hero } = Astro.props;
       </h1>
 
       <p
-        class="font-sans text-2xl lg:text-[27px] font-medium text-base-content mb-2"
+        class="font-sans text-2xl lg:text-[27px] font-medium
+               text-base-content mb-2"
         set:html={parseInlineLinks(hero.title)}
       />
 
-      <p class="font-mono text-xs sm:text-[15px] lg:text-base tracking-wide text-base-content/80">
+      <p
+        class="font-mono text-xs sm:text-[15px] lg:text-base
+               tracking-wide text-base-content/80"
+      >
         {hero.tagline}
       </p>
 
-      <hr class="border-t border-base-content/40 w-full max-w-143 my-4 mx-auto lg:mx-0" />
+      <hr
+        class="border-t border-base-content/40 w-full
+               max-w-143 my-4 mx-auto lg:mx-0"
+      />
 
       {
         hero.location && (
@@ -70,7 +78,8 @@ const { hero } = Astro.props;
       }
 
       <p
-        class="font-sans text-[17px] leading-relaxed text-base-content/85 mb-6 max-w-2xl mx-auto lg:mx-0"
+        class="font-sans text-[17px] leading-relaxed
+               text-base-content/85 mb-6 max-w-2xl mx-auto lg:mx-0"
         set:html={parseInlineLinks(hero.description)}
       />
 
@@ -94,7 +103,8 @@ const { hero } = Astro.props;
                   href={link.url}
                   target={isMailto ? undefined : "_blank"}
                   rel={isMailto ? undefined : "noopener noreferrer"}
-                  class="btn btn-circle btn-primary lg:btn-ghost"
+                  class="hero-social-link btn btn-circle btn-primary lg:btn-ghost"
+                  data-social={link.icon}
                   aria-label={link.label}
                 >
                   <IconComponent class="size-7" />
@@ -107,3 +117,72 @@ const { hero } = Astro.props;
     </div>
   </div>
 </section>
+
+<style>
+  /*
+   * AMBERLECTRIC SOCIAL BUTTONS
+   *
+   * Dark Gunmetal Electrichrome interiors.
+   * Existing Gunmetal & Gold styling remains unchanged.
+   */
+
+  :global(html[data-theme="light"]) .hero-social-link {
+    background-color: #293747;
+    color: #f3e9d6;
+    border: 2px solid #293747;
+    border-radius: 50%;
+
+    box-shadow:
+      0 4px 12px rgb(41 55 71 / 0.2);
+
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+  }
+
+  :global(html[data-theme="light"]) .hero-social-link:hover {
+    background-color: #34475c;
+    border-color: #145bff;
+
+    box-shadow:
+      0 0 0 3px rgb(20 91 255 / 0.16),
+      0 5px 18px rgb(20 91 255 / 0.2);
+
+    transform: translateY(-2px);
+  }
+
+  :global(html[data-theme="light"]) .hero-social-link:focus-visible {
+    outline: 3px solid #00d9f5;
+    outline-offset: 3px;
+  }
+
+  /*
+   * GitHub's dark artwork needs a light treatment
+   * against the gunmetal button interior.
+   */
+
+  :global(html[data-theme="light"])
+    .hero-social-link[data-social="GitHub"] img {
+    filter: brightness(0) invert(1);
+  }
+
+  /*
+   * Email keeps its original silver-and-cyan artwork.
+   * LinkedIn keeps its recognizable blue.
+   *
+   * TryHackMe's pale artwork remains unfiltered,
+   * allowing it to show against the dark surface.
+   */
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html[data-theme="light"]) .hero-social-link {
+      transition: none;
+    }
+
+    :global(html[data-theme="light"]) .hero-social-link:hover {
+      transform: none;
+    }
+  }
+</style>
