@@ -290,8 +290,6 @@ const groups = [
 <style>
   /*
    * STANDALONE RECOGNITION LAUNCHERS
-   *
-   * Preserve our existing two-button layout.
    */
 
   .recognition-launchers {
@@ -321,7 +319,8 @@ const groups = [
   }
 
   /*
-   * AMBERLECTRIC LAUNCHER COLORS
+   * AMBERLECTRIC: TRAINING
+   * Cobalt normally, deeper cobalt on hover.
    */
 
   :global(html[data-theme="light"])
@@ -335,6 +334,23 @@ const groups = [
   }
 
   :global(html[data-theme="light"])
+  .recognition-launcher[data-group="training"]:hover {
+    background-color: #0d48d4;
+    border-color: #0d48d4;
+    color: #ffffff;
+
+    box-shadow:
+      0 5px 16px rgba(13, 72, 212, 0.26);
+
+    transform: none;
+  }
+
+  /*
+   * AMBERLECTRIC: RECOGNITION
+   * Teal normally, deeper teal on hover.
+   */
+
+  :global(html[data-theme="light"])
   .recognition-launcher[data-group="honors"] {
     background-color: #007f87;
     border: 1px solid #007f87;
@@ -345,16 +361,15 @@ const groups = [
   }
 
   :global(html[data-theme="light"])
-  .recognition-launcher:hover {
-    background-color: #293747;
-    border-color: #00d9f5;
+  .recognition-launcher[data-group="honors"]:hover {
+    background-color: #006970;
+    border-color: #006970;
     color: #ffffff;
 
     box-shadow:
-      0 0 0 3px rgba(0, 217, 245, 0.14),
-      0 6px 18px rgba(41, 55, 71, 0.2);
+      0 5px 16px rgba(0, 105, 112, 0.24);
 
-    transform: translateY(-2px);
+    transform: none;
   }
 
   :global(html[data-theme="light"])
@@ -364,10 +379,43 @@ const groups = [
   }
 
   /*
-   * SCHOLARSHIP LIST PRESENTATION
+   * GUNMETAL & GOLD: RECOGNITION
    *
-   * Uses theme-aware colors in both
-   * Amberlectric and Gunmetal & Gold.
+   * Training retains its existing gold styling.
+   * Recognition uses metallic teal with dark text.
+   * The hover state darkens rather than brightens.
+   */
+
+  :global(html[data-theme="dark"])
+  .recognition-launcher[data-group="honors"] {
+    background-color: #356672;
+    border: 1px solid #568d99;
+    color: #071318;
+
+    box-shadow:
+      0 4px 14px rgba(0, 0, 0, 0.22);
+  }
+
+  :global(html[data-theme="dark"])
+  .recognition-launcher[data-group="honors"]:hover {
+    background-color: #28545f;
+    border-color: #427783;
+    color: #071318;
+
+    box-shadow:
+      0 5px 16px rgba(0, 0, 0, 0.26);
+
+    transform: none;
+  }
+
+  :global(html[data-theme="dark"])
+  .recognition-launcher[data-group="honors"]:focus-visible {
+    outline: 3px solid #75a8b4;
+    outline-offset: 4px;
+  }
+
+  /*
+   * SCHOLARSHIP LIST PRESENTATION
    */
 
   .scholarship-term {
@@ -383,8 +431,7 @@ const groups = [
   }
 
   /*
-   * Amberlectric refinements:
-   * readable semester headings and renewable badges.
+   * AMBERLECTRIC SCHOLARSHIP REFINEMENTS
    */
 
   :global(html[data-theme="light"])
