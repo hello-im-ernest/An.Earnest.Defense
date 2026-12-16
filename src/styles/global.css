@@ -697,3 +697,116 @@ html[data-theme="light"]
     transition: none;
   }
 }
+
+/* =========================================================
+   GUNMETAL & GOLD: EDUCATION & CERTIFICATIONS
+   ========================================================= */
+
+/*
+ * Mirrors Amberlectric's Education treatment
+ * using layered gunmetal surfaces and gold accents.
+ *
+ * Scoped exclusively to the dark theme.
+ * Work Experience and light styling remain unchanged.
+ */
+
+html[data-theme="dark"] #education .list {
+  background-color: #11151d;
+  border: 1px solid rgba(147, 155, 255, 0.16);
+  overflow: hidden;
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.32),
+    0 1px 0 rgba(230, 236, 245, 0.04);
+}
+
+/* Alternating gunmetal rows */
+
+html[data-theme="dark"] #education .list > li {
+  background-color: #1c2230;
+  border-bottom: 1px solid rgba(230, 236, 245, 0.11);
+
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+html[data-theme="dark"] #education .list > li:nth-child(even) {
+  background-color: #141a24;
+}
+
+html[data-theme="dark"] #education .list > li:last-child {
+  border-bottom: 0;
+}
+
+/* Hover and expanded credential */
+
+html[data-theme="dark"] #education .list > li:hover,
+html[data-theme="dark"] #education .list > li:has(details[open]) {
+  background-color: #252c39;
+
+  box-shadow:
+    inset 3px 0 0 #f5b700,
+    inset 0 0 0 1px rgba(245, 183, 0, 0.12);
+}
+
+/* Preserve the existing accordion functionality */
+
+html[data-theme="dark"] #education .collapse {
+  background-color: transparent;
+}
+
+/* Accessible keyboard focus */
+
+html[data-theme="dark"]
+#education .collapse > summary:focus-visible {
+  outline: 3px solid #f5b700;
+  outline-offset: -3px;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"] #education .list > li {
+    transition: none;
+  }
+}
+/* =========================================================
+   GUNMETAL & GOLD: HERO SOCIAL LINK GLOW
+   ========================================================= */
+
+html[data-theme="dark"] .hero-social-link {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+html[data-theme="dark"] .hero-social-link:hover {
+  background-color: rgba(245, 183, 0, 0.09);
+  border-color: #f5b700;
+  color: #f5b700;
+
+  box-shadow:
+    0 0 0 3px rgba(245, 183, 0, 0.13),
+    0 0 14px rgba(245, 183, 0, 0.28),
+    0 0 26px rgba(245, 183, 0, 0.12);
+
+  transform: translateY(-2px);
+}
+
+html[data-theme="dark"] .hero-social-link:focus-visible {
+  outline: 3px solid #f5b700;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"] .hero-social-link {
+    transition: none;
+  }
+
+  html[data-theme="dark"] .hero-social-link:hover {
+    transform: none;
+  }
+}

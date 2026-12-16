@@ -7,6 +7,7 @@ import FabFlower from "../components/FabFlower.astro";
 import Dock from "../components/Dock.astro";
 import ThreatLabLauncher from "../components/ThreatLabLauncher.astro";
 import GhostCurrent from "../components/GhostCurrent.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
 
 interface Props {
   title?: string;
@@ -31,6 +32,31 @@ const isChallengePage =
 <html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
+
+    <!--
+      Restore the visitor's selected theme immediately.
+      This runs before the document body is rendered.
+    -->
+    <script is:inline>
+      (function () {
+        var theme = "light";
+
+        try {
+          var saved = localStorage.getItem("cyberfolio-theme");
+
+          if (saved === "light" || saved === "dark") {
+            theme = saved;
+          }
+        } catch (error) {
+          // Amberlectric remains the default.
+        }
+
+        document.documentElement.setAttribute(
+          "data-theme",
+          theme
+        );
+      })();
+    </script>
 
     <meta
       name="viewport"
@@ -85,6 +111,9 @@ const isChallengePage =
     <div class="relative z-10">
       <Footer />
     </div>
+
+    <!-- Shared appearance control -->
+    <ThemeToggle />
 
     <FabFlower />
     <Dock />
