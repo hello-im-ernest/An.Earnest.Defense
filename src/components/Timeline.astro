@@ -138,7 +138,7 @@ function displayDate(entry: TimelineEntry): string {
     {
       variant === "timeline" ? (
         <>
-          <ul class="timeline timeline-vertical timeline-snap-icon">
+          <ul class="timeline work-timeline timeline-vertical timeline-snap-icon">
             {sortedEntries.map((entry, index) => (
               <li
                 class={
@@ -336,7 +336,7 @@ function displayDate(entry: TimelineEntry): string {
                   }
 
                   <form method="dialog">
-                    <button class="btn">
+                    <button class="btn btn-outline">
                       Close
                     </button>
                   </form>
@@ -433,3 +433,64 @@ function displayDate(entry: TimelineEntry): string {
     }
   </div>
 </section>
+
+
+<style>
+  /*
+   * WORK EXPERIENCE: MOBILE SINGLE-COLUMN TIMELINE
+   *
+   * Below 768px, stop using DaisyUI's alternating grid.
+   * Lay out entries in document order with a left-hand rail.
+   * Desktop timeline and Education remain unchanged.
+   */
+  @media (max-width: 767px) {
+    :global(#work .work-timeline) {
+      display: block !important;
+      width: 100%;
+      padding: 0;
+    }
+
+    /* Keep initially hidden older entries hidden until Load Older is clicked. */
+    :global(#work .work-timeline > li:not([style*="display: none"])) {
+      display: block !important;
+      position: relative;
+      width: 100%;
+      min-width: 0;
+      padding-left: 2.5rem;
+      margin-bottom: 1.5rem;
+      border-left: 2px solid var(--color-base-300);
+    }
+
+    :global(#work .work-timeline > li > hr) {
+      display: none;
+    }
+
+    :global(#work .work-timeline > li > .timeline-middle) {
+      display: flex;
+      position: absolute;
+      left: -1.1rem;
+      top: 0.6rem;
+      width: 2rem;
+      height: 2rem;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-base-100);
+    }
+
+    :global(#work .work-timeline > li > :is(.timeline-start, .timeline-end)) {
+      display: block;
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      margin: 0;
+      padding-top: 0.5rem;
+      text-align: left;
+      justify-self: stretch;
+    }
+
+    :global(#work .work-timeline .card) {
+      width: 100%;
+      min-width: 0;
+    }
+  }
+</style>

@@ -307,6 +307,14 @@ const challengeUrl = `${base}/challenge/`;
     outline-color: #86e3eb;
   }
 
+  /*
+   * MOBILE AND TABLET
+   *
+   * Keep the Threat Lab launcher above the dock.
+   * Hide the expanded invitation on smaller screens
+   * so it cannot obstruct page content.
+   */
+
   @media (max-width: 1023px) {
     #threat-lab-launcher {
       left: 1rem;
@@ -316,6 +324,10 @@ const challengeUrl = `${base}/challenge/`;
     .launcher-button {
       width: 3.25rem;
       height: 3.25rem;
+    }
+
+    .invite {
+      display: none;
     }
   }
 

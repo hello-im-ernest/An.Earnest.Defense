@@ -497,22 +497,23 @@ html[data-theme="light"]
 }
 
 /*
- * Security boundary warning.
- *
- * Gold remains a warning color,
- * not a decorative blue accent.
+ * OPENVPN SECURITY BOUNDARY
+ * Amberlectric only.
  */
 
-html[data-theme="light"]
-#main-content > article:not(.pqc-page)
-.max-w-2xl .border-warning\/40 {
-  border-color: rgba(156, 112, 24, 0.42);
-
-  background-color: rgba(156, 112, 24, 0.075);
+html[data-theme="light"] .openvpn-security-boundary {
+  background-color: #e8dcc5;
+  border-color: rgba(156, 112, 24, 0.55);
 
   box-shadow:
-    inset 3px 0 0 rgba(156, 112, 24, 0.42),
-    0 3px 12px rgba(41, 55, 71, 0.035);
+    inset 3px 0 0 #9c7018,
+    0 4px 14px rgba(41, 55, 71, 0.10);
+}
+
+html[data-theme="light"]
+.openvpn-security-boundary
+:is(svg.text-warning, strong.text-warning) {
+  color: #805b12;
 }
 
 /*
