@@ -1,4 +1,3 @@
-
 {
   "name": "projects-an-earnest-defense",
   "type": "module",
@@ -14,7 +13,7 @@
   },
   "dependencies": {
     "@lucide/astro": "^1.66.0",
-    "astro": "^7.4.13"
+    "astro": "^7.5.5"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

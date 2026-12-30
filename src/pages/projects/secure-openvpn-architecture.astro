@@ -1,4 +1,3 @@
-
 ---
 import Layout from "../../layouts/Layout.astro";
 import {
@@ -338,10 +337,11 @@ const references = [
         </p>
 
         <div
-          class="overflow-x-auto rounded-xl border border-base-300 bg-base-200"
+          class="min-w-0 overflow-x-auto rounded-xl border border-base-300 bg-base-200"
         >
           <table
-            class="w-full min-w-140 border-collapse text-left text-sm"
+            class="openvpn-design-table w-full min-w-0 table-fixed border-collapse text-left text-sm sm:min-w-140 sm:table-auto"
+            aria-label="Proposed OpenVPN cryptographic design"
           >
             <colgroup>
               <col style="width: 42%;" />
@@ -352,14 +352,14 @@ const references = [
               <tr>
                 <th
                   scope="col"
-                  class="px-5 py-4 font-semibold text-base-content sm:px-7"
+                  class="px-3 py-4 font-semibold text-base-content sm:px-7"
                 >
                   Security Decision
                 </th>
 
                 <th
                   scope="col"
-                  class="px-5 py-4 font-semibold text-base-content sm:px-7"
+                  class="px-3 py-4 font-semibold text-base-content sm:px-7"
                 >
                   Proposed Selection
                 </th>
@@ -377,13 +377,13 @@ const references = [
                 >
                   <th
                     scope="row"
-                    class="border-t border-base-300 px-5 py-4 align-top font-semibold leading-relaxed sm:px-7"
+                    class="border-t border-base-300 px-3 py-4 align-top font-semibold leading-relaxed sm:px-7"
                   >
                     {item.decision}
                   </th>
 
                   <td
-                    class="border-t border-base-300 px-5 py-4 align-top leading-relaxed text-base-content/85 sm:px-7"
+                    class="border-t border-base-300 px-3 py-4 align-top leading-relaxed text-base-content/85 sm:px-7"
                   >
                     {item.selection}
                   </td>
@@ -677,7 +677,7 @@ const references = [
       <div class="mt-16 border-t border-base-300 pt-8">
         <a
           href={homeUrl}
-          class="btn btn-primary btn-outline gap-2"
+          class="openvpn-return-link btn btn-primary btn-outline gap-2"
         >
           <ArrowLeft class="size-4" />
           Return to Featured Projects
@@ -687,3 +687,57 @@ const references = [
     </div>
   </article>
 </Layout>
+
+<style>
+  /*
+   * MOBILE CRYPTOGRAPHIC DESIGN TABLE
+   *
+   * Retain the two-column presentation while allowing
+   * both labels and technical selections to wrap.
+   *
+   * Existing desktop dimensions remain unchanged.
+   */
+
+  @media (max-width: 639px) {
+    .openvpn-design-table {
+      width: 100%;
+      min-width: 0;
+      table-layout: fixed;
+    }
+
+    .openvpn-design-table th,
+    .openvpn-design-table td {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      vertical-align: top;
+    }
+  }
+
+  /*
+   * AMBERLECTRIC RETURN NAVIGATION
+   *
+   * Preserve the outlined primary button treatment
+   * used on the Post-Quantum Cryptography project.
+   *
+   * Override only this link in the light theme.
+   * Gunmetal & Gold remains unaffected.
+   */
+
+  :global(html[data-theme="light"])
+    .openvpn-return-link.btn.btn-primary.btn-outline {
+    background: transparent !important;
+    border-color: var(--color-primary) !important;
+    color: var(--color-primary) !important;
+    box-shadow: none !important;
+  }
+
+  @media (hover: hover) {
+    :global(html[data-theme="light"])
+      .openvpn-return-link.btn.btn-primary.btn-outline:hover {
+      background: var(--color-primary) !important;
+      border-color: var(--color-primary) !important;
+      color: var(--color-primary-content) !important;
+    }
+  }
+</style>

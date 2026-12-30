@@ -118,16 +118,25 @@ const isChallengePage =
     <FabFlower />
     <Dock />
 
-    {!isChallengePage && <ThreatLabLauncher />}
+    <!--
+      Desktop-only floating Threat Lab launcher.
+      Mobile and tablet access is provided by the Hero.
+    -->
+    {
+      !isChallengePage && (
+        <div class="hidden lg:block">
+          <ThreatLabLauncher />
+        </div>
+      )
+    }
 
     <style is:global>
       html {
         scroll-behavior: smooth;
       }
-      
+
       /*
        * PROJECT PAGE BACKGROUNDS
-       *
        * Reveal the shared Ghost Current atmosphere
        * in both Amberlectric and Gunmetal & Gold.
        *

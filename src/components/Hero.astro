@@ -2,6 +2,7 @@
 ---
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
+import { ShieldAlert, ArrowUpRight } from "@lucide/astro";
 import { getIcon, type IconName } from "../utils/iconMapper";
 import { parseInlineLinks } from "../utils/parseInlineLinks";
 
@@ -22,6 +23,9 @@ interface Props {
 }
 
 const { hero } = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const challengeUrl = `${base}/challenge/`;
 ---
 
 <section class="hero min-h-dvh flex items-center justify-center px-4 py-20 lg:py-0">
@@ -114,6 +118,28 @@ const { hero } = Astro.props;
           })
         }
       </div>
+
+      <!-- Mobile and tablet Threat Lab entry point -->
+      <div class="mt-6 flex justify-center lg:hidden">
+        <a
+          href={challengeUrl}
+          class="hero-threat-link btn btn-outline btn-primary
+                 min-h-11 gap-2 px-5"
+          aria-label="Explore the Threat Lab cybersecurity challenge"
+        >
+          <ShieldAlert
+            class="size-5 shrink-0"
+            aria-hidden="true"
+          />
+
+          Explore the Threat Lab
+
+          <ArrowUpRight
+            class="size-4 shrink-0"
+            aria-hidden="true"
+          />
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -176,6 +202,45 @@ const { hero } = Astro.props;
    * TryHackMe's pale artwork remains unfiltered,
    * allowing it to show against the dark surface.
    */
+
+  /*
+   * MOBILE THREAT LAB
+   * Theme-aware inline entry point that scrolls
+   * naturally with the surrounding Hero content.
+   */
+
+  .hero-threat-link {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+  }
+
+  .hero-threat-link:hover {
+    background: var(--color-primary);
+    color: var(--color-primary-content);
+  }
+
+  .hero-threat-link:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
+  }
+
+  :global(html[data-theme="light"]) .hero-threat-link {
+    background-color: #293747;
+    border-color: #2458df;
+    color: #b7caff;
+  }
+
+  :global(html[data-theme="light"]) .hero-threat-link:hover {
+    background-color: #34475c;
+    border-color: #007f87;
+    color: #ffffff;
+  }
+
+  :global(html[data-theme="light"])
+    .hero-threat-link:focus-visible {
+    outline-color: #00d9f5;
+  }
 
   @media (prefers-reduced-motion: reduce) {
     :global(html[data-theme="light"]) .hero-social-link {

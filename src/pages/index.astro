@@ -68,6 +68,7 @@ const projects = [
       "A cybersecurity portfolio developed from the ground up using Astro, TypeScript, Tailwind CSS, and DaisyUI.",
     image: projectImage,
     startDate: new Date("2026-07-01"),
+    endDate: new Date(2026, 11, 16),
     featured: true,
     skills: [
       "Astro",
@@ -207,7 +208,7 @@ const education = [
     ],
     paragraphs: [
       "Currently pursuing a Bachelor of Applied Technology in Cybersecurity at St. Philip's College in San Antonio, Texas.",
-      "Cumulative GPA: 3.77. Anticipated graduation: May 2028.",
+      "Cumulative GPA: 3.81. Anticipated graduation: May 2028.",
     ],
   },
   {
@@ -425,7 +426,13 @@ const honors = [
     id="education"
     class="flex flex-col px-4 py-16 lg:py-20"
   >
-    <div class="w-full max-w-6xl mx-auto flex flex-col gap-20 lg:gap-24">
+    <!-- Unified spacing for Education and Recognition -->
+    <div
+      class="w-full max-w-6xl mx-auto flex flex-col
+             gap-10 lg:gap-12
+             [&>section]:pb-0
+             [&>#recognition-hub]:mt-0"
+    >
       <Timeline
         collection="education"
         variant="list"

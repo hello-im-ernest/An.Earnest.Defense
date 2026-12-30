@@ -1,4 +1,3 @@
-
 @import url("https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap");
 
 @import "tailwindcss";
@@ -217,16 +216,46 @@
    INTERACTIVE DETAILING
    ========================================================= */
 
-[data-theme="light"] :is(
-  a,
+/*
+ * Shared keyboard focus treatment for both themes.
+ * Keep this outside @layer so it takes precedence over
+ * the default layered component and utility styles.
+ */
+
+:root {
+  --keyboard-focus-color: #00e5ff;
+}
+
+[data-theme="light"] {
+  --keyboard-focus-color: var(--electric-cobalt);
+}
+
+html :is(
+  a[href],
   button,
   input,
   select,
   textarea,
-  summary
+  summary,
+  [tabindex]
 ):focus-visible {
-  outline: 2px solid var(--electric-cobalt);
-  outline-offset: 3px;
+  outline: 3px solid var(--keyboard-focus-color);
+  outline-offset: 4px;
+}
+
+/*
+ * Keep focus outlines inside clipped surfaces.
+ * ProjectCard uses overflow-hidden to retain rounded image corners.
+ */
+
+html article.card.overflow-hidden > a:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline-offset: -4px;
+}
+
+html .collapse > summary:focus-visible {
+  outline-offset: -3px;
 }
 
 [data-theme="light"] ::selection {
@@ -382,11 +411,16 @@ html[data-theme="light"]
   color: #ffffff;
 }
 
-html[data-theme="light"]
+/*
+ * Shared keyboard focus for Work Experience
+ * and Education action buttons.
+ */
+
+html
 :is(#work, #education)
 .btn:focus-visible {
-  outline: 3px solid #145bff;
-  outline-offset: 3px;
+  outline: 3px solid var(--keyboard-focus-color);
+  outline-offset: 4px;
 }
 
 /* =========================================================
@@ -439,7 +473,7 @@ html[data-theme="light"]
 
   box-shadow:
     0 9px 26px rgba(41, 55, 71, 0.12),
-    0 0 0 1px rgba(0, 217, 245, 0.11),
+    0 0 0 1px rgba(0, 217, 245, 0.07),
     0 0 16px rgba(0, 217, 245, 0.07);
 }
 
@@ -459,7 +493,7 @@ html[data-theme="light"]
     105deg,
     rgba(20, 91, 255, 0.035),
     rgba(255, 255, 255, 0.13) 58%,
-    transparent
+    transparent 80%
   );
 
   box-shadow:
@@ -678,7 +712,7 @@ html[data-theme="light"] #education .collapse {
 
 html[data-theme="light"]
 #education .collapse > summary:focus-visible {
-  outline: 3px solid #145bff;
+  outline: 3px solid var(--keyboard-focus-color);
   outline-offset: -3px;
 }
 
@@ -752,7 +786,7 @@ html[data-theme="dark"] #education .collapse {
 
 html[data-theme="dark"]
 #education .collapse > summary:focus-visible {
-  outline: 3px solid #f5b700;
+  outline: 3px solid var(--keyboard-focus-color);
   outline-offset: -3px;
 }
 
@@ -763,6 +797,7 @@ html[data-theme="dark"]
     transition: none;
   }
 }
+
 /* =========================================================
    GUNMETAL & GOLD: HERO SOCIAL LINK GLOW
    ========================================================= */
@@ -789,7 +824,7 @@ html[data-theme="dark"] .hero-social-link:hover {
 }
 
 html[data-theme="dark"] .hero-social-link:focus-visible {
-  outline: 3px solid #f5b700;
+  outline: 3px solid var(--keyboard-focus-color);
   outline-offset: 4px;
 }
 
