@@ -17,6 +17,9 @@ const { projects } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const cyberfolioVideo = `${base}/videos/cyberfolio-walkthrough.mp4`;
 
+const cyberfolioRepository =
+  "https://github.com/hello-im-ernest/An.Earnest.Defense";
+
 const featuredProjects = projects
   .filter((project) => project.featured)
   .map((project) => {
@@ -34,11 +37,12 @@ const featuredProjects = projects
       };
     }
 
-    if (project.title.toLowerCase().includes("cyberfolio")) {
+    if (project.id === "an-earnest-defense") {
       return {
         ...project,
         video: cyberfolioVideo,
         detailsAvailable: false,
+        sourceLink: project.sourceLink ?? cyberfolioRepository,
       };
     }
 
