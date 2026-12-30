@@ -358,10 +358,10 @@ function displayDate(entry: TimelineEntry): string {
                 class="collapse"
               >
                 <summary class="collapse-title">
-                  <div class="flex items-center gap-4">
+                  <div class="flex items-start md:items-center gap-4">
                     {
                       entry.logo && (
-                        <div class="avatar">
+                        <div class="avatar shrink-0">
                           <div class="w-12 h-12 mask mask-squircle">
                             <Image
                               src={entry.logo}
@@ -373,21 +373,37 @@ function displayDate(entry: TimelineEntry): string {
                       )
                     }
 
-                    <div class="min-w-0 flex-1">
-                      <h3 class="font-semibold text-lg">
-                        {entry.title}
-                      </h3>
+                    <!--
+                      RESPONSIVE EDUCATION CREDENTIALS
 
-                      <p class="text-primary text-sm">
-                        {entry.subtitle}
-                      </p>
-                    </div>
+                      Mobile: title, institution, and date
+                      stack vertically beside the logo.
 
-                    <time
-                      class="text-sm text-base-content/70 font-caption text-right"
+                      Desktop: title and institution remain
+                      left-aligned with the date on the right.
+                    -->
+                    <div
+                      class="min-w-0 flex-1 flex flex-col gap-1
+                             md:flex-row md:items-center md:gap-4"
                     >
-                      {displayDate(entry)}
-                    </time>
+                      <div class="min-w-0 flex-1">
+                        <h3 class="font-semibold text-lg">
+                          {entry.title}
+                        </h3>
+
+                        <p class="text-primary text-sm">
+                          {entry.subtitle}
+                        </p>
+                      </div>
+
+                      <time
+                        class="text-sm text-base-content/70
+                               font-caption text-left
+                               md:text-right md:shrink-0"
+                      >
+                        {displayDate(entry)}
+                      </time>
+                    </div>
                   </div>
                 </summary>
 
@@ -433,7 +449,6 @@ function displayDate(entry: TimelineEntry): string {
     }
   </div>
 </section>
-
 
 <style>
   /*

@@ -6,6 +6,7 @@ import {
   ExternalLink,
   ChevronDown,
   ArrowUpRight,
+  X,
 } from "@lucide/astro";
 
 interface ScholarshipAward {
@@ -92,186 +93,245 @@ const groups = [
   {groups.map((group) => (
     <dialog
       id={`recognition-${group.id}`}
-      class="modal"
-      aria-label={group.title}
+      class="modal recognition-dialog"
+      aria-labelledby={`recognition-title-${group.id}`}
     >
       <div
-        class="modal-box max-h-[85vh] max-w-2xl overflow-y-auto"
+        class="modal-box recognition-modal-box
+               max-h-[85dvh] max-w-2xl"
       >
-        <div class="mb-6">
-          <div class="mb-2 flex items-center gap-3">
-            {group.id === "training" ? (
-              <Terminal class="size-6 text-primary" />
-            ) : (
-              <Award class="size-6 text-primary" />
-            )}
+        <!-- PERSISTENT DIALOG HEADER -->
 
-            <h3 class="font-heading text-2xl font-semibold">
-              {group.title}
-            </h3>
+        <div
+          class="recognition-modal-header
+                 flex shrink-0 items-start justify-between
+                 gap-3 border-b border-base-300 px-6 pt-5 pb-4"
+        >
+          <div class="min-w-0 flex-1">
+            <div class="mb-2 flex items-center gap-3">
+              {group.id === "training" ? (
+                <Terminal class="size-6 shrink-0 text-primary" />
+              ) : (
+                <Award class="size-6 shrink-0 text-primary" />
+              )}
+
+              <h3
+                id={`recognition-title-${group.id}`}
+                class="font-heading text-xl sm:text-2xl font-semibold"
+              >
+                {group.title}
+              </h3>
+            </div>
+
+            <p class="text-sm text-base-content/75">
+              {group.subtitle}
+            </p>
           </div>
 
-          <p class="text-sm text-base-content/75">
-            {group.subtitle}
-          </p>
+          <form method="dialog" class="shrink-0">
+            <button
+              type="submit"
+              class="recognition-close btn btn-ghost btn-circle
+                     size-11 min-h-11"
+              aria-label={`Close ${group.title}`}
+              title="Close"
+            >
+              <X class="size-5" aria-hidden="true" />
+            </button>
+          </form>
         </div>
 
-        <!-- ACCORDION ENTRIES -->
+        <!-- INDEPENDENTLY SCROLLABLE CONTENT -->
 
-        <div class="space-y-3">
-          {group.items.map((item) => (
-            <details
-              name={`recognition-accordion-${group.id}`}
-              class="group rounded-lg border border-base-300 bg-base-200"
-            >
-              <summary
-                class="flex cursor-pointer list-none items-center gap-3 p-4 [&::-webkit-details-marker]:hidden"
+        <div class="recognition-modal-content px-6 py-4">
+          <div class="space-y-3">
+            {group.items.map((item) => (
+              <details
+                name={`recognition-accordion-${group.id}`}
+                class="group rounded-lg border border-base-300 bg-base-200"
               >
-                <div class="min-w-0 flex-1">
-                  <h4 class="font-semibold">
-                    {item.title}
-                  </h4>
+                <summary
+                  class="flex cursor-pointer list-none
+                         items-center gap-3 p-4
+                         [&::-webkit-details-marker]:hidden"
+                >
+                  <div class="min-w-0 flex-1">
+                    <h4 class="font-semibold">
+                      {item.title}
+                    </h4>
 
-                  <p class="text-sm text-primary">
-                    {item.organization}
-                  </p>
-
-                  {item.date && (
-                    <p class="mt-1 text-xs text-base-content/65">
-                      {item.date}
+                    <p class="text-sm text-primary">
+                      {item.organization}
                     </p>
+
+                    {item.date && (
+                      <p class="mt-1 text-xs text-base-content/65">
+                        {item.date}
+                      </p>
+                    )}
+                  </div>
+
+                  <ChevronDown
+                    class="size-5 shrink-0
+                           text-base-content/60
+                           transition-transform
+                           group-open:rotate-180"
+                  />
+                </summary>
+
+                <div class="border-t border-base-300 px-4 py-4">
+
+                  <!-- STANDARD DESCRIPTION -->
+
+                  {item.description.length > 0 && (
+                    <div class="space-y-3 text-sm leading-relaxed">
+                      {item.description.map((paragraph) => (
+                        <p>{paragraph}</p>
+                      ))}
+                    </div>
+                  )}
+
+                  <!-- STRUCTURED SCHOLARSHIP LISTING -->
+
+                  {item.scholarships &&
+                    item.scholarships.length > 0 && (
+                      <div
+                        class="scholarship-list space-y-6"
+                        aria-label="Scholarship awards by semester"
+                      >
+                        {item.scholarships.map((semester) => (
+                          <section
+                            class="scholarship-term"
+                            aria-label={semester.term}
+                          >
+                            <div
+                              class="scholarship-term-heading
+                                     mb-3 flex items-center
+                                     justify-between gap-3
+                                     border-b border-base-300 pb-2"
+                            >
+                              <h5
+                                class="font-heading text-base
+                                       font-semibold text-primary"
+                              >
+                                {semester.term}
+                              </h5>
+
+                              <span
+                                class="text-xs text-base-content/60"
+                              >
+                                {semester.awards.length}
+                                {semester.awards.length === 1
+                                  ? " award"
+                                  : " awards"}
+                              </span>
+                            </div>
+
+                            <ul class="scholarship-awards space-y-3">
+                              {semester.awards.map((award) => (
+                                <li
+                                  class="scholarship-award
+                                         flex flex-col items-start
+                                         gap-1.5 border-l-2
+                                         border-primary/35 pl-3
+                                         sm:flex-row sm:items-center
+                                         sm:justify-between sm:gap-4"
+                                >
+                                  <span
+                                    class="text-sm font-medium
+                                           leading-relaxed
+                                           text-base-content"
+                                  >
+                                    {award.name}
+                                  </span>
+
+                                  {award.renewable && (
+                                    <span
+                                      class="scholarship-renewable
+                                             inline-flex shrink-0
+                                             items-center rounded-md
+                                             border border-secondary/40
+                                             bg-secondary/10
+                                             px-2 py-1 text-[11px]
+                                             font-semibold text-secondary"
+                                    >
+                                      Renewable · Up to 4 years
+                                    </span>
+                                  )}
+                                </li>
+                              ))}
+                            </ul>
+                          </section>
+                        ))}
+
+                        <p
+                          class="scholarship-note border-t
+                                 border-base-300 pt-3
+                                 text-xs leading-relaxed
+                                 text-base-content/65"
+                        >
+                          Multiyear scholarships are subject to
+                          applicable renewal and eligibility
+                          requirements.
+                        </p>
+                      </div>
+                    )}
+
+                  <!-- HIGHLIGHT BADGES -->
+
+                  {item.highlights &&
+                    item.highlights.length > 0 && (
+                      <div
+                        class:list={[
+                          "flex flex-wrap gap-2",
+                          item.scholarships &&
+                          item.scholarships.length > 0
+                            ? "mt-5 border-t border-base-300 pt-4"
+                            : "mt-4",
+                        ]}
+                      >
+                        {item.highlights.map((highlight) => (
+                          <span
+                            class="badge badge-primary
+                                   badge-outline badge-sm"
+                          >
+                            {highlight}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                  <!-- EXTERNAL SUPPORTING LINK -->
+
+                  {item.link && (
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-ghost btn-sm mt-4 gap-2"
+                    >
+                      View Supporting Profile
+                      <ExternalLink class="size-4" />
+                    </a>
                   )}
                 </div>
-
-                <ChevronDown
-                  class="size-5 shrink-0 text-base-content/60 transition-transform group-open:rotate-180"
-                />
-              </summary>
-
-              <div class="border-t border-base-300 px-4 py-4">
-
-                <!-- STANDARD DESCRIPTION -->
-
-                {item.description.length > 0 && (
-                  <div class="space-y-3 text-sm leading-relaxed">
-                    {item.description.map((paragraph) => (
-                      <p>{paragraph}</p>
-                    ))}
-                  </div>
-                )}
-
-                <!-- STRUCTURED SCHOLARSHIP LISTING -->
-
-                {item.scholarships &&
-                  item.scholarships.length > 0 && (
-                    <div
-                      class="scholarship-list space-y-6"
-                      aria-label="Scholarship awards by semester"
-                    >
-                      {item.scholarships.map((semester) => (
-                        <section
-                          class="scholarship-term"
-                          aria-label={semester.term}
-                        >
-                          <div
-                            class="scholarship-term-heading mb-3 flex items-center justify-between gap-3 border-b border-base-300 pb-2"
-                          >
-                            <h5
-                              class="font-heading text-base font-semibold text-primary"
-                            >
-                              {semester.term}
-                            </h5>
-
-                            <span
-                              class="text-xs text-base-content/60"
-                            >
-                              {semester.awards.length}
-                              {semester.awards.length === 1
-                                ? " award"
-                                : " awards"}
-                            </span>
-                          </div>
-
-                          <ul class="scholarship-awards space-y-3">
-                            {semester.awards.map((award) => (
-                              <li
-                                class="scholarship-award flex flex-col items-start gap-1.5 border-l-2 border-primary/35 pl-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-                              >
-                                <span
-                                  class="text-sm font-medium leading-relaxed text-base-content"
-                                >
-                                  {award.name}
-                                </span>
-
-                                {award.renewable && (
-                                  <span
-                                    class="scholarship-renewable inline-flex shrink-0 items-center rounded-md border border-secondary/40 bg-secondary/10 px-2 py-1 text-[11px] font-semibold text-secondary"
-                                  >
-                                    Renewable · Up to 4 years
-                                  </span>
-                                )}
-                              </li>
-                            ))}
-                          </ul>
-                        </section>
-                      ))}
-
-                      <p
-                        class="scholarship-note border-t border-base-300 pt-3 text-xs leading-relaxed text-base-content/65"
-                      >
-                        Multiyear scholarships are subject to
-                        applicable renewal and eligibility
-                        requirements.
-                      </p>
-                    </div>
-                  )}
-
-                <!-- HIGHLIGHT BADGES -->
-
-                {item.highlights &&
-                  item.highlights.length > 0 && (
-                    <div
-                      class:list={[
-                        "flex flex-wrap gap-2",
-                        item.scholarships &&
-                        item.scholarships.length > 0
-                          ? "mt-5 border-t border-base-300 pt-4"
-                          : "mt-4",
-                      ]}
-                    >
-                      {item.highlights.map((highlight) => (
-                        <span
-                          class="badge badge-primary badge-outline badge-sm"
-                        >
-                          {highlight}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                <!-- EXTERNAL SUPPORTING LINK -->
-
-                {item.link && (
-                  <a
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn-ghost btn-sm mt-4 gap-2"
-                  >
-                    View Supporting Profile
-                    <ExternalLink class="size-4" />
-                  </a>
-                )}
-              </div>
-            </details>
-          ))}
+              </details>
+            ))}
+          </div>
         </div>
 
-        <!-- CLOSE CONTROL -->
+        <!-- PERSISTENT DIALOG FOOTER -->
 
-        <div class="modal-action">
+        <div
+          class="modal-action recognition-modal-footer
+                 shrink-0 border-t border-base-300
+                 px-6 py-4"
+        >
           <form method="dialog">
-            <button class="btn">
+            <button
+              type="submit"
+              class="btn btn-outline"
+            >
               Close
             </button>
           </form>
@@ -340,7 +400,7 @@ const groups = [
     color: #ffffff;
 
     box-shadow:
-      0 5px 16px rgba(13, 72, 212, 0.26);
+      0 5px 16px rgba(20, 91, 255, 0.26);
 
     transform: none;
   }
@@ -367,7 +427,7 @@ const groups = [
     color: #ffffff;
 
     box-shadow:
-      0 5px 16px rgba(0, 105, 112, 0.24);
+      0 5px 16px rgba(0, 127, 135, 0.24);
 
     transform: none;
   }
@@ -382,36 +442,103 @@ const groups = [
    * GUNMETAL & GOLD: RECOGNITION
    *
    * Training retains its existing gold styling.
-   * Recognition uses metallic teal with dark text.
-   * The hover state darkens rather than brightens.
+   * Recognition uses electric cyan for improved
+   * visibility and alignment with the secondary
+   * accent used throughout the dark theme.
    */
 
   :global(html[data-theme="dark"])
   .recognition-launcher[data-group="honors"] {
-    background-color: #356672;
-    border: 1px solid #568d99;
+    background-color: #22d3ee;
+    border: 1px solid #22d3ee;
     color: #071318;
 
     box-shadow:
-      0 4px 14px rgba(0, 0, 0, 0.22);
+      0 4px 14px rgba(34, 211, 238, 0.18);
   }
 
   :global(html[data-theme="dark"])
   .recognition-launcher[data-group="honors"]:hover {
-    background-color: #28545f;
-    border-color: #427783;
+    background-color: #06b6d4;
+    border-color: #06b6d4;
     color: #071318;
 
     box-shadow:
-      0 5px 16px rgba(0, 0, 0, 0.26);
+      0 5px 16px rgba(34, 211, 238, 0.24);
 
     transform: none;
   }
 
   :global(html[data-theme="dark"])
   .recognition-launcher[data-group="honors"]:focus-visible {
-    outline: 3px solid #75a8b4;
+    outline: 3px solid #22d3ee;
     outline-offset: 4px;
+  }
+
+  /*
+   * MODAL STRUCTURE
+   *
+   * Header and footer remain visible.
+   * Only the accordion content scrolls.
+   */
+
+  .recognition-modal-box {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .recognition-modal-header,
+  .recognition-modal-footer {
+    flex-shrink: 0;
+  }
+
+  .recognition-modal-content {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .recognition-modal-footer {
+    margin-top: 0;
+  }
+
+  .recognition-close {
+    color: var(--color-base-content);
+  }
+
+  .recognition-close:hover {
+    background-color: var(--color-base-300);
+  }
+
+  .recognition-close:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  /*
+   * GUNMETAL & GOLD MODALS
+   *
+   * Lighter gunmetal surface and subtle border
+   * distinguish the dialog from the darker page.
+   */
+
+  :global(html[data-theme="dark"])
+  .recognition-modal-box {
+    background-color: #1a202b;
+    color: var(--color-base-content);
+    border: 1px solid #3b4658;
+
+    box-shadow:
+      0 22px 70px rgba(0, 0, 0, 0.48),
+      0 0 0 1px rgba(255, 255, 255, 0.03);
+  }
+
+  :global(html[data-theme="dark"])
+  .recognition-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.38);
+    backdrop-filter: blur(4px);
   }
 
   /*
@@ -458,6 +585,12 @@ const groups = [
     .recognition-launcher {
       width: 100%;
       max-width: 22rem;
+    }
+
+    .recognition-modal-header,
+    .recognition-modal-content,
+    .recognition-modal-footer {
+      padding-inline: 1rem;
     }
   }
 
