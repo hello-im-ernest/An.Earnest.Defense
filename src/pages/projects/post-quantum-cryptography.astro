@@ -723,11 +723,65 @@ const references = [
           certificates, and compatibility with legacy systems.
         </p>
 
+        <!-- MOBILE ALGORITHM COMPARISON -->
+        <ul
+          class="grid grid-cols-1 gap-3 md:hidden"
+          aria-label="Cryptographic algorithm size comparison"
+        >
+          {algorithmSizes.map((item) => (
+            <li class="card min-w-0 rounded-xl border border-base-300 bg-base-200 p-5">
+
+              <h3
+                class="wrap-break-word font-heading text-lg font-semibold text-primary"
+              >
+                {item.algorithm}
+              </h3>
+
+              <p
+                class="mt-1 text-sm leading-relaxed text-base-content/80"
+              >
+                {item.function}
+              </p>
+
+              <dl
+                class="mt-4 grid grid-cols-2 gap-3 border-t border-base-300 pt-4"
+              >
+                <div class="min-w-0">
+                  <dt class="text-xs font-medium text-base-content/70">
+                    Public Key
+                  </dt>
+
+                  <dd
+                    class="mt-1 font-heading text-xl font-semibold tabular-nums text-base-content"
+                  >
+                    {item.publicKey}
+                  </dd>
+                </div>
+
+                <div class="min-w-0 border-l border-base-300 pl-4">
+                  <dt class="text-xs font-medium text-base-content/70">
+                    Output Size
+                  </dt>
+
+                  <dd
+                    class="mt-1 font-heading text-xl font-semibold tabular-nums text-base-content"
+                  >
+                    {item.output}
+                  </dd>
+                </div>
+              </dl>
+
+            </li>
+          ))}
+        </ul>
+
+        <!-- DESKTOP COMPARISON TABLE -->
         <div
-          class="overflow-x-auto rounded-xl border border-base-300 bg-base-200"
+          class="hidden overflow-x-auto rounded-xl border border-base-300 bg-base-200 md:block"
         >
           <table
             class="pqc-comparison w-full min-w-160 border-collapse text-left text-sm"
+            aria-label="Cryptographic algorithm size comparison"
           >
             <colgroup>
               <col style="width: 27%;" />
@@ -1187,7 +1241,6 @@ const references = [
 
   /*
    * AMBERLECTRIC: PQC VISUAL IDENTITY
-   *
    * All refinements are limited to the
    * light theme and this project page.
    *
@@ -1334,6 +1387,7 @@ const references = [
   }
 
   /* Opaque Light-theme infrastructure panel: no circuitry bleed-through. */
+
   :global(html[data-theme="light"] .pqc-page .pqc-infrastructure) {
     background-color: #e8dcc5;
     border-color: rgba(156, 112, 24, 0.55);
